@@ -13,7 +13,8 @@ ALLOWED={'gateway','admin','lx-runtime','scripts','tests','deploy','docs','vendo
 ROOT_FILES={'README.md','LICENSE','THIRD_PARTY_NOTICES.md','CHANGELOG.md','VERIFICATION.md',
             'PROVENANCE.json','UPSTREAM_PROVENANCE.json','SOURCE_VERSIONS.json','compose.yaml',
             '.env.example','.dockerignore','.gitignore'}
-PUBLIC_PLUGINS={'plugins/netease-public.js','plugins/jamendo-public.js'}
+PUBLIC_LIST=ROOT/'plugins/PUBLIC-SOURCES.txt'
+PUBLIC_PLUGINS={'plugins/'+name for name in PUBLIC_LIST.read_text(encoding='utf-8').splitlines() if name}
 SOURCE=ROOT/'public/downloads/backend-source.zip'
 MANIFEST=ROOT/'MANIFEST.sha256'
 
@@ -26,7 +27,7 @@ def files():
         if relative.parts[0] not in ALLOWED and str(relative) not in ROOT_FILES:continue
         if '__pycache__' in relative.parts or file.suffix in ('.pyc','.sqlite','.sqlite3','.db'):continue
         if file in (SOURCE,MANIFEST) or file.name=='.env':continue
-        if relative.parts[0]=='plugins' and file.name!='README.md' and relative.as_posix() not in PUBLIC_PLUGINS:continue
+        if relative.parts[0]=='plugins' and file.name not in ('README.md','PUBLIC-SOURCES.txt') and relative.as_posix() not in PUBLIC_PLUGINS:continue
         if relative.parts[:2]==('public','downloads') and file.name!='.gitkeep':continue
         if file.name in ('ref-secret','admin-internal.json','config.json','ssh-host-key.json'):raise RuntimeError('Private deployment file included')
         result.append(file)

@@ -1,0 +1,12 @@
+聚合音源 特供版.js
+墨澜聚合音源 v2.2.0.js
+星海音乐源 v2.3.11.js
+野草音源.js
+野花音源.js
+长青SVIP音源(二改修复版) v1.2.0.js
+HYWmusic_beta_公益测试 v0.74.0.js
+jamendo-public.js
+K×H测试 v1.7.17.js
+K×H测试_v1.7.16.js
+lx-music-source-v6 (修复).js
+netease-public.js

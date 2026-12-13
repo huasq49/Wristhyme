@@ -72,7 +72,16 @@ def run(data):
       request:(url,options,callback)=>{if(typeof options==='function'){callback=options;options={}}const r=JSON.parse(__net(JSON.stringify({url,options})));Promise.resolve().then(()=>callback(r.error?new Error(r.error):null,r,r.body));return ()=>{}},
       currentScriptInfo:{}};
     ''')
-    ctx.eval('lx.currentScriptInfo='+json.dumps({'name':p.stem,'version':'local','rawScript':script},ensure_ascii=False))
+    settings={}
+    try:
+        settings_path=Path(os.getenv('LX_PLUGIN_SETTINGS_FILE','/plugin-settings/settings.json'))
+        if settings_path.is_file() and settings_path.stat().st_size<=65536:
+            key=json.loads(settings_path.read_text(encoding='utf-8')).get(p.name,'')
+            if isinstance(key,str) and len(key)<=512:
+                settings['apiKey']=key
+    except (OSError,ValueError,TypeError,AttributeError):
+        pass
+    ctx.eval('lx.currentScriptInfo='+json.dumps({'name':p.stem,'version':'local','rawScript':script,'settings':settings},ensure_ascii=False))
     ctx.eval(script)
     deadline=time.monotonic()+15
     for i in range(1000):

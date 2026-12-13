@@ -72,6 +72,8 @@ fun PlayerApp(player:MediaController?,downloads:DownloadService?,error:String,mo
  val localPicker=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->if(uri!=null)model.addLocal(uri)}
  val pluginPicker=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->if(uri!=null)model.importPlugin(uri)}
  var importPluginDialog by rememberSaveable { mutableStateOf(false) }
+ var pluginKeyDialog by remember { mutableStateOf(false) }
+ var pluginKey by remember { mutableStateOf("") }
  LaunchedEffect(playback.id){if(playback.id.isNotBlank())model.transition(playback.id)}
  LaunchedEffect(page,tab){if(tab==0 || page=="library")model.refreshLists()}
  LaunchedEffect(library.lists){model.refreshLists()}
@@ -107,6 +109,15 @@ fun PlayerApp(player:MediaController?,downloads:DownloadService?,error:String,mo
       "library"->LibraryPanel(libraryCandidate,{tracks,t->model.playSavedList(tracks,t,player)},Modifier.fillMaxSize(),model=library,initialId=libraryId)
       "plugins"->LazyColumn(verticalArrangement=Arrangement.spacedBy(8.dp)){
        item{Text(LocalPlugins.BUILT_INS,style=MaterialTheme.typography.bodyMedium)}
+       item{AppButton(selected=model.selectedPlugin.isBlank(),onClick={model.selectPlugin("")},modifier=Modifier.fillMaxWidth()){Text("自动 · 网易云 / Jamendo")}}
+       items(model.suppliedPlugins,key={it}){name->
+        AppButton(selected=model.selectedPlugin==name,onClick={model.selectPlugin(name)},modifier=Modifier.fillMaxWidth()){
+         Text(name.removeSuffix(".js"),maxLines=2)
+        }
+        if(model.selectedPlugin==name && model.pluginNeedsKey(name)){
+         TextButton(onClick={pluginKey="";pluginKeyDialog=true}){Text("配置该插件的 API 密钥")}
+        }
+       }
        item{AppButton(kind=ActionStyle.Primary,enabled=!model.pluginBusy,onClick={importPluginDialog=true},modifier=Modifier.fillMaxWidth()){Text(if(model.pluginImported)"更换 LX 插件" else "导入 LX 插件")}}
        if(model.pluginImported)item{AppButton(enabled=!model.pluginBusy,onClick={model.restoreBuiltInPlugins()},modifier=Modifier.fillMaxWidth()){Text("恢复内置音源")}}
        if(model.pluginBusy)item{LinearProgressIndicator(Modifier.fillMaxWidth());Text("正在处理插件…")}
@@ -203,6 +214,13 @@ item{WordLyricsSetting(experience)}
    text={Text("插件可以向公开第三方服务发起网络请求。请选择你信任的 .js 文件。")},
    confirmButton={TextButton(onClick={importPluginDialog=false;pluginPicker.launch(arrayOf("*/*"))}){Text("选择文件")}},
    dismissButton={TextButton(onClick={importPluginDialog=false}){Text("取消")}}
+  )
+  if(pluginKeyDialog)AlertDialog(
+   onDismissRequest={pluginKeyDialog=false;pluginKey=""},title={Text("插件 API 密钥")},
+   text={OutlinedTextField(pluginKey,{pluginKey=it.take(512)},singleLine=true,label={Text("API 密钥")},
+    visualTransformation=androidx.compose.ui.text.input.PasswordVisualTransformation())},
+   confirmButton={TextButton(onClick={model.savePluginKey(pluginKey.trim());pluginKeyDialog=false;pluginKey=""}){Text("保存")}},
+   dismissButton={TextButton(onClick={pluginKeyDialog=false;pluginKey=""}){Text("取消")}}
   )
    ExperienceDialogs(experience){release->
   try{context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW,Uri.parse(release.apkUrl)));experience.dismissUpdate()}

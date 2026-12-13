@@ -56,12 +56,12 @@ internal class WatchPages(private val a:WatchActivity) {
    add(heading("recent","最近播放"));if(m.recent.isEmpty())add(WatchRow("empty-recent","向左滑动，搜索喜欢的歌"));m.recent.forEach{t->add(track(t){m.playList(m.recent,t.key,a.player)})}
   })
   if(tab==1 && searchGate.changed(state,m.busy))search.submitList(browseRows("search",state))
-  if(tab==2 && mineGate.changed(m.playbackMode,m.pluginStatus,m.pluginBusy,m.deviceEnabled,m.deviceBusy,m.deviceStatus,e.wordLyricsEnabled,e.lyricSaving,e.lyricSettingsError))mine.submitList(buildList {
+  if(tab==2 && mineGate.changed(m.playbackMode,m.pluginStatus,m.pluginBusy,m.selectedPlugin,m.deviceEnabled,m.deviceBusy,m.deviceStatus,e.wordLyricsEnabled,e.lyricSaving,e.lyricSettingsError))mine.submitList(buildList {
    add(action("statistics","匿名设备统计："+if(m.deviceEnabled)"已开启" else "已关闭",m.deviceStatus,!m.deviceBusy){a.menu("匿名设备统计",listOf("隐私说明" to {a.detail(DeviceIdentity.NOTICE)},"同意并开启" to {a.confirm("匿名设备统计",DeviceIdentity.NOTICE){m.setDeviceStatistics(true)}},"关闭 / 重试清除" to {a.confirm("关闭统计？",DeviceIdentity.NOTICE){m.setDeviceStatistics(false)}}))})
    add(heading("mine","我的音乐"));add(action("words","逐字歌词",if(e.lyricSaving)"正在保存…" else if(e.wordLyricsEnabled)"已开启 · 仅高亮当前行" else "已关闭 · 轻量逐行同步",!e.lyricSaving){e.setWordLyrics(!e.wordLyricsEnabled)})
    add(WatchRow("word-note","需音源提供逐字时间标签；低性能手表建议关闭。",e.lyricSettingsError))
    add(action("playback-mode",m.playbackMode.title){a.playbackModes()})
-   add(action("resolution","本地解析插件",if(m.pluginBusy)"正在处理插件…" else m.pluginStatus.ifBlank{"查看内置音源"},!m.pluginBusy){a.pluginMenu()})
+   add(action("resolution","本地解析插件",if(m.pluginBusy)"正在处理插件…" else m.pluginStatus.ifBlank{m.selectedPlugin.removeSuffix(".js").ifBlank{"自动 · 网易云 / Jamendo"}},!m.pluginBusy){a.pluginMenu()})
    for((id,title) in listOf("library" to "收藏 / 歌单","local" to "本地音乐","downloads" to "下载管理"))add(action(id,title){if(id=="library"){a.selectedList=null;a.candidate=null};a.open(id)})
    add(WatchRow("version","Wristhyme 手表本地解析版 ${BuildConfig.VERSION_NAME}"))
   })

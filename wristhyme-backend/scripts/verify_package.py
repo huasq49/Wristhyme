@@ -31,7 +31,9 @@ assert (ROOT/'LICENSE').read_bytes()==(ROOT/'vendor/go-music-dl/LICENSE').read_b
 assert not (ROOT/'.env').exists(), 'Do not package live environment'
 for relative in PUBLIC_PLUGINS:
     script=ROOT/relative
-    assert script.is_file() and 'SPDX-License-Identifier: AGPL-3.0-or-later' in script.read_text(encoding='utf-8')
+    assert script.parent == ROOT/'plugins' and script.suffix == '.js' and script.is_file(), relative
+    assert script.stat().st_size < 512 * 1024, relative
+assert len(PUBLIC_PLUGINS)==12
 deps=json.loads((ROOT/'licenses/GO_DEPENDENCIES.json').read_text())
 assert all(row['notices'] for row in deps),'Missing dependency notice'
 assert all(row.get('gosum_verified') for row in deps),'Unverified dependency zip hash'

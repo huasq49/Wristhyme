@@ -14,14 +14,18 @@ import java.io.IOException
 import java.security.MessageDigest
 import java.security.SecureRandom
 import java.util.concurrent.TimeUnit
+import javax.crypto.Cipher
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.SecretKeySpec
 
 internal object LxEngine {
     init { System.loadLibrary("wristhyme_lx") }
 
     private external fun execute(host: Host, bootstrap: ByteArray, script: ByteArray, command: ByteArray): ByteArray?
 
-    fun run(bootstrap: String, name: String, script: ByteArray, source: String, song: JSONObject): JSONObject {
+    fun run(bootstrap: String, name: String, script: ByteArray, source: String, song: JSONObject, apiKey: String = ""): JSONObject {
         val scriptInfo = JSONObject().put("name", name).put("rawScript", script.toString(Charsets.UTF_8))
+            .put("settings", JSONObject().put("apiKey", apiKey))
         val setup = "$bootstrap\nlx.currentScriptInfo = $scriptInfo;"
         val command = "__wristhymeRun(${JSONObject.quote(source)}, $song);"
         val output = execute(Host(), setup.toByteArray(), script, command.toByteArray())
@@ -43,6 +47,15 @@ internal object LxEngine {
                     "string" -> JSONObject.quote(format(bytes(args.get(1)), args.optString(2)))
                     "md5" -> JSONObject.quote(digest("MD5", bytes(args.get(1))))
                     "sha256" -> JSONObject.quote(digest("SHA-256", bytes(args.get(1))))
+                    "aes" -> {
+                        val key = SecretKeySpec(bytes(args.get(3)), "AES")
+                        val mode = args.getString(2).lowercase().substringAfterLast('-')
+                        require(mode == "cbc" || mode == "ecb")
+                        val cipher = Cipher.getInstance("AES/${mode.uppercase()}/PKCS5Padding")
+                        if (mode == "cbc") cipher.init(Cipher.ENCRYPT_MODE, key, IvParameterSpec(bytes(args.get(4))))
+                        else cipher.init(Cipher.ENCRYPT_MODE, key)
+                        JSONArray(cipher.doFinal(bytes(args.get(1))).map { it.toInt() and 255 })
+                    }
                     "random" -> {
                         val buffer = ByteArray(args.getInt(1).coerceIn(0, 4096))
                         random.nextBytes(buffer)
@@ -104,7 +117,7 @@ internal object LxEngine {
     }
 
     private val random = SecureRandom()
-    private val blockedHeaders = setOf("host", "content-length", "connection", "transfer-encoding",
+    private val blockedHeaders = setOf("host", "content-length", "connection", "transfer-encoding", "cookie",
         "proxy-authorization", "upgrade")
 
     private fun bytes(value: Any, encoding: String = ""): ByteArray = when (value) {

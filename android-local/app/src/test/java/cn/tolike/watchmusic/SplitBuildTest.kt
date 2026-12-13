@@ -5,7 +5,7 @@ import org.junit.Test
 class SplitBuildTest {
  private fun release()=ReleaseInfo(216,"2.1.6",23,"https://wristhyme.tolike.cn/downloads/${BuildConfig.APK_PREFIX}-2.1.6.apk","a".repeat(64),"update")
  @Test fun correctIdentity(){assertEquals(if(BuildConfig.WATCH_BUILD)"cn.tolike.wristhyme.local" else "cn.tolike.wristhyme.local.phone",BuildConfig.APPLICATION_ID)}
- @Test fun releaseVersionMatchesBothVariants(){assertEquals(222,BuildConfig.VERSION_CODE);assertEquals("2.2.2",BuildConfig.VERSION_NAME)}
+ @Test fun releaseVersionMatchesBothVariants(){assertEquals(100,BuildConfig.VERSION_CODE);assertEquals("1.0.0",BuildConfig.VERSION_NAME)}
  @Test fun independentFeed(){assertEquals(if(BuildConfig.WATCH_BUILD)"latest-watch.json" else "latest-phone.json",BuildConfig.UPDATE_FEED)}
  @Test fun ownReleaseAccepted(){assertEquals(release(),release().validate())}
  @Test fun otherAppRejected(){assertThrows(IllegalArgumentException::class.java){release().copy(applicationId=if(BuildConfig.WATCH_BUILD)"cn.tolike.wristhyme.local.phone" else "cn.tolike.wristhyme.local").validate()}}

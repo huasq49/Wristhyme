@@ -3,6 +3,7 @@ private-backups/
 **/__pycache__/
 **/*.pyc
 plugins/*.js
+plugin-settings/
 !plugins/netease-public.js
 !plugins/jamendo-public.js
 public/downloads/*

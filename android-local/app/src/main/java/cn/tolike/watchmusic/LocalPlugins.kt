@@ -17,11 +17,24 @@ import java.io.InputStream
 internal class LocalPlugins(context: Context) {
     private val app = context.applicationContext
     private val custom = AtomicFile(File(app.filesDir, "wristhyme-local-plugin.js"))
+    private val preferences = app.getSharedPreferences("lx-preferences", Context.MODE_PRIVATE)
     private val runtime by lazy {
         app.assets.open("lx/runtime.js").use { it.bufferedReader(Charsets.UTF_8).readText() }
     }
 
     fun hasImport(): Boolean = custom.baseFile.isFile
+    fun supplied(): List<String> = app.assets.list("lx/supplied").orEmpty()
+        .filter { it.endsWith(".js") }.sorted()
+    fun selected(): String = preferences.getString("plugin", "").orEmpty()
+    fun needsKey(name: String): Boolean = name.startsWith("墨澜") || name.startsWith("K×H")
+    fun select(name: String) {
+        require(name.isEmpty() || name in supplied())
+        preferences.edit().putString("plugin", name).apply()
+    }
+    fun saveKey(name: String, key: String) {
+        require(needsKey(name) && name in supplied() && key.length <= 512)
+        preferences.edit().putString("key:$name", key).apply()
+    }
 
     suspend fun importScript(uri: Uri) = withContext(Dispatchers.IO) {
         limit.withPermit {
@@ -56,9 +69,14 @@ internal class LocalPlugins(context: Context) {
                 "jamendo" -> listOf("jamendo-public.js")
                 else -> emptyList()
             }
-            for ((name, script) in imported + choices.map { it to app.assets.open("lx/$it").use { file -> file.readScript() } }) {
+            val selected = selected().takeIf { it in supplied() }
+            val bundled = selected?.let { name ->
+                listOf(name to app.assets.open("lx/supplied/$name").use { it.readScript() })
+            }.orEmpty()
+            for ((name, script) in bundled + imported + choices.map { it to app.assets.open("lx/$it").use { file -> file.readScript() } }) {
                 val address = runCatching {
-                    val result = LxEngine.run(runtime, name, script, source, song)
+                    val key = if (needsKey(name)) preferences.getString("key:$name", "").orEmpty() else ""
+                    val result = LxEngine.run(runtime, name, script, source, song, key)
                     LxNetwork.url(result.optString("url")).toString()
                 }.getOrNull()
                 if (address != null) return@withPermit address
@@ -102,7 +120,7 @@ internal class LocalPlugins(context: Context) {
     }
 
     companion object {
-        const val BUILT_INS = "内置音源：网易云公开音频、Jamendo 公开音频。其他平台可导入对应 LX 插件。"
+        const val BUILT_INS = "自动模式使用网易云和 Jamendo 公开音频。也可以直接切换到其他内置音源。"
         private val limit = Semaphore(1)
         private val sourceNames = mapOf("netease" to "wy", "qq" to "tx", "kugou" to "kg",
             "kuwo" to "kw", "migu" to "mg")

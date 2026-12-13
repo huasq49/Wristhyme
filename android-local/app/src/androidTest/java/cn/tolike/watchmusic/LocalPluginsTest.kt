@@ -21,6 +21,7 @@ class LocalPluginsTest {
             val result = LxEngine.run(asset("runtime.js").decodeToString(), name, asset(name), "", JSONObject())
             assertTrue(name, result.getJSONArray("supported").length() > 0)
         }
+        assertEquals(10, LocalPlugins(app).supplied().size)
     }
 
     @Test fun resolvesUsingTrackMetadataAndPluginWithoutCallingTheGateway() = runBlocking {
@@ -49,7 +50,7 @@ class LocalPluginsTest {
     }
 
     @Test fun pluginUrlsExcludeLocalAddressesAndGatewayApi() {
-        for (url in listOf("http://example.org/a", "https://127.0.0.1/a",
+        for (url in listOf("ftp://example.org/a", "https://127.0.0.1/a",
             "https://[::1]/a", "https://192.168.1.1/a", "https://example.org:444/a",
             "https://wristhyme.tolike.cn/api/media?key=1")) {
             assertThrows(url, IllegalArgumentException::class.java) { LxNetwork.url(url) }

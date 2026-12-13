@@ -34,6 +34,8 @@ class AppModel(app:Application):AndroidViewModel(app) {
  var busy by mutableStateOf(false);private set
  private val plugins=LocalPlugins(app)
  var pluginImported by mutableStateOf(plugins.hasImport());private set
+ val suppliedPlugins=plugins.supplied()
+ var selectedPlugin by mutableStateOf(plugins.selected());private set
  var pluginBusy by mutableStateOf(false);private set
  var pluginStatus by mutableStateOf("");private set
  var lists by mutableStateOf(emptyList<SavedPlaylist>());private set
@@ -58,8 +60,14 @@ class AppModel(app:Application):AndroidViewModel(app) {
    finally{catalogBusy=false}
   }
  }
- fun importPlugin(uri:Uri)=editPlugin("已安装，支持的歌曲将优先使用此插件") { plugins.importScript(uri) }
+ fun importPlugin(uri:Uri)=editPlugin("已安装，支持的歌曲将优先使用此插件") {
+  plugins.importScript(uri)
+  selectPlugin("")
+ }
  fun restoreBuiltInPlugins()=editPlugin("已恢复内置音源") { plugins.restoreBuiltIns() }
+ fun selectPlugin(name:String){plugins.select(name);selectedPlugin=name}
+ fun pluginNeedsKey(name:String)=plugins.needsKey(name)
+ fun savePluginKey(value:String){plugins.saveKey(selectedPlugin,value);pluginStatus="已保存此设备上的插件密钥"}
 
  private fun editPlugin(completed:String,operation:suspend ()->Unit) {
   if(pluginBusy)return

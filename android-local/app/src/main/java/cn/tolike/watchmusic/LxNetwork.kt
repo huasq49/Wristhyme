@@ -21,7 +21,7 @@ internal object LxNetwork {
     val client = OkHttpClient.Builder()
         .proxy(Proxy.NO_PROXY)
         .dns(publicDns)
-        .followSslRedirects(false)
+        .followSslRedirects(true)
         .connectTimeout(8, TimeUnit.SECONDS)
         .readTimeout(30, TimeUnit.SECONDS)
         .addNetworkInterceptor { chain ->
@@ -34,11 +34,11 @@ internal object LxNetwork {
 
     fun url(value: String): HttpUrl {
         val url = value.takeIf { it.length <= 8192 }?.toHttpUrlOrNull()
-        require(url != null && url.isHttps && url.port == 443 &&
+        require(url != null && ((url.isHttps && url.port == 443) || (url.scheme == "http" && url.port == 80)) &&
             url.username.isEmpty() && url.password.isEmpty() &&
             url.host != "localhost" && !url.host.endsWith(".localhost") &&
             !url.host.endsWith(".local") && !DeviceIdentity.official(url)) {
-            "插件地址必须是第三方公开 HTTPS 音源"
+            "插件地址必须是第三方公开 HTTP(S) 音源"
         }
         // OkHttp bypasses DNS for literal addresses, so check those here too.
         if (':' in url.host || url.host.all { it.isDigit() || it == '.' }) {

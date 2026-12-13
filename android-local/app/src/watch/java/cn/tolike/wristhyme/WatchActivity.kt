@@ -111,7 +111,7 @@ class WatchActivity:ComponentActivity() {
    // Library edits may finish after navigating home; synchronize only on changed lists.
    launch {snapshotFlow {library.lists}.collect{model.refreshLists()}}
    // Non-rendering state bridge. No idle model polling and no per-row coroutine.
-   snapshotFlow {listOf(browse.search,browse.recommendations,browse.playlist,browse.chart,model.sourceCatalog,model.catalogStatus,model.deviceEnabled,model.deviceBusy,model.deviceStatus,model.songs,model.recent,model.locals,model.queue,model.current,model.lyric,model.lyricDelay,model.lyricLoading,model.lyricError,model.playbackMode,model.pluginBusy,model.pluginStatus,model.pluginImported,model.status,model.busy,model.lists,library.lists,library.status,library.busy,experience.wordLyricsEnabled,experience.lyricSaving,experience.lyricSettingsError)}.collect{render()}
+   snapshotFlow {listOf(browse.search,browse.recommendations,browse.playlist,browse.chart,model.sourceCatalog,model.catalogStatus,model.deviceEnabled,model.deviceBusy,model.deviceStatus,model.songs,model.recent,model.locals,model.queue,model.current,model.lyric,model.lyricDelay,model.lyricLoading,model.lyricError,model.playbackMode,model.pluginBusy,model.pluginStatus,model.pluginImported,model.selectedPlugin,model.status,model.busy,model.lists,library.lists,library.status,library.busy,experience.wordLyricsEnabled,experience.lyricSaving,experience.lyricSettingsError)}.collect{render()}
   }}
  }
  private class PagerHolder(val box:FrameLayout):RecyclerView.ViewHolder(box)
@@ -168,6 +168,14 @@ class WatchActivity:ComponentActivity() {
  internal fun pluginMenu(){
   menu("本地解析插件",buildList {
    add("查看内置音源" to { detail(LocalPlugins.BUILT_INS) })
+   add("切换内置音源" to {
+    val names=listOf("")+model.suppliedPlugins
+    menu("切换内置音源",names.map { name ->
+     val label=name.removeSuffix(".js").ifBlank{"自动 · 网易云 / Jamendo"}
+     (if(model.selectedPlugin==name)"✓ $label" else label) to { model.selectPlugin(name) }
+    })
+   })
+   if(model.pluginNeedsKey(model.selectedPlugin))add("配置该插件的 API 密钥" to { editPluginKey() })
    add("导入 LX 插件" to {
     confirm("导入插件？","插件可发起第三方网络请求。请选择你信任的 .js 文件。"){
      try { pluginPicker.launch(arrayOf("*/*")) }
@@ -176,6 +184,18 @@ class WatchActivity:ComponentActivity() {
    })
    if(model.pluginImported)add("恢复内置音源" to { model.restoreBuiltInPlugins() })
   })
+ }
+ private fun editPluginKey(){
+  val input=EditText(this).apply{
+   hint="API 密钥"
+   inputType=android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
+   filters=arrayOf(android.text.InputFilter.LengthFilter(512))
+  }
+  dialog?.dismiss()
+  dialog=AlertDialog.Builder(this).setTitle("配置插件 API 密钥").setView(input)
+   .setPositiveButton("保存"){_,_->model.savePluginKey(input.text.toString().trim())}
+   .setNegativeButton("取消",null).create()
+  showDialog()
  }
  internal fun detail(text:String){dialog?.dismiss();dialog=AlertDialog.Builder(this).setTitle("详情").setMessage(text).setPositiveButton("知道了",null).create();showDialog()}
  internal fun confirm(title:String,text:String,run:()->Unit){dialog?.dismiss();dialog=AlertDialog.Builder(this).setTitle(title).setMessage(text).setPositiveButton("确认"){_,_->run()}.setNegativeButton("取消",null).create();showDialog()}

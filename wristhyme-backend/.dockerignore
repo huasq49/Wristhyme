@@ -9,3 +9,5 @@ public/downloads
 plugins
 tests
 vendor
+
+plugin-settings/
