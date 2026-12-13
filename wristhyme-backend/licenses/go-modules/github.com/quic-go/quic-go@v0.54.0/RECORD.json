@@ -1,0 +1,13 @@
+{
+  "module": "github.com/quic-go/quic-go",
+  "version": "v0.54.0",
+  "source_url": "https://goproxy.cn/github.com/quic-go/quic-go/@v/v0.54.0.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "4ca06f3bdd4cb79b5fddd19543bdad542edefb5139cc3750e7ccfdbefcef3338",
+  "module_h1": "h1:6s1YB9QotYI6Ospeiguknbp2Znb/jZYjZLRXn9kMQBg=",
+  "gosum_expected": "h1:6s1YB9QotYI6Ospeiguknbp2Znb/jZYjZLRXn9kMQBg=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

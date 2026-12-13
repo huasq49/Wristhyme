@@ -1,0 +1,13 @@
+{
+  "module": "github.com/spf13/pflag",
+  "version": "v1.0.9",
+  "source_url": "https://goproxy.cn/github.com/spf13/pflag/@v/v1.0.9.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "83910188d8735f84a48a80ab78351edac0b569896f2b3a244c696a07da9aa5ed",
+  "module_h1": "h1:9exaQaMOCwffKiiiYk6/BndUBv+iRViNW+4lEMi0PvY=",
+  "gosum_expected": "h1:9exaQaMOCwffKiiiYk6/BndUBv+iRViNW+4lEMi0PvY=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

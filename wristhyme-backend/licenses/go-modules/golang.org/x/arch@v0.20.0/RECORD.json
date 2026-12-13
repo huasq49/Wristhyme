@@ -1,0 +1,14 @@
+{
+  "module": "golang.org/x/arch",
+  "version": "v0.20.0",
+  "source_url": "https://goproxy.cn/golang.org/x/arch/@v/v0.20.0.zip",
+  "notices": [
+    "LICENSE",
+    "PATENTS"
+  ],
+  "archive_sha256": "c6650844aa62e39644fa177326badcfb25c2e2cb250c72e2ae21e4cbee3165f8",
+  "module_h1": "h1:dx1zTU0MAE98U+TQ8BLl7XsJbgze2WnNKF/8tGp/Q6c=",
+  "gosum_expected": "h1:dx1zTU0MAE98U+TQ8BLl7XsJbgze2WnNKF/8tGp/Q6c=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

@@ -1,0 +1,14 @@
+{
+  "module": "github.com/go-text/typesetting",
+  "version": "v0.3.0",
+  "source_url": "https://goproxy.cn/github.com/go-text/typesetting/@v/v0.3.0.zip",
+  "notices": [
+    "LICENSE",
+    "harfbuzz/LICENSE"
+  ],
+  "archive_sha256": "7b98df240d0bfc7bdf89801f14f407955442c34b3dbfdbf3b846bc59e75ae241",
+  "module_h1": "h1:OWCgYpp8njoxSRpwrdd1bQOxdjOXDj9Rqart9ML4iF4=",
+  "gosum_expected": "h1:OWCgYpp8njoxSRpwrdd1bQOxdjOXDj9Rqart9ML4iF4=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

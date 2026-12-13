@@ -1,0 +1,13 @@
+{
+  "module": "github.com/charmbracelet/x/ansi",
+  "version": "v0.10.1",
+  "source_url": "https://goproxy.cn/github.com/charmbracelet/x/ansi/@v/v0.10.1.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "572284eda2d84e15af3c8d8cfa8fcdc2992dba9513c1d598d573b87b4f0f84f9",
+  "module_h1": "h1:rL3Koar5XvX0pHGfovN03f5cxLbCF2YvLeyz7D2jVDQ=",
+  "gosum_expected": "h1:rL3Koar5XvX0pHGfovN03f5cxLbCF2YvLeyz7D2jVDQ=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

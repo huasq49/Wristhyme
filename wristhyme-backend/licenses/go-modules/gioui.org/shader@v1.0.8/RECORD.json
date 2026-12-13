@@ -1,0 +1,13 @@
+{
+  "module": "gioui.org/shader",
+  "version": "v1.0.8",
+  "source_url": "https://goproxy.cn/gioui.org/shader/@v/v1.0.8.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "f116e8d78442fbfea26f0e89232d94cdcd284206d12dc04f95fc76f076c9badc",
+  "module_h1": "h1:6ks0o/A+b0ne7RzEqRZK5f4Gboz2CfG+mVliciy6+qA=",
+  "gosum_expected": "h1:6ks0o/A+b0ne7RzEqRZK5f4Gboz2CfG+mVliciy6+qA=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

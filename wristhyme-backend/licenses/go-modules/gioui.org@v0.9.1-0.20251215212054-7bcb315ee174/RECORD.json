@@ -1,0 +1,13 @@
+{
+  "module": "gioui.org",
+  "version": "v0.9.1-0.20251215212054-7bcb315ee174",
+  "source_url": "https://goproxy.cn/gioui.org/@v/v0.9.1-0.20251215212054-7bcb315ee174.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "d084458c745dc42deb6344e69ce2dc7b692435e72a1543cc207f58bb12a56666",
+  "module_h1": "h1:nh3NC25ouYZo/G7UGhiSnD9zTqoA/vowp0k0ZtCYsFA=",
+  "gosum_expected": "h1:nh3NC25ouYZo/G7UGhiSnD9zTqoA/vowp0k0ZtCYsFA=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

@@ -1,0 +1,13 @@
+{
+  "module": "github.com/jchv/go-winloader",
+  "version": "v0.0.0-20250406163304-c1995be93bd1",
+  "source_url": "https://goproxy.cn/github.com/jchv/go-winloader/@v/v0.0.0-20250406163304-c1995be93bd1.zip",
+  "notices": [
+    "LICENSE.md"
+  ],
+  "archive_sha256": "5a5269574ad2833cb8a38a792857b32528cea2afac7b76c605670318f300c198",
+  "module_h1": "h1:njuLRcjAuMKr7kI3D85AXWkw6/+v9PwtV6M6o11sWHQ=",
+  "gosum_expected": "h1:njuLRcjAuMKr7kI3D85AXWkw6/+v9PwtV6M6o11sWHQ=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

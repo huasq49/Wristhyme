@@ -1,0 +1,13 @@
+{
+  "module": "github.com/gin-contrib/sse",
+  "version": "v1.1.0",
+  "source_url": "https://goproxy.cn/github.com/gin-contrib/sse/@v/v1.1.0.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "8157997f3f5303dcdc8e9a63b886f67164dce3ae50b6811851f1441d7c3e47ee",
+  "module_h1": "h1:n0w2GMuUpWDVp7qSpvze6fAu9iRxJY4Hmj6AmBOU05w=",
+  "gosum_expected": "h1:n0w2GMuUpWDVp7qSpvze6fAu9iRxJY4Hmj6AmBOU05w=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

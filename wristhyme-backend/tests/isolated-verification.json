@@ -1,0 +1,27 @@
+{
+  "production_changes": false,
+  "project": "wm-backend-check-20261001",
+  "tests": {
+    "compose_config": true,
+    "production_empty_tls_not_internal": true,
+    "caddy_adapt": true,
+    "docker_build": true,
+    "offline_python": true,
+    "offline_go_helper": true,
+    "bootstrap": true,
+    "startup": true,
+    "/api/health": true,
+    "/api/sources": true,
+    "/api/plugins": true,
+    "/admin": true,
+    "/LICENSE": true,
+    "internal_not_exposed": true,
+    "https_admin_login_catalog": true,
+    "artifact_upload_publish_feed_download": true,
+    "maintenance_http_503_and_health_exempt": true,
+    "private_backup_restore_empty_volumes": true
+  },
+  "current_check": "/admin/api/maintenance",
+  "status": "passed",
+  "cleanup": "isolated containers/networks/volumes removed"
+}

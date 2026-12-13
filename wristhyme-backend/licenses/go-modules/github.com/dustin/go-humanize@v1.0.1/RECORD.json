@@ -1,0 +1,13 @@
+{
+  "module": "github.com/dustin/go-humanize",
+  "version": "v1.0.1",
+  "source_url": "https://goproxy.cn/github.com/dustin/go-humanize/@v/v1.0.1.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "319404ea84c8a4e2d3d83f30988b006e7dd04976de3e1a1a90484ad94679fa46",
+  "module_h1": "h1:GzkhY7T5VNhEkwH0PVJgjz+fX1rhBrR7pRT3mDkpeCY=",
+  "gosum_expected": "h1:GzkhY7T5VNhEkwH0PVJgjz+fX1rhBrR7pRT3mDkpeCY=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

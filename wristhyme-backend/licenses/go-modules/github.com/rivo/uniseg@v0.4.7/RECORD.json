@@ -1,0 +1,13 @@
+{
+  "module": "github.com/rivo/uniseg",
+  "version": "v0.4.7",
+  "source_url": "https://goproxy.cn/github.com/rivo/uniseg/@v/v0.4.7.zip",
+  "notices": [
+    "LICENSE.txt"
+  ],
+  "archive_sha256": "b995e4aa0cc1e5779cc61138ac925cb8c1e963e40c80e4b93ee8553812ebb792",
+  "module_h1": "h1:WUdvkW8uEhrYfLC4ZzdpI2ztxP1I582+49Oc5Mq64VQ=",
+  "gosum_expected": "h1:WUdvkW8uEhrYfLC4ZzdpI2ztxP1I582+49Oc5Mq64VQ=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

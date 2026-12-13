@@ -1,0 +1,13 @@
+{
+  "module": "github.com/glebarez/sqlite",
+  "version": "v1.11.0",
+  "source_url": "https://goproxy.cn/github.com/glebarez/sqlite/@v/v1.11.0.zip",
+  "notices": [
+    "License"
+  ],
+  "archive_sha256": "a9484a369604d735f51a19c03b441cf2f2095dc55eff2f43cf3799f15c4fcd9a",
+  "module_h1": "h1:wSG0irqzP6VurnMEpFGer5Li19RpIRi2qvQz++w0GMw=",
+  "gosum_expected": "h1:wSG0irqzP6VurnMEpFGer5Li19RpIRi2qvQz++w0GMw=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

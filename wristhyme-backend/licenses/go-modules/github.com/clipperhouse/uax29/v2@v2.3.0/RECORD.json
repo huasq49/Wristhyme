@@ -1,0 +1,13 @@
+{
+  "module": "github.com/clipperhouse/uax29/v2",
+  "version": "v2.3.0",
+  "source_url": "https://goproxy.cn/github.com/clipperhouse/uax29/v2/@v/v2.3.0.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "511135f99f7f21d94de17848d1fc763be2ba36544ad5a0c1eb24b71f7078e649",
+  "module_h1": "h1:SNdx9DVUqMoBuBoW3iLOj4FQv3dN5mDtuqwuhIGpJy4=",
+  "gosum_expected": "h1:SNdx9DVUqMoBuBoW3iLOj4FQv3dN5mDtuqwuhIGpJy4=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

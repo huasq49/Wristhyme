@@ -1,0 +1,13 @@
+{
+  "module": "github.com/charmbracelet/harmonica",
+  "version": "v0.2.0",
+  "source_url": "https://goproxy.cn/github.com/charmbracelet/harmonica/@v/v0.2.0.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "8494d728916551f0fc9a065fa854dfae2d75c7191ce839bae07de1a6290db40a",
+  "module_h1": "h1:8NxJWRWg/bzKqqEaaeFNipOu77YR5t8aSwG4pgaUBiQ=",
+  "gosum_expected": "h1:8NxJWRWg/bzKqqEaaeFNipOu77YR5t8aSwG4pgaUBiQ=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

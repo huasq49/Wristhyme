@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+ <application>
+  <activity android:name="cn.tolike.watchmusic.MainActivity" tools:node="remove"/>
+  <activity android:name="cn.tolike.wristhyme.WatchActivity" android:exported="false" android:windowSoftInputMode="adjustResize"/>
+  <!-- Preserve the launcher/notification component without running the Compose activity. -->
+  <activity-alias android:name="cn.tolike.watchmusic.MainActivity" android:targetActivity="cn.tolike.wristhyme.WatchActivity" android:exported="true">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+  </activity-alias>
+ </application>
+</manifest>

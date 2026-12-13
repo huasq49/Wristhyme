@@ -1,0 +1,14 @@
+{
+  "module": "go.uber.org/mock",
+  "version": "v0.5.0",
+  "source_url": "https://goproxy.cn/go.uber.org/mock/@v/v0.5.0.zip",
+  "notices": [
+    "AUTHORS",
+    "LICENSE"
+  ],
+  "archive_sha256": "2ac483710c9e6641baf6c9a4d692912d36967a5ebf1e38d47340507d4b882345",
+  "module_h1": "h1:KAMbZvZPyBPWgD14IrIQ38QCyjwpvVVV6K/bHl1IwQU=",
+  "gosum_expected": "h1:KAMbZvZPyBPWgD14IrIQ38QCyjwpvVVV6K/bHl1IwQU=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

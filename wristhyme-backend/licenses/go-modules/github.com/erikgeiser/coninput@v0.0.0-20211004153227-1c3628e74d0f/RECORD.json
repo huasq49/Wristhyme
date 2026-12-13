@@ -1,0 +1,13 @@
+{
+  "module": "github.com/erikgeiser/coninput",
+  "version": "v0.0.0-20211004153227-1c3628e74d0f",
+  "source_url": "https://goproxy.cn/github.com/erikgeiser/coninput/@v/v0.0.0-20211004153227-1c3628e74d0f.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "bd7f9a62374dc4d111863491729763a0eafcdc440d4a6ebead61d3af4a2c3f2f",
+  "module_h1": "h1:Y/CXytFA4m6baUTXGLOoWe4PQhGxaX0KpnayAqC48p4=",
+  "gosum_expected": "h1:Y/CXytFA4m6baUTXGLOoWe4PQhGxaX0KpnayAqC48p4=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

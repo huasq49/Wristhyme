@@ -1,0 +1,14 @@
+{
+  "module": "github.com/glebarez/go-sqlite",
+  "version": "v1.21.2",
+  "source_url": "https://goproxy.cn/github.com/glebarez/go-sqlite/@v/v1.21.2.zip",
+  "notices": [
+    "AUTHORS",
+    "LICENSE"
+  ],
+  "archive_sha256": "5a38587f0c33dad0d684ba24bfbef71d9008514031f5599d9e320e8e0b1d4963",
+  "module_h1": "h1:3a6LFC4sKahUunAmynQKLZceZCOzUthkRkEAl9gAXWo=",
+  "gosum_expected": "h1:3a6LFC4sKahUunAmynQKLZceZCOzUthkRkEAl9gAXWo=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

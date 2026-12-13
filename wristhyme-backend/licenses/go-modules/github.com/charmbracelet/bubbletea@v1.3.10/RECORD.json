@@ -1,0 +1,13 @@
+{
+  "module": "github.com/charmbracelet/bubbletea",
+  "version": "v1.3.10",
+  "source_url": "https://goproxy.cn/github.com/charmbracelet/bubbletea/@v/v1.3.10.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "8afc524c11d18878b0ac3426fd3318fdf05ad576e65883c597996296c1b27117",
+  "module_h1": "h1:otUDHWMMzQSB0Pkc87rm691KZ3SWa4KUlvF9nRvCICw=",
+  "gosum_expected": "h1:otUDHWMMzQSB0Pkc87rm691KZ3SWa4KUlvF9nRvCICw=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

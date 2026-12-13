@@ -1,0 +1,13 @@
+{
+  "module": "github.com/aymanbagabas/go-osc52/v2",
+  "version": "v2.0.1",
+  "source_url": "https://goproxy.cn/github.com/aymanbagabas/go-osc52/v2/@v/v2.0.1.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "939ebf2a5481f2172e1a5e0c318d05aef5b6d950a960556216c3da7879a927f8",
+  "module_h1": "h1:HwpRHbFMcZLEVr42D4p7XBqjyuxQH5SMiErDT4WkJ2k=",
+  "gosum_expected": "h1:HwpRHbFMcZLEVr42D4p7XBqjyuxQH5SMiErDT4WkJ2k=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

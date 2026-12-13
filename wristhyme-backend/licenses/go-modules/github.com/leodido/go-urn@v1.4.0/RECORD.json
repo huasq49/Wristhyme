@@ -1,0 +1,13 @@
+{
+  "module": "github.com/leodido/go-urn",
+  "version": "v1.4.0",
+  "source_url": "https://goproxy.cn/github.com/leodido/go-urn/@v/v1.4.0.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "948fe5f705b9eab6c3bc7e34a3ad2549ead87a8f5f73e5a85a8c66f347612ab2",
+  "module_h1": "h1:WT9HwE9SGECu3lg4d/dIA+jxlljEa1/ffXKmRjqdmIQ=",
+  "gosum_expected": "h1:WT9HwE9SGECu3lg4d/dIA+jxlljEa1/ffXKmRjqdmIQ=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

@@ -1,0 +1,13 @@
+{
+  "module": "git.wow.st/gmp/jni",
+  "version": "v0.0.0-20210610011705-34026c7e22d0",
+  "source_url": "https://goproxy.cn/git.wow.st/gmp/jni/@v/v0.0.0-20210610011705-34026c7e22d0.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "4bb787b86279d027b272d134a9bf3b74f497a5bdb840b2395860c4ebe6afb171",
+  "module_h1": "h1:bGG/g4ypjrCJoSvFrP5hafr9PPB5aw8SjcOWWila7ZI=",
+  "gosum_expected": "h1:bGG/g4ypjrCJoSvFrP5hafr9PPB5aw8SjcOWWila7ZI=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

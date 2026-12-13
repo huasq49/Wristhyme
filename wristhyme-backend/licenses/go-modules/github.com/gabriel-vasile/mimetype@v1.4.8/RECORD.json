@@ -1,0 +1,13 @@
+{
+  "module": "github.com/gabriel-vasile/mimetype",
+  "version": "v1.4.8",
+  "source_url": "https://goproxy.cn/github.com/gabriel-vasile/mimetype/@v/v1.4.8.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "46ae70748c5e9444869682b3ceee50ffd58d7886db2ee5cf21e05c6aa3a9b070",
+  "module_h1": "h1:FfZ3gj38NjllZIeJAmMhr+qKL8Wu+nOoI3GqacKw1NM=",
+  "gosum_expected": "h1:FfZ3gj38NjllZIeJAmMhr+qKL8Wu+nOoI3GqacKw1NM=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

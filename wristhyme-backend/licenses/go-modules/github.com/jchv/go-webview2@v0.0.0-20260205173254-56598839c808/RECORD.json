@@ -1,0 +1,14 @@
+{
+  "module": "github.com/jchv/go-webview2",
+  "version": "v0.0.0-20260205173254-56598839c808",
+  "source_url": "https://goproxy.cn/github.com/jchv/go-webview2/@v/v0.0.0-20260205173254-56598839c808.zip",
+  "notices": [
+    "LICENSE",
+    "webviewloader/sdk/LICENSE.txt"
+  ],
+  "archive_sha256": "9e488b2fac44a22f73c6c32ef9909820af513eaa2e62fec7d8a4cc0b4f13afe7",
+  "module_h1": "h1:ftnsTqIUH57XQEF+PnXX9++nlHCzdkuB5zbWyMMruZo=",
+  "gosum_expected": "h1:ftnsTqIUH57XQEF+PnXX9++nlHCzdkuB5zbWyMMruZo=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

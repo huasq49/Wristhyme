@@ -1,0 +1,359 @@
+<!doctype html>
+<!-- Wristhyme contributors; SPDX-License-Identifier: AGPL-3.0-or-later. -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><title>API 总览 · Wristhyme API</title><link rel="icon" href="/assets/icons/audio-lines.svg" type="image/svg+xml"><link rel="stylesheet" href="docs.css"><script src="docs.js" defer></script></head>
+<body><a class="skip-link" href="#content">跳到正文</a><div class="reading-progress" aria-hidden="true"><span id="reading-progress"></span></div>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark"><img src="/assets/icons/audio-lines.svg" alt=""></span><strong>Wristhyme</strong><span class="brand-tag">开发文档</span></a><button class="search-trigger" id="open-search" type="button"><img src="/assets/icons/search.svg" alt=""><span>搜索文档</span></button><nav class="top-links" aria-label="网站导航"><a href="/">服务总览</a><a href="/admin">管理后台</a><a class="source-link" href="/downloads/backend-source.zip">开源源码<img src="/assets/icons/arrow-up-right.svg" alt=""></a></nav><button id="theme-toggle" class="icon-button" type="button" aria-label="切换深色主题" title="切换主题"><img src="/assets/icons/moon.svg" alt=""></button><button class="icon-button mobile-menu" id="menu-toggle" type="button" aria-label="打开文档目录" title="文档目录" aria-expanded="false" aria-controls="sidebar"><img src="/assets/icons/menu.svg" alt=""></button></div></header>
+<button id="drawer-backdrop" type="button" aria-label="关闭文档目录" hidden></button>
+<div class="docs-shell"><aside class="sidebar" id="sidebar"><div class="sidebar-top"><span>文档目录</span><button id="menu-close" class="icon-button" type="button" aria-label="关闭文档目录"><img src="/assets/icons/x.svg" alt=""></button></div><nav class="document-nav" aria-label="文档分类"><a href="index.html" aria-current="page"><img src="/assets/icons/book-open.svg" alt=""><span>API 总览</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a><a href="protocol.html"><img src="/assets/icons/book-open.svg" alt=""><span>协议与模型</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a><a href="public.html"><img src="/assets/icons/waypoints.svg" alt=""><span>音乐接口</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a><a href="devices.html"><img src="/assets/icons/book-open.svg" alt=""><span>设备统计</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a><a href="admin.html"><img src="/assets/icons/book-open.svg" alt=""><span>后台接口</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a><a href="internal.html"><img src="/assets/icons/waypoints.svg" alt=""><span>内部服务</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a><a href="integration.html"><img src="/assets/icons/code-2.svg" alt=""><span>对接文档</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a></nav><div class="sidebar-bottom"><a href="/docs/api/integration.html"><img src="/assets/icons/code-2.svg" alt="">客户端接入</a><a href="/downloads/backend-source.zip"><img src="/assets/icons/download.svg" alt="">下载对应源码</a><span class="license-label">AGPL-3.0</span></div></aside>
+<main id="content" class="document"><div class="breadcrumb"><a href="index.html">文档</a><img src="/assets/icons/chevron-right.svg" alt=""><span>API 总览</span><a class="raw-source" href="README.md" title="查看 Markdown 原文"><img src="/assets/icons/file-text.svg" alt="">原文</a></div><div class="demo-notice"><strong>示例网站</strong><span>公网音乐 API 已关闭。接口示例供阅读，自建部署后使用。</span></div><details class="mobile-toc"><summary>本页目录<img src="/assets/icons/chevron-down.svg" alt=""></summary><nav aria-label="本页目录"><a class="toc-link depth-2" href="#section-2">阅读入口</a><a class="toc-link depth-2" href="#section-3">服务划分</a><a class="toc-link depth-2" href="#section-4">接口总表</a><a class="toc-link depth-2" href="#section-5">重要边界</a></nav></details><article id="article"><h1 id="section-1">Wristhyme API 文档</h1>
+<p>整理日期：2026-10-01。语言：中文。适用对象：手机、手表、桌面、iOS 客户端开发者及后台维护者。本独立包已进一步对照服务器只读提取的当前源码，支持配置自己的域名；文中官方地址为原部署示例，接入时替换为本实例ADMIN_ORIGIN对应域名。</p>
+<p>本文档依据源码、部署补丁与发布记录整理，<strong>不是生产音乐在线验收报告</strong>。本次只读提取服务器源码，未登录生产后台、未执行生产管理写操作或真实音乐请求；独立测试结果见包根VERIFICATION.md。示例中的歌曲、标识、签名和令牌都是说明性占位数据，不能直接用于播放。</p>
+<h2 id="section-2">阅读入口</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="参数与字段表格"><table>
+<thead>
+<tr>
+<th>文档</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="./protocol.html">协议与数据模型</a></td>
+<td>服务边界、HTTP、鉴权、字段类型、生命周期、状态码、限流与安全</td>
+</tr>
+<tr>
+<td><a href="./public.html">公开音乐 API</a></td>
+<td>音源、搜索、歌单、榜单、还原、播放、下载、歌词和插件</td>
+</tr>
+<tr>
+<td><a href="./devices.html">设备统计 API</a></td>
+<td>隐私说明、自愿注册、心跳、撤回统计</td>
+</tr>
+<tr>
+<td><a href="./admin.html">后台管理 API</a></td>
+<td>登录、会话、仪表盘、目录、封禁、插件、音源、导入、密码</td>
+</tr>
+<tr>
+<td><a href="./internal.html">内部服务</a></td>
+<td>LX 运行时、统计内部协议、上游边界及路由清单</td>
+</tr>
+<tr>
+<td><a href="./integration.html">接入与维护</a></td>
+<td>调用流程、curl/JavaScript 示例、版本差异、来源索引与验证清单</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-3">服务划分</h2>
+<p>公开基地址：<code>https://wristhyme.tolike.cn</code>。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="参数与字段表格"><table>
+<thead>
+<tr>
+<th>层</th>
+<th>路径/内部地址</th>
+<th>使用者</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>音乐网关</td>
+<td><code>/api/*</code>，容器端口 8766</td>
+<td>所有客户端</td>
+<td>JSON 元数据和二进制音频；无需管理员登录</td>
+</tr>
+<tr>
+<td>管理后台</td>
+<td><code>/admin/api/*</code>，容器端口 8780</td>
+<td>管理员</td>
+<td>Cookie 会话；POST 必须同源且通过 CSRF</td>
+</tr>
+<tr>
+<td>下载发布</td>
+<td><code>/downloads/*</code></td>
+<td>更新器、浏览器</td>
+<td>静态文件，不是歌曲下载任务服务</td>
+</tr>
+<tr>
+<td>LX 运行时</td>
+<td><code>http://watch-music-lx:8770</code></td>
+<td>网关</td>
+<td>不应公开暴露；隔离执行服务器已知脚本</td>
+</tr>
+<tr>
+<td>管理内部接口</td>
+<td><code>http://watch-music-admin:8780/internal/*</code></td>
+<td>网关</td>
+<td>内部共享密钥，不接受公网客户端调用</td>
+</tr>
+<tr>
+<td>上游</td>
+<td><code>http://watch-music-upstream:8080/music</code></td>
+<td>网关</td>
+<td>go-music-dl 私有服务；并非公开 <code>/api</code> 的同义路径</td>
+</tr>
+</tbody>
+</table></div>
+<p>后台页面是 <code>/admin</code>；主页 <code>/</code>、<code>/LICENSE</code> 是静态内容。客户端收藏、私人歌单、队列、播放模式、本地音乐文件和下载任务主要保存在客户端，<strong>没有据此实现的云端用户账号、歌单 CRUD 或队列 API</strong>。</p>
+<h2 id="section-4">接口总表</h2>
+<p>以下为公开及管理员接口的完整目录；内部接口另见 <a href="./internal.html">内部服务</a>。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="参数与字段表格"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路径</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/api/health</code></td>
+<td>网关健康信息</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/sources</code></td>
+<td>动态音源与当前有效默认插件</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/search</code></td>
+<td>通用歌曲搜索</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/playlist_search</code></td>
+<td>公共歌单名称搜索</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/playlist</code></td>
+<td>公共歌单歌曲分页/链接导入</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/watch/search</code></td>
+<td>每页 10 首的轻量搜索</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/watch/recommend</code></td>
+<td>QQ/网易云公开推荐歌单</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/watch/playlist</code></td>
+<td>QQ/网易云歌单每页 10 首</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/charts/hot</code></td>
+<td>QQ/网易云热歌榜</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/restore</code></td>
+<td>从签名引用恢复歌曲</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/inspect</code></td>
+<td>原平台音频信息检查</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/media</code></td>
+<td>原平台音频流/歌曲附件</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/playback_status</code></td>
+<td>原平台网关取流的短期状态</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/lyric</code></td>
+<td>原平台歌词</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/snapshot</code></td>
+<td>下载时歌曲元数据和歌词快照</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/plugins</code></td>
+<td>已启用插件目录</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/plugin_probe</code></td>
+<td>插件初始化检测</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/plugin_resolve</code></td>
+<td>插件解析并签发网关取流票据</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/plugin_media</code></td>
+<td>使用票据取流</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/plugin_lyric</code></td>
+<td>插件歌词</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/device/privacy</code></td>
+<td>统计隐私说明</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/device/register</code></td>
+<td>自愿注册匿名安装实例</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/device/heartbeat</code></td>
+<td>匿名实例心跳</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/device/forget</code></td>
+<td>撤回统计并清除服务端记录</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/admin/api/login</code></td>
+<td>登录后台</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/admin/api/session</code></td>
+<td>会话与 CSRF</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/admin/api/dashboard</code></td>
+<td>活动统计及分页记录</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/admin/api/catalog</code></td>
+<td>插件/音源/封禁/审计目录</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/admin/api/logout</code></td>
+<td>退出</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/admin/api/password</code></td>
+<td>修改管理员密码</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/admin/api/ban</code></td>
+<td>封禁设备或 IP/CIDR</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/admin/api/unban</code></td>
+<td>解除封禁</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/admin/api/plugin</code></td>
+<td>修改插件名称及启用状态</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/admin/api/default-plugin</code></td>
+<td>指定/清除默认插件</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/admin/api/source</code></td>
+<td>新增/修改音源目录项</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/admin/api/source/delete</code></td>
+<td>删除自定义音源</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/admin/api/forget</code></td>
+<td>管理员清除活动统计</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/admin/api/import</code></td>
+<td>导入 LX 脚本，支持后台上传与 GitHub 固定提交</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/admin/api/maintenance</code></td>
+<td>读取维护模式</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/admin/api/maintenance</code></td>
+<td>保存全局或指定接口维护模式</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/admin/api/releases</code></td>
+<td>发行文件与更新渠道</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/admin/api/releases/begin</code></td>
+<td>创建分块上传</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/admin/api/releases/chunk</code></td>
+<td>上传二进制块</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/admin/api/releases/finish</code></td>
+<td>校验并完成上传</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/admin/api/releases/cancel</code></td>
+<td>取消上传</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/admin/api/releases/publish</code></td>
+<td>发布更新 feed</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/admin/api/releases/delete</code></td>
+<td>删除未发布文件</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-5">重要边界</h2>
+<ol>
+<li>本包gateway/admin/lx-runtime是从服务器当前文件只读提取后作独立部署适配的完整代码，原始来源及哈希见PROVENANCE.json，不再需要原工作区历史补丁目录才能运行。</li>
+<li>原API路径保持；域名、可信代理、服务地址及数据路径可配置。本文档保留历史版本比较，部署差异见包根CHANGELOG.md及部署文档。</li>
+<li><code>/api/health.version</code> 是网关代码中的字符串，不应当作当前 Android 发行版本或协议版本。</li>
+<li>音源以 <code>/api/sources</code> 的实时返回为准；七个启用音源是历史部署设置，不是永久固定配置。</li>
+<li><code>key</code>、<code>ref</code>、插件 <code>ticket</code>、匿名设备令牌和后台 Cookie 各有不同用途，不能互换。</li>
+<li>搜索可见、检查可用、插件初始化通过、解析成功、网关开始取流、客户端完整播放是不同状态。</li>
+<li>新 Android 2.2.2 自动遵循后台有效默认插件；旧客户端可能保持手动选择。<code>consent=1</code> 的服务端合同仍存在。</li>
+<li>所有示例按单机/进程内缓存实现解释；多实例部署需要额外解决 key、票据和状态共享问题。</li>
+</ol>
+</article><nav class="pagination" aria-label="文档翻页"><a class="next" href="protocol.html"><span>下一篇</span><strong>协议与模型</strong><img src="/assets/icons/arrow-right.svg" alt=""></a></nav><footer class="document-footer"><span>Wristhyme API</span><div><a href="https://afdian.com/a/miaomiaoAssistant" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">支持作者 · 爱发电</a><a href="/LICENSE">许可证</a><a href="/THIRD_PARTY_NOTICES.md">第三方版权</a><a href="README.md">Markdown</a></div></footer></main>
+<aside class="page-toc"><span class="toc-title">本页目录</span><nav aria-label="章节目录"><a class="toc-link depth-2" href="#section-2">阅读入口</a><a class="toc-link depth-2" href="#section-3">服务划分</a><a class="toc-link depth-2" href="#section-4">接口总表</a><a class="toc-link depth-2" href="#section-5">重要边界</a></nav><a class="top-link" href="#content"><img src="/assets/icons/arrow-up.svg" alt="">回到顶部</a></aside></div>
+<dialog id="search-dialog" aria-label="搜索文档"><div class="search-field"><img src="/assets/icons/search.svg" alt=""><input id="search-input" type="search" placeholder="搜索接口、参数或章节" aria-label="搜索接口、参数或章节" autocomplete="off"><button id="close-search" class="icon-button" type="button" aria-label="关闭搜索"><img src="/assets/icons/x.svg" alt=""></button></div><div id="search-results" aria-live="polite"></div></dialog><div class="toast" id="toast" role="status" hidden></div>
+</body></html>

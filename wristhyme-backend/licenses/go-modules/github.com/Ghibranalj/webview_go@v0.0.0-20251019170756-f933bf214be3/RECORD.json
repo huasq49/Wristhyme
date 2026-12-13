@@ -1,0 +1,15 @@
+{
+  "module": "github.com/Ghibranalj/webview_go",
+  "version": "v0.0.0-20251019170756-f933bf214be3",
+  "source_url": "https://goproxy.cn/github.com/!ghibranalj/webview_go/@v/v0.0.0-20251019170756-f933bf214be3.zip",
+  "notices": [
+    "LICENSE",
+    "libs/mswebview2/LICENSE",
+    "libs/webview/LICENSE"
+  ],
+  "archive_sha256": "df08d6cea8de8783b536194dc38438078e8ba5f0ff621100aa3793e8ee729408",
+  "module_h1": "h1:14BcewtjgN0jpNAcrqMsR9+HZgeMKA4o2p6gXREBjO8=",
+  "gosum_expected": "h1:14BcewtjgN0jpNAcrqMsR9+HZgeMKA4o2p6gXREBjO8=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

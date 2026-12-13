@@ -1,0 +1,16 @@
+{
+  "module": "modernc.org/mathutil",
+  "version": "v1.7.1",
+  "source_url": "https://goproxy.cn/modernc.org/mathutil/@v/v1.7.1.zip",
+  "notices": [
+    "AUTHORS",
+    "LICENSE",
+    "mersenne/AUTHORS",
+    "mersenne/LICENSE"
+  ],
+  "archive_sha256": "5be0da18eb557a1198bfe370e37022f2dbdb9cdc5d63130fc8e8330ab240bd2e",
+  "module_h1": "h1:GCZVGXdaN8gTqB1Mf/usp1Y/hSqgI2vAGGP4jZMCxOU=",
+  "gosum_expected": "h1:GCZVGXdaN8gTqB1Mf/usp1Y/hSqgI2vAGGP4jZMCxOU=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

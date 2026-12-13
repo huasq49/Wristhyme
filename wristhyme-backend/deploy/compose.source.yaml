@@ -1,0 +1,7 @@
+# Build the included, unmodified AGPL upstream instead of pulling its image.
+services:
+  upstream:
+    image: wristhyme-upstream-source:20261001
+    build:
+      context: ./vendor/go-music-dl
+      dockerfile: Dockerfile

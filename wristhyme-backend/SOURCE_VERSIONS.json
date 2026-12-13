@@ -1,0 +1,19 @@
+{
+  "go-music-dl": {
+    "url": "https://github.com/guohuiyuan/go-music-dl",
+    "commit": "c1b188c366ece39cb19a61d108e4fbf7c29271e5",
+    "archive_sha256": "a31c89f6bf4001db2ad056e9336451ad48a3b206a02f23ebf65ecdac66f64201",
+    "license": "AGPL-3.0"
+  },
+  "music-lib": {
+    "url": "https://github.com/guohuiyuan/music-lib",
+    "commit_prefix": "28e1080ba416",
+    "license": "AGPL-3.0"
+  },
+  "quickjs-python": {
+    "url": "https://github.com/PetterS/quickjs",
+    "version": "1.19.4",
+    "sdist_sha256": "1205953abc24ff757f4a795304d5d61e4bf1e555c9ef6ec96a132d4b95535484",
+    "license": "MIT"
+  }
+}

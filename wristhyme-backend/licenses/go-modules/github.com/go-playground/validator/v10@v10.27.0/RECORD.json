@@ -1,0 +1,13 @@
+{
+  "module": "github.com/go-playground/validator/v10",
+  "version": "v10.27.0",
+  "source_url": "https://goproxy.cn/github.com/go-playground/validator/v10/@v/v10.27.0.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "8617750e5fa66bdc81b5f8f5c9fe1bc427e000c20093632bd00a26b32dc64eae",
+  "module_h1": "h1:w8+XrWVMhGkxOaaowyKH35gFydVHOvC0/uWoy2Fzwn4=",
+  "gosum_expected": "h1:w8+XrWVMhGkxOaaowyKH35gFydVHOvC0/uWoy2Fzwn4=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

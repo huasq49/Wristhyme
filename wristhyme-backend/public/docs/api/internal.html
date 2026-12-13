@@ -1,0 +1,181 @@
+<!doctype html>
+<!-- Wristhyme contributors; SPDX-License-Identifier: AGPL-3.0-or-later. -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><title>内部服务 · Wristhyme API</title><link rel="icon" href="/assets/icons/audio-lines.svg" type="image/svg+xml"><link rel="stylesheet" href="docs.css"><script src="docs.js" defer></script></head>
+<body><a class="skip-link" href="#content">跳到正文</a><div class="reading-progress" aria-hidden="true"><span id="reading-progress"></span></div>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark"><img src="/assets/icons/audio-lines.svg" alt=""></span><strong>Wristhyme</strong><span class="brand-tag">开发文档</span></a><button class="search-trigger" id="open-search" type="button"><img src="/assets/icons/search.svg" alt=""><span>搜索文档</span></button><nav class="top-links" aria-label="网站导航"><a href="/">服务总览</a><a href="/admin">管理后台</a><a class="source-link" href="/downloads/backend-source.zip">开源源码<img src="/assets/icons/arrow-up-right.svg" alt=""></a></nav><button id="theme-toggle" class="icon-button" type="button" aria-label="切换深色主题" title="切换主题"><img src="/assets/icons/moon.svg" alt=""></button><button class="icon-button mobile-menu" id="menu-toggle" type="button" aria-label="打开文档目录" title="文档目录" aria-expanded="false" aria-controls="sidebar"><img src="/assets/icons/menu.svg" alt=""></button></div></header>
+<button id="drawer-backdrop" type="button" aria-label="关闭文档目录" hidden></button>
+<div class="docs-shell"><aside class="sidebar" id="sidebar"><div class="sidebar-top"><span>文档目录</span><button id="menu-close" class="icon-button" type="button" aria-label="关闭文档目录"><img src="/assets/icons/x.svg" alt=""></button></div><nav class="document-nav" aria-label="文档分类"><a href="index.html"><img src="/assets/icons/book-open.svg" alt=""><span>API 总览</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a><a href="protocol.html"><img src="/assets/icons/book-open.svg" alt=""><span>协议与模型</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a><a href="public.html"><img src="/assets/icons/waypoints.svg" alt=""><span>音乐接口</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a><a href="devices.html"><img src="/assets/icons/book-open.svg" alt=""><span>设备统计</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a><a href="admin.html"><img src="/assets/icons/book-open.svg" alt=""><span>后台接口</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a><a href="internal.html" aria-current="page"><img src="/assets/icons/waypoints.svg" alt=""><span>内部服务</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a><a href="integration.html"><img src="/assets/icons/code-2.svg" alt=""><span>对接文档</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a></nav><div class="sidebar-bottom"><a href="/docs/api/integration.html"><img src="/assets/icons/code-2.svg" alt="">客户端接入</a><a href="/downloads/backend-source.zip"><img src="/assets/icons/download.svg" alt="">下载对应源码</a><span class="license-label">AGPL-3.0</span></div></aside>
+<main id="content" class="document"><div class="breadcrumb"><a href="index.html">文档</a><img src="/assets/icons/chevron-right.svg" alt=""><span>内部服务</span><a class="raw-source" href="internal.md" title="查看 Markdown 原文"><img src="/assets/icons/file-text.svg" alt="">原文</a></div><div class="demo-notice"><strong>示例网站</strong><span>公网音乐 API 已关闭。接口示例供阅读，自建部署后使用。</span></div><details class="mobile-toc"><summary>本页目录<img src="/assets/icons/chevron-down.svg" alt=""></summary><nav aria-label="本页目录"><a class="toc-link depth-2" href="#section-2">1. 管理内部统计</a><a class="toc-link depth-3" href="#section-3">1.1 POST /internal/events</a><a class="toc-link depth-3" href="#section-4">1.2 POST /internal/register</a><a class="toc-link depth-3" href="#section-5">1.3 POST /internal/forget</a><a class="toc-link depth-2" href="#section-6">2. LX运行时</a><a class="toc-link depth-3" href="#section-7">2.1 GET /plugins</a><a class="toc-link depth-3" href="#section-8">2.2 POST /run</a><a class="toc-link depth-3" href="#section-9">2.3 隔离限制</a><a class="toc-link depth-2" href="#section-10">3. go-music-dl上游</a><a class="toc-link depth-3" href="#section-11">3.1 网关实际使用的路由</a><a class="toc-link depth-3" href="#section-12">3.2 上游源码路由索引</a><a class="toc-link depth-2" href="#section-13">4. 反向代理与部署</a></nav></details><article id="article"><h1 id="section-1">内部服务与上游边界</h1>
+<p><a href="./index.html">文档首页</a></p>
+<p>本页用于服务端维护，不是公网客户端接入说明。内部主机名只在部署网络中解析；不要暴露端口8770/8780内部路径，或向第三方发送内部密钥。</p>
+<h2 id="section-2">1. 管理内部统计</h2>
+<p>基地址 <code>http://watch-music-admin:8780</code>。均为POST，头 <code>X-Admin-Internal: &lt;INTERNAL_SECRET&gt;</code>；JSON对象，Content-Length明确，最多65536字节。非POST或密钥不匹配返回404，不向未授权请求暴露内部功能。</p>
+<h3 id="section-3">1.1 <code>POST /internal/events</code></h3>
+<p>body <code>{events: Event[]}</code>，最多128条；网关正常批次最多64条。</p>
+<p>Event字段：<code>ip</code>有效IPv4/IPv6、<code>device</code>可选32位小写hex实例ID、<code>version</code>最多保留32字符、<code>variant</code>最多保留16字符。不提供关键词、播放内容、媒体URL或硬件标识。</p>
+<p>200 <code>{ok:true}</code>。无效事件可跳过；events不是数组或超128条为400。此接口信任内部网关已验证设备令牌，不让客户端直接上报任意设备ID。</p>
+<p>无设备的IP以私有HMAC派生活动ID，kind=legacy_ip；有设备kind=device。撤回实例单向哈希标记存在时过滤该事件。活动最多50000行并保留30天，审计最多10000行并清理30天前内容。</p>
+<h3 id="section-4">1.2 <code>POST /internal/register</code></h3>
+<p>body <code>{ip:string,consent:true,version?:string,variant?:string}</code>。</p>
+<p>200 <code>{token,device_id,online_window_seconds:300,retention_days:30}</code>，与公开register结果相同。400IP/consent错误；403IP被禁；429每IP每小时5次。服务器生成随机实例与HMAC令牌。</p>
+<h3 id="section-5">1.3 <code>POST /internal/forget</code></h3>
+<p>body <code>{token:string}</code>。200 <code>{ok:true}</code>；400凭证无效。删除实例统计并写30天单向哈希撤回标记，不解封设备/IP。</p>
+<p>网关调用超时2秒；事件队列失败允许丢失，不无界重试。注册/撤回错误会转给公开调用者。内部密钥与管理员Cookie、CSRF、SSH密码都不是同一概念。</p>
+<h2 id="section-6">2. LX运行时</h2>
+<p>基地址 <code>http://watch-music-lx:8770</code>。当前协议本身没有公网认证；安全依赖私有网络、不暴露端口、网关只允许已知注册脚本及服务器歌曲。</p>
+<h3 id="section-7">2.1 <code>GET /plugins</code></h3>
+<p>精确路径，无query合同。200：<code>{plugins:Plugin[],runtime:&quot;quickjs-isolated-process&quot;,notice:string}</code>。</p>
+<p>注册表仅列启用项，校验schema/id/完整哈希；条目含id/name/version/sha256/imported和进程内最近status/detail/sources/checked_at。此内部目录没有网关追加的默认别名；网关再过滤启用策略并投影最近取流状态。</p>
+<p>其他路径404。目录生成异常不保证统一JSON错误，应由网关处理为503。</p>
+<h3 id="section-8">2.2 <code>POST /run</code></h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="参数与字段表格"><table>
+<thead>
+<tr>
+<th>body字段</th>
+<th>类型</th>
+<th>要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plugin</code></td>
+<td>string</td>
+<td>当前注册且启用的真实插件ID，不是默认别名</td>
+</tr>
+<tr>
+<td><code>action</code></td>
+<td>string</td>
+<td>probe/musicUrl/lyric/pic</td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td>string</td>
+<td>非probe通常需要wy/tx/kg/kw/mg，必须在脚本初始化声明中</td>
+</tr>
+<tr>
+<td><code>quality</code></td>
+<td>string</td>
+<td>默认128k；musicUrl要求在声明qualitys中</td>
+</tr>
+<tr>
+<td><code>musicInfo</code></td>
+<td>object</td>
+<td>服务器构造的歌曲元数据；probe无需</td>
+</tr>
+</tbody>
+</table></div>
+<p>示例：</p>
+<pre><code class="language-json">{&quot;plugin&quot;:&quot;0123456789abcdef&quot;,&quot;action&quot;:&quot;musicUrl&quot;,&quot;source&quot;:&quot;wy&quot;,&quot;quality&quot;:&quot;128k&quot;,&quot;musicInfo&quot;:{&quot;name&quot;:&quot;示例歌曲&quot;,&quot;singer&quot;:&quot;示例歌手&quot;,&quot;id&quot;:&quot;123456&quot;,&quot;songmid&quot;:&quot;123456&quot;,&quot;albumName&quot;:&quot;示例专辑&quot;,&quot;interval&quot;:&quot;240&quot;}}
+</code></pre>
+<p>网关基础musicInfo包括name/singer/songmid/id/albumName/interval；kg加hash、mg加copyrightId，并仅复制内部extra中的albumId/albumMid/strMediaMid/albumAudioId/_types/types/hash/songmid/copyrightId等允许字段。公开客户端不应构造这些字段绕过歌曲索引。</p>
+<p>200正常业务结果：</p>
+<pre><code class="language-json">{&quot;ok&quot;:true,&quot;value&quot;:&quot;https://public-audio.example.invalid/example.mp3&quot;}
+</code></pre>
+<p>这里URL只是说明；内部可能返回value对象，实际不可假定总是字符串。probe成功为<code>{ok:true,state:&quot;initialized&quot;,sources,detail}</code>。</p>
+<p><strong>内部HTTP200可能业务失败</strong>：<code>{ok:false,detail,error?}</code>，例如执行失败、超时或资源超限。网关probe转422并保留结果；resolve/lyric转422 <code>{error:detail}</code>。body长度非法/插件或动作无效400；双槽忙429；未预期异常500。非/run路径404。</p>
+<p>运行时虽接受pic，当前公开网关没有plugin_pic接口；不能把内部动作枚举当作公网可调用接口。</p>
+<h3 id="section-9">2.3 隔离限制</h3>
+<p>每次创建工作进程，超时28秒，CPU8秒、地址空间180MiB、输出文件1MiB、文件描述符32；QuickJS上下文内存40MiB、栈1MiB。脚本最多14个外部请求，支持GET/POST/HEAD，body小于128KiB，响应最多2MiB，单请求超时1..8秒。</p>
+<p>外部请求通过safenet公共网络校验；不允许任意内网访问。运行时结果不能证明完整音频有效，音频字节由网关在真正取流时验证。脚本初始化/质量声明也不是授权凭证。</p>
+<h2 id="section-10">3. go-music-dl上游</h2>
+<p>默认前缀 <code>/music</code>，端口8080。它的HTML片段路由、配置、本地文件、登录及收藏功能是上游应用能力，<strong>并未等价公开为Wristhyme接口</strong>。</p>
+<h3 id="section-11">3.1 网关实际使用的路由</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="参数与字段表格"><table>
+<thead>
+<tr>
+<th>方法/上游路径</th>
+<th>参数</th>
+<th>典型响应/用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET <code>/music/search</code></td>
+<td>q/sources/type/page_size/page</td>
+<td>song/playlist的HTML片段，网关提取data-*</td>
+</tr>
+<tr>
+<td>GET <code>/music/playlist</code></td>
+<td>source/id/page_size/page</td>
+<td>歌曲HTML及当前页/总页数标记</td>
+</tr>
+<tr>
+<td>GET <code>/music/recommend</code></td>
+<td>sources</td>
+<td>公开推荐HTML，轻量网关去重切页</td>
+</tr>
+<tr>
+<td>GET <code>/music/inspect</code></td>
+<td>id/source/duration/extra等服务器歌曲字段</td>
+<td>JSON valid/url/size/bitrate，网关移除url</td>
+</tr>
+<tr>
+<td>GET <code>/music/lyric</code></td>
+<td>服务器歌曲字段、format=lrc</td>
+<td>原始歌词文本</td>
+</tr>
+<tr>
+<td>GET <code>/music/download</code></td>
+<td>服务器歌曲字段、stream=1</td>
+<td>音频；可转发Range</td>
+</tr>
+</tbody>
+</table></div>
+<p>netease_catalog通过专用Go helper执行官方元数据搜索，不要求通用上游HTML支持相同search_signals；hot_charts访问固定官方主机，不能据此增加任意外部API代理能力。</p>
+<h3 id="section-12">3.2 上游源码路由索引</h3>
+<p>下表仅为本地vendor路由盘点，便于维护者定位源码，<strong>不是宣称生产上游已部署同版或已对公网开放</strong>。上游配置/登录/文件接口的完整细节应在单独维护上游项目时按其当前版本核对，不复用Wristhyme的Cookie/CSRF/设备头。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="参数与字段表格"><table>
+<thead>
+<tr>
+<th>文件（vendor/go-music-dl/internal/web/）</th>
+<th>已注册相对路径和方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>music.go</td>
+<td>GET <code>/</code>、<code>/recommend</code>、<code>/user_playlists</code>、<code>/playlist_categories</code>、<code>/category_playlists</code>、<code>/search</code>、<code>/playlist</code>、<code>/album</code>、<code>/album_jump</code>、<code>/inspect</code>、<code>/switch_source</code>、<code>/cover_proxy</code>、<code>/lyric</code></td>
+</tr>
+<tr>
+<td>music.go</td>
+<td>GET/POST <code>/download</code>、<code>/download_lrc</code>、<code>/download_cover</code>；GET/DELETE <code>/api/downloads/records</code>；POST <code>/api/downloads/precheck</code></td>
+</tr>
+<tr>
+<td>local_music.go</td>
+<td>GET <code>/local_music_page</code>、<code>/local_music</code>、<code>/local_music/duplicates</code>；GET/POST <code>/local_music/cover</code>；POST <code>/local_music/upload</code>、<code>/local_music/batch_match</code>、<code>/local_music/auto_cache</code>、<code>/local_music/reindex</code>；DELETE <code>/local_music</code></td>
+</tr>
+<tr>
+<td>collection.go</td>
+<td>GET <code>/my_collections</code>、<code>/collection</code>；收藏分组<code>/collections</code>下GET/POST空路径、POST <code>/import</code>、PUT/DELETE <code>/:id</code>、GET/POST/DELETE <code>/:id/songs</code>、POST <code>/:id/songs/batch</code></td>
+</tr>
+<tr>
+<td>local_music.go</td>
+<td>收藏分组下POST <code>/:id/local_music</code>、<code>/:id/local_music/batch</code></td>
+</tr>
+<tr>
+<td>auth.go</td>
+<td>GET/POST <code>/setup</code>、<code>/login</code>；POST <code>/logout</code></td>
+</tr>
+<tr>
+<td>qr_login.go</td>
+<td>GET/POST <code>/qr_login/:source</code></td>
+</tr>
+<tr>
+<td>update.go</td>
+<td>GET <code>/app_update/check</code>、<code>/github_proxy/test</code></td>
+</tr>
+<tr>
+<td>server.go</td>
+<td>GET <code>/healthz</code>、<code>/render</code>、<code>/cookies</code>、<code>/settings</code>及静态资源；POST <code>/cookies</code>、<code>/settings</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>拼接前缀后例如<code>/music/api/downloads/records</code>，不是<code>/api/downloads/records</code>。不要把vendor登录、Cookies读写、本地音乐上传/删除代理成公开接口；这些有不同的安全边界。</p>
+<h2 id="section-13">4. 反向代理与部署</h2>
+<p>已找到的Caddy配置：<code>/admin</code>及子路径代理8780；<code>/downloads/*</code>静态服务；<code>/</code>和<code>/LICENSE</code>静态服务；其他路径代理8766。代理覆盖X-Real-IP并移除外来X-Admin-Internal。</p>
+<p>后台body代理限制1500KB，其他网关body4KB；后台响应头等待15秒，音乐55秒。这些是配置证据，不是当前线上已重新核验的数值。发布feed的缓存处理也可能有后续改动，以生产Caddy文件为准。</p>
+<p>只有公开文档中的路径可作为客户端合同；运行时内部/run、管理/internal、go-music-dl配置等不应因代理兜底或源码存在被当作已开放API。</p>
+</article><nav class="pagination" aria-label="文档翻页"><a class="previous" href="admin.html"><span>上一篇</span><strong>后台接口</strong><img src="/assets/icons/arrow-left.svg" alt=""></a><a class="next" href="integration.html"><span>下一篇</span><strong>对接文档</strong><img src="/assets/icons/arrow-right.svg" alt=""></a></nav><footer class="document-footer"><span>Wristhyme API</span><div><a href="https://afdian.com/a/miaomiaoAssistant" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">支持作者 · 爱发电</a><a href="/LICENSE">许可证</a><a href="/THIRD_PARTY_NOTICES.md">第三方版权</a><a href="internal.md">Markdown</a></div></footer></main>
+<aside class="page-toc"><span class="toc-title">本页目录</span><nav aria-label="章节目录"><a class="toc-link depth-2" href="#section-2">1. 管理内部统计</a><a class="toc-link depth-3" href="#section-3">1.1 POST /internal/events</a><a class="toc-link depth-3" href="#section-4">1.2 POST /internal/register</a><a class="toc-link depth-3" href="#section-5">1.3 POST /internal/forget</a><a class="toc-link depth-2" href="#section-6">2. LX运行时</a><a class="toc-link depth-3" href="#section-7">2.1 GET /plugins</a><a class="toc-link depth-3" href="#section-8">2.2 POST /run</a><a class="toc-link depth-3" href="#section-9">2.3 隔离限制</a><a class="toc-link depth-2" href="#section-10">3. go-music-dl上游</a><a class="toc-link depth-3" href="#section-11">3.1 网关实际使用的路由</a><a class="toc-link depth-3" href="#section-12">3.2 上游源码路由索引</a><a class="toc-link depth-2" href="#section-13">4. 反向代理与部署</a></nav><a class="top-link" href="#content"><img src="/assets/icons/arrow-up.svg" alt="">回到顶部</a></aside></div>
+<dialog id="search-dialog" aria-label="搜索文档"><div class="search-field"><img src="/assets/icons/search.svg" alt=""><input id="search-input" type="search" placeholder="搜索接口、参数或章节" aria-label="搜索接口、参数或章节" autocomplete="off"><button id="close-search" class="icon-button" type="button" aria-label="关闭搜索"><img src="/assets/icons/x.svg" alt=""></button></div><div id="search-results" aria-live="polite"></div></dialog><div class="toast" id="toast" role="status" hidden></div>
+</body></html>

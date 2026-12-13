@@ -1,0 +1,17 @@
+{
+  "module": "modernc.org/memory",
+  "version": "v1.11.0",
+  "source_url": "https://goproxy.cn/modernc.org/memory/@v/v1.11.0.zip",
+  "notices": [
+    "AUTHORS",
+    "LICENSE",
+    "LICENSE-GO",
+    "LICENSE-LOGO",
+    "LICENSE-MMAP-GO"
+  ],
+  "archive_sha256": "4930b81d10818a6d11497204fe06b2edc359136a7881586363caa694c8607d0c",
+  "module_h1": "h1:o4QC8aMQzmcwCK3t3Ux/ZHmwFPzE6hf2Y5LbkRs+hbI=",
+  "gosum_expected": "h1:o4QC8aMQzmcwCK3t3Ux/ZHmwFPzE6hf2Y5LbkRs+hbI=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

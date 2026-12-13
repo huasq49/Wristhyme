@@ -1,0 +1,14 @@
+{
+  "module": "github.com/dhowden/tag",
+  "version": "v0.0.0-20240417053706-3d75831295e8",
+  "source_url": "https://goproxy.cn/github.com/dhowden/tag/@v/v0.0.0-20240417053706-3d75831295e8.zip",
+  "notices": [
+    "LICENSE",
+    "internal/id3v1_test/NOTICE.txt"
+  ],
+  "archive_sha256": "a0de35fb50c7979b344a0c5aaf417b25f278ddcec9ac4125cb7ac354913d79b9",
+  "module_h1": "h1:OtSeLS5y0Uy01jaKK4mA/WVIYtpzVm63vLVAPzJXigg=",
+  "gosum_expected": "h1:OtSeLS5y0Uy01jaKK4mA/WVIYtpzVm63vLVAPzJXigg=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

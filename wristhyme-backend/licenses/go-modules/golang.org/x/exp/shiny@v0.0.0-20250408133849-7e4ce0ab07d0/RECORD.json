@@ -1,0 +1,14 @@
+{
+  "module": "golang.org/x/exp/shiny",
+  "version": "v0.0.0-20250408133849-7e4ce0ab07d0",
+  "source_url": "https://goproxy.cn/golang.org/x/exp/shiny/@v/v0.0.0-20250408133849-7e4ce0ab07d0.zip",
+  "notices": [
+    "materialdesign/icons/LICENSE",
+    "LICENSE"
+  ],
+  "archive_sha256": "ef5558389d8e8c1dffea1a054c57ac3aef9fb7d9291255d1c6902c9df9a7140d",
+  "module_h1": "h1:tMSqXTK+AQdW3LpCbfatHSRPHeW6+2WuxaVQuHftn80=",
+  "gosum_expected": "h1:tMSqXTK+AQdW3LpCbfatHSRPHeW6+2WuxaVQuHftn80=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

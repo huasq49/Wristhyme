@@ -1,0 +1,32 @@
+{
+  "project": "lucide-static",
+  "version": "1.49.0",
+  "url": "https://registry.npmjs.org/lucide-static/-/lucide-static-1.49.0.tgz",
+  "sha256": "c8c9d5dcbc50f388afea623ce2bcbef5788eb0b2d084081aa52d6adaae4ebba3",
+  "selected_icons": [
+    "audio-lines",
+    "settings-2",
+    "arrow-up-right",
+    "download",
+    "refresh-cw",
+    "copy",
+    "arrow-right",
+    "waypoints",
+    "code-2",
+    "sliders-horizontal",
+    "folder-code",
+    "book-open",
+    "chevron-right",
+    "search",
+    "moon",
+    "sun",
+    "menu",
+    "x",
+    "file-text",
+    "chevron-down",
+    "arrow-up",
+    "arrow-left",
+    "link",
+    "check"
+  ]
+}

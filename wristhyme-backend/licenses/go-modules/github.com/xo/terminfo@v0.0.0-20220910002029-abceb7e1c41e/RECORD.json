@@ -1,0 +1,13 @@
+{
+  "module": "github.com/xo/terminfo",
+  "version": "v0.0.0-20220910002029-abceb7e1c41e",
+  "source_url": "https://goproxy.cn/github.com/xo/terminfo/@v/v0.0.0-20220910002029-abceb7e1c41e.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "b8f4270191e08e135e932dfe168769046a4268ec7f3892593b1d773b2c5fa4cf",
+  "module_h1": "h1:JVG44RsyaB9T2KIHavMF/ppJZNG9ZpyihvCd0w101no=",
+  "gosum_expected": "h1:JVG44RsyaB9T2KIHavMF/ppJZNG9ZpyihvCd0w101no=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

@@ -1,0 +1,13 @@
+{
+  "module": "github.com/jinzhu/inflection",
+  "version": "v1.0.0",
+  "source_url": "https://goproxy.cn/github.com/jinzhu/inflection/@v/v1.0.0.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "cf1087a6f6653ed5f366f85cf0110bbbf581d4e9bc8a4d1a9b56765d94b546c3",
+  "module_h1": "h1:K317FqzuhWc8YvSVlFMCCUb36O/S9MCKRDI7QkRKD/E=",
+  "gosum_expected": "h1:K317FqzuhWc8YvSVlFMCCUb36O/S9MCKRDI7QkRKD/E=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

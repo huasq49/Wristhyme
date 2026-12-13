@@ -1,0 +1,13 @@
+{
+  "module": "github.com/ncruces/go-strftime",
+  "version": "v1.0.0",
+  "source_url": "https://goproxy.cn/github.com/ncruces/go-strftime/@v/v1.0.0.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "c1a7e718dbf5f779e9fc98b7354ed4d98de2949b83b65837c429b4b2c8c27686",
+  "module_h1": "h1:HMFp8mLCTPp341M/ZnA4qaf7ZlsbTc+miZjCLOFAw7w=",
+  "gosum_expected": "h1:HMFp8mLCTPp341M/ZnA4qaf7ZlsbTc+miZjCLOFAw7w=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

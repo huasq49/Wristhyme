@@ -1,0 +1,13 @@
+{
+  "module": "github.com/mattn/go-isatty",
+  "version": "v0.0.20",
+  "source_url": "https://goproxy.cn/github.com/mattn/go-isatty/@v/v0.0.20.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "f2d5f89ca451577e17464b9bb596dc0d0ecececb5eaa63622c41b57cd0b7b8cc",
+  "module_h1": "h1:xfD0iDuEKnDkl03q4limB+vH+GxLEtL/jb4xVJSWWEY=",
+  "gosum_expected": "h1:xfD0iDuEKnDkl03q4limB+vH+GxLEtL/jb4xVJSWWEY=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

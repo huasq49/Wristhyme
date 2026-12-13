@@ -1,0 +1,13 @@
+{
+  "module": "github.com/charmbracelet/x/term",
+  "version": "v0.2.1",
+  "source_url": "https://goproxy.cn/github.com/charmbracelet/x/term/@v/v0.2.1.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "943ea615acab846478d15fc9b21eb5e47df786577915f84565b6d4b31d4014a0",
+  "module_h1": "h1:AQeHeLZ1OqSXhrAWpYUtZyX1T3zVxfpZuEQMIQaGIAQ=",
+  "gosum_expected": "h1:AQeHeLZ1OqSXhrAWpYUtZyX1T3zVxfpZuEQMIQaGIAQ=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

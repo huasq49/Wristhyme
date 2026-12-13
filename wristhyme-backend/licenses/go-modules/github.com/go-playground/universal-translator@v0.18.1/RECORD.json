@@ -1,0 +1,13 @@
+{
+  "module": "github.com/go-playground/universal-translator",
+  "version": "v0.18.1",
+  "source_url": "https://goproxy.cn/github.com/go-playground/universal-translator/@v/v0.18.1.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "77fc966f2d045c208ddeaa8343924f83688841b6f4c2ae005dc9ea5550c7d171",
+  "module_h1": "h1:Bcnm0ZwsGyWbCzImXv+pAJnYK9S473LQFuzCbDbfSFY=",
+  "gosum_expected": "h1:Bcnm0ZwsGyWbCzImXv+pAJnYK9S473LQFuzCbDbfSFY=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

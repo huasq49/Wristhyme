@@ -1,0 +1,1141 @@
+[
+  {
+    "module": "gioui.org",
+    "version": "v0.9.1-0.20251215212054-7bcb315ee174",
+    "source_url": "https://goproxy.cn/gioui.org/@v/v0.9.1-0.20251215212054-7bcb315ee174.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "d084458c745dc42deb6344e69ce2dc7b692435e72a1543cc207f58bb12a56666",
+    "module_h1": "h1:nh3NC25ouYZo/G7UGhiSnD9zTqoA/vowp0k0ZtCYsFA=",
+    "gosum_expected": "h1:nh3NC25ouYZo/G7UGhiSnD9zTqoA/vowp0k0ZtCYsFA=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "git.wow.st/gmp/jni",
+    "version": "v0.0.0-20210610011705-34026c7e22d0",
+    "source_url": "https://goproxy.cn/git.wow.st/gmp/jni/@v/v0.0.0-20210610011705-34026c7e22d0.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "4bb787b86279d027b272d134a9bf3b74f497a5bdb840b2395860c4ebe6afb171",
+    "module_h1": "h1:bGG/g4ypjrCJoSvFrP5hafr9PPB5aw8SjcOWWila7ZI=",
+    "gosum_expected": "h1:bGG/g4ypjrCJoSvFrP5hafr9PPB5aw8SjcOWWila7ZI=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/Ghibranalj/webview_go",
+    "version": "v0.0.0-20251019170756-f933bf214be3",
+    "source_url": "https://goproxy.cn/github.com/!ghibranalj/webview_go/@v/v0.0.0-20251019170756-f933bf214be3.zip",
+    "notices": [
+      "LICENSE",
+      "libs/mswebview2/LICENSE",
+      "libs/webview/LICENSE"
+    ],
+    "archive_sha256": "df08d6cea8de8783b536194dc38438078e8ba5f0ff621100aa3793e8ee729408",
+    "module_h1": "h1:14BcewtjgN0jpNAcrqMsR9+HZgeMKA4o2p6gXREBjO8=",
+    "gosum_expected": "h1:14BcewtjgN0jpNAcrqMsR9+HZgeMKA4o2p6gXREBjO8=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/charmbracelet/bubbles",
+    "version": "v0.21.0",
+    "source_url": "https://goproxy.cn/github.com/charmbracelet/bubbles/@v/v0.21.0.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "fdfdda9c2605a6898027c9bcd2ffc38abc7cec4beb4087d509694d813c4b1dc9",
+    "module_h1": "h1:9TdC97SdRVg/1aaXNVWfFH3nnLAwOXr8Fn6u6mfQdFs=",
+    "gosum_expected": "h1:9TdC97SdRVg/1aaXNVWfFH3nnLAwOXr8Fn6u6mfQdFs=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/charmbracelet/bubbletea",
+    "version": "v1.3.10",
+    "source_url": "https://goproxy.cn/github.com/charmbracelet/bubbletea/@v/v1.3.10.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "8afc524c11d18878b0ac3426fd3318fdf05ad576e65883c597996296c1b27117",
+    "module_h1": "h1:otUDHWMMzQSB0Pkc87rm691KZ3SWa4KUlvF9nRvCICw=",
+    "gosum_expected": "h1:otUDHWMMzQSB0Pkc87rm691KZ3SWa4KUlvF9nRvCICw=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/charmbracelet/lipgloss",
+    "version": "v1.1.0",
+    "source_url": "https://goproxy.cn/github.com/charmbracelet/lipgloss/@v/v1.1.0.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "22512fd8c211302255bb6f57d8018eed9b8d8f6dd51310512901240bde9b061a",
+    "module_h1": "h1:vYXsiLHVkK7fp74RkV7b2kq9+zDLoEU4MZoFqR/noCY=",
+    "gosum_expected": "h1:vYXsiLHVkK7fp74RkV7b2kq9+zDLoEU4MZoFqR/noCY=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/dhowden/tag",
+    "version": "v0.0.0-20240417053706-3d75831295e8",
+    "source_url": "https://goproxy.cn/github.com/dhowden/tag/@v/v0.0.0-20240417053706-3d75831295e8.zip",
+    "notices": [
+      "LICENSE",
+      "internal/id3v1_test/NOTICE.txt"
+    ],
+    "archive_sha256": "a0de35fb50c7979b344a0c5aaf417b25f278ddcec9ac4125cb7ac354913d79b9",
+    "module_h1": "h1:OtSeLS5y0Uy01jaKK4mA/WVIYtpzVm63vLVAPzJXigg=",
+    "gosum_expected": "h1:OtSeLS5y0Uy01jaKK4mA/WVIYtpzVm63vLVAPzJXigg=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/gin-gonic/gin",
+    "version": "v1.11.0",
+    "source_url": "https://goproxy.cn/github.com/gin-gonic/gin/@v/v1.11.0.zip",
+    "notices": [
+      "AUTHORS.md",
+      "LICENSE"
+    ],
+    "archive_sha256": "ef27dd16d3edd311b60b920d44a57b52b1c208b5bb8a3a6c712945e0f5562cdf",
+    "module_h1": "h1:OW/6PLjyusp2PPXtyxKHU0RbX6I/l28FTdDlae5ueWk=",
+    "gosum_expected": "h1:OW/6PLjyusp2PPXtyxKHU0RbX6I/l28FTdDlae5ueWk=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/gioui-plugins/gio-plugins",
+    "version": "v0.9.2",
+    "source_url": "https://goproxy.cn/github.com/gioui-plugins/gio-plugins/@v/v0.9.2.zip",
+    "notices": [
+      "LICENSE.md",
+      "auth/gioauth/authlayout/internal/LICENSE.md"
+    ],
+    "archive_sha256": "2ed3f0dd87d6c9fe6f9ab19d3b47f4fe2ac3819c6596cbc6602237c91b5323a6",
+    "module_h1": "h1:YYfxpPNKHRXF4hREnHYw4qXsmC4UoQ67D+KnNqYygb0=",
+    "gosum_expected": "h1:YYfxpPNKHRXF4hREnHYw4qXsmC4UoQ67D+KnNqYygb0=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/glebarez/sqlite",
+    "version": "v1.11.0",
+    "source_url": "https://goproxy.cn/github.com/glebarez/sqlite/@v/v1.11.0.zip",
+    "notices": [
+      "License"
+    ],
+    "archive_sha256": "a9484a369604d735f51a19c03b441cf2f2095dc55eff2f43cf3799f15c4fcd9a",
+    "module_h1": "h1:wSG0irqzP6VurnMEpFGer5Li19RpIRi2qvQz++w0GMw=",
+    "gosum_expected": "h1:wSG0irqzP6VurnMEpFGer5Li19RpIRi2qvQz++w0GMw=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/guohuiyuan/music-lib",
+    "version": "v1.1.1-0.20260916154859-28e1080ba416",
+    "source_url": "https://goproxy.cn/github.com/guohuiyuan/music-lib/@v/v1.1.1-0.20260916154859-28e1080ba416.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "1a8b8d94c233598ff3f7b16eb586721d0688af01667df66576765f40a77b7b3d",
+    "module_h1": "h1:k+po7yvWzcwt+4UmH/0xnZWNO5onmcWkP6fN/Dmkwtg=",
+    "gosum_expected": "h1:k+po7yvWzcwt+4UmH/0xnZWNO5onmcWkP6fN/Dmkwtg=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/jchv/go-webview2",
+    "version": "v0.0.0-20260205173254-56598839c808",
+    "source_url": "https://goproxy.cn/github.com/jchv/go-webview2/@v/v0.0.0-20260205173254-56598839c808.zip",
+    "notices": [
+      "LICENSE",
+      "webviewloader/sdk/LICENSE.txt"
+    ],
+    "archive_sha256": "9e488b2fac44a22f73c6c32ef9909820af513eaa2e62fec7d8a4cc0b4f13afe7",
+    "module_h1": "h1:ftnsTqIUH57XQEF+PnXX9++nlHCzdkuB5zbWyMMruZo=",
+    "gosum_expected": "h1:ftnsTqIUH57XQEF+PnXX9++nlHCzdkuB5zbWyMMruZo=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/spf13/cobra",
+    "version": "v1.10.2",
+    "source_url": "https://goproxy.cn/github.com/spf13/cobra/@v/v1.10.2.zip",
+    "notices": [
+      "LICENSE.txt"
+    ],
+    "archive_sha256": "a00aae6fcd631e0fde52c98604452ff70e1b73c3b8a560d68db15aff5e26872d",
+    "module_h1": "h1:DMTTonx5m65Ic0GOoRY2c16WCbHxOOw6xxezuLaBpcU=",
+    "gosum_expected": "h1:DMTTonx5m65Ic0GOoRY2c16WCbHxOOw6xxezuLaBpcU=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "golang.org/x/crypto",
+    "version": "v0.53.0",
+    "source_url": "https://goproxy.cn/golang.org/x/crypto/@v/v0.53.0.zip",
+    "notices": [
+      "LICENSE",
+      "PATENTS"
+    ],
+    "archive_sha256": "90ef99675e16b3e5105a80d93007faaf5de989c21fa5a47339b5062e72320c9e",
+    "module_h1": "h1:QZ4Muo8THX6CizN2vPPd5fBGHyogrdK9fG4wLPFUsto=",
+    "gosum_expected": "h1:QZ4Muo8THX6CizN2vPPd5fBGHyogrdK9fG4wLPFUsto=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "gorm.io/gorm",
+    "version": "v1.31.1",
+    "source_url": "https://goproxy.cn/gorm.io/gorm/@v/v1.31.1.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "0ef3ec61c483c6c7bebaa591dc47ef09946ef606c6ab6cb63b5ea03dd63722d9",
+    "module_h1": "h1:7CA8FTFz/gRfgqgpeKIBcervUn3xSyPUmr6B2WXJ7kg=",
+    "gosum_expected": "h1:7CA8FTFz/gRfgqgpeKIBcervUn3xSyPUmr6B2WXJ7kg=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "gioui.org/shader",
+    "version": "v1.0.8",
+    "source_url": "https://goproxy.cn/gioui.org/shader/@v/v1.0.8.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "f116e8d78442fbfea26f0e89232d94cdcd284206d12dc04f95fc76f076c9badc",
+    "module_h1": "h1:6ks0o/A+b0ne7RzEqRZK5f4Gboz2CfG+mVliciy6+qA=",
+    "gosum_expected": "h1:6ks0o/A+b0ne7RzEqRZK5f4Gboz2CfG+mVliciy6+qA=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/atotto/clipboard",
+    "version": "v0.1.4",
+    "source_url": "https://goproxy.cn/github.com/atotto/clipboard/@v/v0.1.4.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "d67b2c36c662751309fd2ec351df3651584bea840bd27be9a90702c3a238b43f",
+    "module_h1": "h1:EH0zSVneZPSuFR11BlR9YppQTVDbh5+16AmcJi4g1z4=",
+    "gosum_expected": "h1:EH0zSVneZPSuFR11BlR9YppQTVDbh5+16AmcJi4g1z4=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/aymanbagabas/go-osc52/v2",
+    "version": "v2.0.1",
+    "source_url": "https://goproxy.cn/github.com/aymanbagabas/go-osc52/v2/@v/v2.0.1.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "939ebf2a5481f2172e1a5e0c318d05aef5b6d950a960556216c3da7879a927f8",
+    "module_h1": "h1:HwpRHbFMcZLEVr42D4p7XBqjyuxQH5SMiErDT4WkJ2k=",
+    "gosum_expected": "h1:HwpRHbFMcZLEVr42D4p7XBqjyuxQH5SMiErDT4WkJ2k=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/bytedance/sonic",
+    "version": "v1.14.0",
+    "source_url": "https://goproxy.cn/github.com/bytedance/sonic/@v/v1.14.0.zip",
+    "notices": [
+      "LICENSE",
+      "licenses/LICENSE-Drachennest",
+      "licenses/LICENSE-eisel_lemire",
+      "licenses/LICENSE-golang",
+      "licenses/LICENSE-golang-asm",
+      "licenses/LICENSE-simdjson",
+      "licenses/LICENSE-yyjson"
+    ],
+    "archive_sha256": "ed59f43bbc9bedc8a6c372029116aa83fc8fadaafda280ab41a13d2251f17503",
+    "module_h1": "h1:/OfKt8HFw0kh2rj8N0F6C/qPGRESq0BbaNZgcNXXzQQ=",
+    "gosum_expected": "h1:/OfKt8HFw0kh2rj8N0F6C/qPGRESq0BbaNZgcNXXzQQ=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/bytedance/sonic/loader",
+    "version": "v0.3.0",
+    "source_url": "https://goproxy.cn/github.com/bytedance/sonic/loader/@v/v0.3.0.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "fd4f31b860a007dd572b8fc1ecbf8e6a12254ae33a174d29d5feaa8d10e74fc2",
+    "module_h1": "h1:dskwH8edlzNMctoruo8FPTJDF3vLtDT0sXZwvZJyqeA=",
+    "gosum_expected": "h1:dskwH8edlzNMctoruo8FPTJDF3vLtDT0sXZwvZJyqeA=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/charmbracelet/colorprofile",
+    "version": "v0.2.3-0.20250311203215-f60798e515dc",
+    "source_url": "https://goproxy.cn/github.com/charmbracelet/colorprofile/@v/v0.2.3-0.20250311203215-f60798e515dc.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "8df093c3abeab24f9c17464cf222a4f44e3875acc4cd7a071c8b856934bffc2d",
+    "module_h1": "h1:4pZI35227imm7yK2bGPcfpFEmuY1gc2YSTShr4iJBfs=",
+    "gosum_expected": "h1:4pZI35227imm7yK2bGPcfpFEmuY1gc2YSTShr4iJBfs=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/charmbracelet/harmonica",
+    "version": "v0.2.0",
+    "source_url": "https://goproxy.cn/github.com/charmbracelet/harmonica/@v/v0.2.0.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "8494d728916551f0fc9a065fa854dfae2d75c7191ce839bae07de1a6290db40a",
+    "module_h1": "h1:8NxJWRWg/bzKqqEaaeFNipOu77YR5t8aSwG4pgaUBiQ=",
+    "gosum_expected": "h1:8NxJWRWg/bzKqqEaaeFNipOu77YR5t8aSwG4pgaUBiQ=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/charmbracelet/x/ansi",
+    "version": "v0.10.1",
+    "source_url": "https://goproxy.cn/github.com/charmbracelet/x/ansi/@v/v0.10.1.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "572284eda2d84e15af3c8d8cfa8fcdc2992dba9513c1d598d573b87b4f0f84f9",
+    "module_h1": "h1:rL3Koar5XvX0pHGfovN03f5cxLbCF2YvLeyz7D2jVDQ=",
+    "gosum_expected": "h1:rL3Koar5XvX0pHGfovN03f5cxLbCF2YvLeyz7D2jVDQ=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/charmbracelet/x/cellbuf",
+    "version": "v0.0.13-0.20250311204145-2c3ea96c31dd",
+    "source_url": "https://goproxy.cn/github.com/charmbracelet/x/cellbuf/@v/v0.0.13-0.20250311204145-2c3ea96c31dd.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "afb3737da68b726e922e1982d8e2a354fc74ebc9a458879bbc1bbbcd39fda654",
+    "module_h1": "h1:vy0GVL4jeHEwG5YOXDmi86oYw2yuYUGqz6a8sLwg0X8=",
+    "gosum_expected": "h1:vy0GVL4jeHEwG5YOXDmi86oYw2yuYUGqz6a8sLwg0X8=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/charmbracelet/x/term",
+    "version": "v0.2.1",
+    "source_url": "https://goproxy.cn/github.com/charmbracelet/x/term/@v/v0.2.1.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "943ea615acab846478d15fc9b21eb5e47df786577915f84565b6d4b31d4014a0",
+    "module_h1": "h1:AQeHeLZ1OqSXhrAWpYUtZyX1T3zVxfpZuEQMIQaGIAQ=",
+    "gosum_expected": "h1:AQeHeLZ1OqSXhrAWpYUtZyX1T3zVxfpZuEQMIQaGIAQ=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/clipperhouse/stringish",
+    "version": "v0.1.1",
+    "source_url": "https://goproxy.cn/github.com/clipperhouse/stringish/@v/v0.1.1.zip",
+    "notices": [
+      "LICENSE",
+      "utf8/LICENSE"
+    ],
+    "archive_sha256": "b64486091fd9c743a51a025c0c171b0d6f43e5a8fbba799e6d3029f79315621f",
+    "module_h1": "h1:+NSqMOr3GR6k1FdRhhnXrLfztGzuG+VuFDfatpWHKCs=",
+    "gosum_expected": "h1:+NSqMOr3GR6k1FdRhhnXrLfztGzuG+VuFDfatpWHKCs=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/clipperhouse/uax29/v2",
+    "version": "v2.3.0",
+    "source_url": "https://goproxy.cn/github.com/clipperhouse/uax29/v2/@v/v2.3.0.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "511135f99f7f21d94de17848d1fc763be2ba36544ad5a0c1eb24b71f7078e649",
+    "module_h1": "h1:SNdx9DVUqMoBuBoW3iLOj4FQv3dN5mDtuqwuhIGpJy4=",
+    "gosum_expected": "h1:SNdx9DVUqMoBuBoW3iLOj4FQv3dN5mDtuqwuhIGpJy4=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/cloudwego/base64x",
+    "version": "v0.1.6",
+    "source_url": "https://goproxy.cn/github.com/cloudwego/base64x/@v/v0.1.6.zip",
+    "notices": [
+      "LICENSE",
+      "LICENSE-APACHE"
+    ],
+    "archive_sha256": "33ac18dc1e8db381d96eaf64899045dd27db6dbf2f6f2b361a096e2848c8f66f",
+    "module_h1": "h1:t11wG9AECkCDk5fMSoxmufanudBtJ+/HemLstXDLI2M=",
+    "gosum_expected": "h1:t11wG9AECkCDk5fMSoxmufanudBtJ+/HemLstXDLI2M=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/dustin/go-humanize",
+    "version": "v1.0.1",
+    "source_url": "https://goproxy.cn/github.com/dustin/go-humanize/@v/v1.0.1.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "319404ea84c8a4e2d3d83f30988b006e7dd04976de3e1a1a90484ad94679fa46",
+    "module_h1": "h1:GzkhY7T5VNhEkwH0PVJgjz+fX1rhBrR7pRT3mDkpeCY=",
+    "gosum_expected": "h1:GzkhY7T5VNhEkwH0PVJgjz+fX1rhBrR7pRT3mDkpeCY=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/erikgeiser/coninput",
+    "version": "v0.0.0-20211004153227-1c3628e74d0f",
+    "source_url": "https://goproxy.cn/github.com/erikgeiser/coninput/@v/v0.0.0-20211004153227-1c3628e74d0f.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "bd7f9a62374dc4d111863491729763a0eafcdc440d4a6ebead61d3af4a2c3f2f",
+    "module_h1": "h1:Y/CXytFA4m6baUTXGLOoWe4PQhGxaX0KpnayAqC48p4=",
+    "gosum_expected": "h1:Y/CXytFA4m6baUTXGLOoWe4PQhGxaX0KpnayAqC48p4=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/gabriel-vasile/mimetype",
+    "version": "v1.4.8",
+    "source_url": "https://goproxy.cn/github.com/gabriel-vasile/mimetype/@v/v1.4.8.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "46ae70748c5e9444869682b3ceee50ffd58d7886db2ee5cf21e05c6aa3a9b070",
+    "module_h1": "h1:FfZ3gj38NjllZIeJAmMhr+qKL8Wu+nOoI3GqacKw1NM=",
+    "gosum_expected": "h1:FfZ3gj38NjllZIeJAmMhr+qKL8Wu+nOoI3GqacKw1NM=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/gin-contrib/sse",
+    "version": "v1.1.0",
+    "source_url": "https://goproxy.cn/github.com/gin-contrib/sse/@v/v1.1.0.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "8157997f3f5303dcdc8e9a63b886f67164dce3ae50b6811851f1441d7c3e47ee",
+    "module_h1": "h1:n0w2GMuUpWDVp7qSpvze6fAu9iRxJY4Hmj6AmBOU05w=",
+    "gosum_expected": "h1:n0w2GMuUpWDVp7qSpvze6fAu9iRxJY4Hmj6AmBOU05w=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/glebarez/go-sqlite",
+    "version": "v1.21.2",
+    "source_url": "https://goproxy.cn/github.com/glebarez/go-sqlite/@v/v1.21.2.zip",
+    "notices": [
+      "AUTHORS",
+      "LICENSE"
+    ],
+    "archive_sha256": "5a38587f0c33dad0d684ba24bfbef71d9008514031f5599d9e320e8e0b1d4963",
+    "module_h1": "h1:3a6LFC4sKahUunAmynQKLZceZCOzUthkRkEAl9gAXWo=",
+    "gosum_expected": "h1:3a6LFC4sKahUunAmynQKLZceZCOzUthkRkEAl9gAXWo=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/go-playground/locales",
+    "version": "v0.14.1",
+    "source_url": "https://goproxy.cn/github.com/go-playground/locales/@v/v0.14.1.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "f33b53f2eef290d8b43b1011285f1f9cfcb1295c690defcb452598773baace7b",
+    "module_h1": "h1:EWaQ/wswjilfKLTECiXz7Rh+3BjFhfDFKv/oXslEjJA=",
+    "gosum_expected": "h1:EWaQ/wswjilfKLTECiXz7Rh+3BjFhfDFKv/oXslEjJA=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/go-playground/universal-translator",
+    "version": "v0.18.1",
+    "source_url": "https://goproxy.cn/github.com/go-playground/universal-translator/@v/v0.18.1.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "77fc966f2d045c208ddeaa8343924f83688841b6f4c2ae005dc9ea5550c7d171",
+    "module_h1": "h1:Bcnm0ZwsGyWbCzImXv+pAJnYK9S473LQFuzCbDbfSFY=",
+    "gosum_expected": "h1:Bcnm0ZwsGyWbCzImXv+pAJnYK9S473LQFuzCbDbfSFY=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/go-playground/validator/v10",
+    "version": "v10.27.0",
+    "source_url": "https://goproxy.cn/github.com/go-playground/validator/v10/@v/v10.27.0.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "8617750e5fa66bdc81b5f8f5c9fe1bc427e000c20093632bd00a26b32dc64eae",
+    "module_h1": "h1:w8+XrWVMhGkxOaaowyKH35gFydVHOvC0/uWoy2Fzwn4=",
+    "gosum_expected": "h1:w8+XrWVMhGkxOaaowyKH35gFydVHOvC0/uWoy2Fzwn4=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/go-text/typesetting",
+    "version": "v0.3.0",
+    "source_url": "https://goproxy.cn/github.com/go-text/typesetting/@v/v0.3.0.zip",
+    "notices": [
+      "LICENSE",
+      "harfbuzz/LICENSE"
+    ],
+    "archive_sha256": "7b98df240d0bfc7bdf89801f14f407955442c34b3dbfdbf3b846bc59e75ae241",
+    "module_h1": "h1:OWCgYpp8njoxSRpwrdd1bQOxdjOXDj9Rqart9ML4iF4=",
+    "gosum_expected": "h1:OWCgYpp8njoxSRpwrdd1bQOxdjOXDj9Rqart9ML4iF4=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/goccy/go-json",
+    "version": "v0.10.2",
+    "source_url": "https://goproxy.cn/github.com/goccy/go-json/@v/v0.10.2.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "ed9043ee01cc46557c74bcecc625db37ffe3a5c7af219f390a287f44a40c2520",
+    "module_h1": "h1:CrxCmQqYDkv1z7lO7Wbh2HN93uovUHgrECaO5ZrCXAU=",
+    "gosum_expected": "h1:CrxCmQqYDkv1z7lO7Wbh2HN93uovUHgrECaO5ZrCXAU=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/goccy/go-yaml",
+    "version": "v1.18.0",
+    "source_url": "https://goproxy.cn/github.com/goccy/go-yaml/@v/v1.18.0.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "51bf59a85a7e3e2b8e83e5f376a3229b01b673a39601c99e3a2c05931cc3e339",
+    "module_h1": "h1:8W7wMFS12Pcas7KU+VVkaiCng+kG8QiFeFwzFb+rwuw=",
+    "gosum_expected": "h1:8W7wMFS12Pcas7KU+VVkaiCng+kG8QiFeFwzFb+rwuw=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/google/uuid",
+    "version": "v1.6.0",
+    "source_url": "https://goproxy.cn/github.com/google/uuid/@v/v1.6.0.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "d0f02f377217f42702e259684e06441edbf5140dddcc34ba9bea56038b38a6ed",
+    "module_h1": "h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=",
+    "gosum_expected": "h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/inconshreveable/mousetrap",
+    "version": "v1.1.0",
+    "source_url": "https://goproxy.cn/github.com/inconshreveable/mousetrap/@v/v1.1.0.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "526674de624d7db108cfe7653ef110ccdfd97bc85026254224815567928ed243",
+    "module_h1": "h1:wN+x4NVGpMsO7ErUn/mUI3vEoE6Jt13X2s0bqwp9tc8=",
+    "gosum_expected": "h1:wN+x4NVGpMsO7ErUn/mUI3vEoE6Jt13X2s0bqwp9tc8=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/inkeliz/go_inkwasm",
+    "version": "v0.1.23-0.20240519174017-989fbe5b10f6",
+    "source_url": "https://goproxy.cn/github.com/inkeliz/go_inkwasm/@v/v0.1.23-0.20240519174017-989fbe5b10f6.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "b53d17497812ebc1a07618626b940706f02e17cb971964862f56b5cf422c94ea",
+    "module_h1": "h1:zOY3Po61l43KEg+6p+xxEaSAJlBR4a81HRmxqfVOuyw=",
+    "gosum_expected": "h1:zOY3Po61l43KEg+6p+xxEaSAJlBR4a81HRmxqfVOuyw=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/jchv/go-winloader",
+    "version": "v0.0.0-20250406163304-c1995be93bd1",
+    "source_url": "https://goproxy.cn/github.com/jchv/go-winloader/@v/v0.0.0-20250406163304-c1995be93bd1.zip",
+    "notices": [
+      "LICENSE.md"
+    ],
+    "archive_sha256": "5a5269574ad2833cb8a38a792857b32528cea2afac7b76c605670318f300c198",
+    "module_h1": "h1:njuLRcjAuMKr7kI3D85AXWkw6/+v9PwtV6M6o11sWHQ=",
+    "gosum_expected": "h1:njuLRcjAuMKr7kI3D85AXWkw6/+v9PwtV6M6o11sWHQ=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/jinzhu/inflection",
+    "version": "v1.0.0",
+    "source_url": "https://goproxy.cn/github.com/jinzhu/inflection/@v/v1.0.0.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "cf1087a6f6653ed5f366f85cf0110bbbf581d4e9bc8a4d1a9b56765d94b546c3",
+    "module_h1": "h1:K317FqzuhWc8YvSVlFMCCUb36O/S9MCKRDI7QkRKD/E=",
+    "gosum_expected": "h1:K317FqzuhWc8YvSVlFMCCUb36O/S9MCKRDI7QkRKD/E=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/jinzhu/now",
+    "version": "v1.1.5",
+    "source_url": "https://goproxy.cn/github.com/jinzhu/now/@v/v1.1.5.zip",
+    "notices": [
+      "License"
+    ],
+    "archive_sha256": "1223dc55db616f156c1f1467adc2c88f786905df3cc3cb4fd5161badd654c62b",
+    "module_h1": "h1:/o9tlHleP7gOFmsnYNz3RGnqzefHA47wQpKrrdTIwXQ=",
+    "gosum_expected": "h1:/o9tlHleP7gOFmsnYNz3RGnqzefHA47wQpKrrdTIwXQ=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/json-iterator/go",
+    "version": "v1.1.12",
+    "source_url": "https://goproxy.cn/github.com/json-iterator/go/@v/v1.1.12.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "d001ea57081afd0e378467c8f4a9b6a51259996bb8bb763f78107eaf12f99501",
+    "module_h1": "h1:PV8peI4a0ysnczrg+LtxykD8LfKY9ML6u2jnxaEnrnM=",
+    "gosum_expected": "h1:PV8peI4a0ysnczrg+LtxykD8LfKY9ML6u2jnxaEnrnM=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/klauspost/cpuid/v2",
+    "version": "v2.3.0",
+    "source_url": "https://goproxy.cn/github.com/klauspost/cpuid/v2/@v/v2.3.0.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "e6766f75ecfadf12fd045e4bdd9383f2a5bd3f9bd4c88a6db72861c84cf41486",
+    "module_h1": "h1:S4CRMLnYUhGeDFDqkGriYKdfoFlDnMtqTiI/sFzhA9Y=",
+    "gosum_expected": "h1:S4CRMLnYUhGeDFDqkGriYKdfoFlDnMtqTiI/sFzhA9Y=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/leodido/go-urn",
+    "version": "v1.4.0",
+    "source_url": "https://goproxy.cn/github.com/leodido/go-urn/@v/v1.4.0.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "948fe5f705b9eab6c3bc7e34a3ad2549ead87a8f5f73e5a85a8c66f347612ab2",
+    "module_h1": "h1:WT9HwE9SGECu3lg4d/dIA+jxlljEa1/ffXKmRjqdmIQ=",
+    "gosum_expected": "h1:WT9HwE9SGECu3lg4d/dIA+jxlljEa1/ffXKmRjqdmIQ=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/lucasb-eyer/go-colorful",
+    "version": "v1.2.0",
+    "source_url": "https://goproxy.cn/github.com/lucasb-eyer/go-colorful/@v/v1.2.0.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "78d5d0e0737f0f54bbed77b6dfa847d8c871bed2668a9dc44328c7c3411ada10",
+    "module_h1": "h1:1nnpGOrhyZZuNyfu1QjKiUICQ74+3FNCN69Aj6K7nkY=",
+    "gosum_expected": "h1:1nnpGOrhyZZuNyfu1QjKiUICQ74+3FNCN69Aj6K7nkY=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/mattn/go-isatty",
+    "version": "v0.0.20",
+    "source_url": "https://goproxy.cn/github.com/mattn/go-isatty/@v/v0.0.20.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "f2d5f89ca451577e17464b9bb596dc0d0ecececb5eaa63622c41b57cd0b7b8cc",
+    "module_h1": "h1:xfD0iDuEKnDkl03q4limB+vH+GxLEtL/jb4xVJSWWEY=",
+    "gosum_expected": "h1:xfD0iDuEKnDkl03q4limB+vH+GxLEtL/jb4xVJSWWEY=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/mattn/go-localereader",
+    "version": "v0.0.1",
+    "source_url": "https://goproxy.cn/github.com/mattn/go-localereader/@v/v0.0.1.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "aa67306797b071ce93188fe2834f63ffd7963faf623d49229d891ef52e595b35",
+    "module_h1": "h1:ygSAOl7ZXTx4RdPYinUpg6W99U8jWvWi9Ye2JC/oIi4=",
+    "gosum_expected": "h1:ygSAOl7ZXTx4RdPYinUpg6W99U8jWvWi9Ye2JC/oIi4=",
+    "gosum_verified": true,
+    "status": "upstream_repo_notice_collected",
+    "notice_source_url": "https://raw.githubusercontent.com/mattn/go-localereader/master/LICENSE"
+  },
+  {
+    "module": "github.com/mattn/go-runewidth",
+    "version": "v0.0.19",
+    "source_url": "https://goproxy.cn/github.com/mattn/go-runewidth/@v/v0.0.19.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "4a99857860b6c26557e6d275d737df8bc29a542cc28fb041d47a417515906876",
+    "module_h1": "h1:v++JhqYnZuu5jSKrk9RbgF5v4CGUjqRfBm05byFGLdw=",
+    "gosum_expected": "h1:v++JhqYnZuu5jSKrk9RbgF5v4CGUjqRfBm05byFGLdw=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/modern-go/concurrent",
+    "version": "v0.0.0-20180228061459-e0a39a4cb421",
+    "source_url": "https://goproxy.cn/github.com/modern-go/concurrent/@v/v0.0.0-20180228061459-e0a39a4cb421.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "7879936219694facd98a70748597a091690b34e1384a9c6987bd0b2c53c2a052",
+    "module_h1": "h1:ZqeYNhU3OHLH3mGKHDcjJRFFRrJa6eAM5H+CtDdOsPc=",
+    "gosum_expected": "h1:ZqeYNhU3OHLH3mGKHDcjJRFFRrJa6eAM5H+CtDdOsPc=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/modern-go/reflect2",
+    "version": "v1.0.2",
+    "source_url": "https://goproxy.cn/github.com/modern-go/reflect2/@v/v1.0.2.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "f46f41409c2e74293f82cfe6c70b5d582bff8ada0106a7d3ff5706520c50c21c",
+    "module_h1": "h1:xBagoLtFs94CBntxluKeaWgTMpvLxC4ur3nMaC9Gz0M=",
+    "gosum_expected": "h1:xBagoLtFs94CBntxluKeaWgTMpvLxC4ur3nMaC9Gz0M=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/muesli/ansi",
+    "version": "v0.0.0-20230316100256-276c6243b2f6",
+    "source_url": "https://goproxy.cn/github.com/muesli/ansi/@v/v0.0.0-20230316100256-276c6243b2f6.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "59c0d420908d51df3c701510337fbe42bfb4d48fcc5f490b5eb2f36fc25f91b9",
+    "module_h1": "h1:ZK8zHtRHOkbHy6Mmr5D264iyp3TiX5OmNcI5cIARiQI=",
+    "gosum_expected": "h1:ZK8zHtRHOkbHy6Mmr5D264iyp3TiX5OmNcI5cIARiQI=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/muesli/cancelreader",
+    "version": "v0.2.2",
+    "source_url": "https://goproxy.cn/github.com/muesli/cancelreader/@v/v0.2.2.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "f0654e7f8f8a49b02ff10a75ccaa0eb08a65aaacbc45f5ba93305276e2ac7f61",
+    "module_h1": "h1:3I4Kt4BQjOR54NavqnDogx/MIoWBFa0StPA8ELUXHmA=",
+    "gosum_expected": "h1:3I4Kt4BQjOR54NavqnDogx/MIoWBFa0StPA8ELUXHmA=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/muesli/termenv",
+    "version": "v0.16.0",
+    "source_url": "https://goproxy.cn/github.com/muesli/termenv/@v/v0.16.0.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "ba02d3ebd9c1d87e2c2133b1f2bb61a7001b3765196e8016029ce9fe54c5c0fc",
+    "module_h1": "h1:S5AlUN9dENB57rsbnkPyfdGuWIlkmzJjbFf0Tf5FWUc=",
+    "gosum_expected": "h1:S5AlUN9dENB57rsbnkPyfdGuWIlkmzJjbFf0Tf5FWUc=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/ncruces/go-strftime",
+    "version": "v1.0.0",
+    "source_url": "https://goproxy.cn/github.com/ncruces/go-strftime/@v/v1.0.0.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "c1a7e718dbf5f779e9fc98b7354ed4d98de2949b83b65837c429b4b2c8c27686",
+    "module_h1": "h1:HMFp8mLCTPp341M/ZnA4qaf7ZlsbTc+miZjCLOFAw7w=",
+    "gosum_expected": "h1:HMFp8mLCTPp341M/ZnA4qaf7ZlsbTc+miZjCLOFAw7w=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/pelletier/go-toml/v2",
+    "version": "v2.2.4",
+    "source_url": "https://goproxy.cn/github.com/pelletier/go-toml/v2/@v/v2.2.4.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "82162be7b85077f3be49bfe0f1e01f308b9c9554c72a980a22a34432f94885f0",
+    "module_h1": "h1:mye9XuhQ6gvn5h28+VilKrrPoQVanw5PMw/TB0t5Ec4=",
+    "gosum_expected": "h1:mye9XuhQ6gvn5h28+VilKrrPoQVanw5PMw/TB0t5Ec4=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/quic-go/qpack",
+    "version": "v0.5.1",
+    "source_url": "https://goproxy.cn/github.com/quic-go/qpack/@v/v0.5.1.zip",
+    "notices": [
+      "LICENSE.md"
+    ],
+    "archive_sha256": "d895558cd31fe1432b7d738c9977e5c0853f86087ca923d0a30e55b24480a8a5",
+    "module_h1": "h1:giqksBPnT/HDtZ6VhtFKgoLOWmlyo9Ei6u9PqzIMbhI=",
+    "gosum_expected": "h1:giqksBPnT/HDtZ6VhtFKgoLOWmlyo9Ei6u9PqzIMbhI=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/quic-go/quic-go",
+    "version": "v0.54.0",
+    "source_url": "https://goproxy.cn/github.com/quic-go/quic-go/@v/v0.54.0.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "4ca06f3bdd4cb79b5fddd19543bdad542edefb5139cc3750e7ccfdbefcef3338",
+    "module_h1": "h1:6s1YB9QotYI6Ospeiguknbp2Znb/jZYjZLRXn9kMQBg=",
+    "gosum_expected": "h1:6s1YB9QotYI6Ospeiguknbp2Znb/jZYjZLRXn9kMQBg=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/remyoudompheng/bigfft",
+    "version": "v0.0.0-20230129092748-24d4a6f8daec",
+    "source_url": "https://goproxy.cn/github.com/remyoudompheng/bigfft/@v/v0.0.0-20230129092748-24d4a6f8daec.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "9be16c32c384d55d0f7bd7b03f1ff1e9a4e4b91b000f0aa87a567a01b9b82398",
+    "module_h1": "h1:W09IVJc94icq4NjY3clb7Lk8O1qJ8BdBEF8z0ibU0rE=",
+    "gosum_expected": "h1:W09IVJc94icq4NjY3clb7Lk8O1qJ8BdBEF8z0ibU0rE=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/rivo/uniseg",
+    "version": "v0.4.7",
+    "source_url": "https://goproxy.cn/github.com/rivo/uniseg/@v/v0.4.7.zip",
+    "notices": [
+      "LICENSE.txt"
+    ],
+    "archive_sha256": "b995e4aa0cc1e5779cc61138ac925cb8c1e963e40c80e4b93ee8553812ebb792",
+    "module_h1": "h1:WUdvkW8uEhrYfLC4ZzdpI2ztxP1I582+49Oc5Mq64VQ=",
+    "gosum_expected": "h1:WUdvkW8uEhrYfLC4ZzdpI2ztxP1I582+49Oc5Mq64VQ=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/spf13/pflag",
+    "version": "v1.0.9",
+    "source_url": "https://goproxy.cn/github.com/spf13/pflag/@v/v1.0.9.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "83910188d8735f84a48a80ab78351edac0b569896f2b3a244c696a07da9aa5ed",
+    "module_h1": "h1:9exaQaMOCwffKiiiYk6/BndUBv+iRViNW+4lEMi0PvY=",
+    "gosum_expected": "h1:9exaQaMOCwffKiiiYk6/BndUBv+iRViNW+4lEMi0PvY=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/twitchyliquid64/golang-asm",
+    "version": "v0.15.1",
+    "source_url": "https://goproxy.cn/github.com/twitchyliquid64/golang-asm/@v/v0.15.1.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "448f87fb680adda839b60bbaa0b371c28f99f3928dea7a069f42800e5100018d",
+    "module_h1": "h1:SU5vSMR7hnwNxj24w34ZyCi/FmDZTkS4MhqMhdFk5YI=",
+    "gosum_expected": "h1:SU5vSMR7hnwNxj24w34ZyCi/FmDZTkS4MhqMhdFk5YI=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/ugorji/go/codec",
+    "version": "v1.3.0",
+    "source_url": "https://goproxy.cn/github.com/ugorji/go/codec/@v/v1.3.0.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "74f6a21eb0ace6b3b53cdc57b8a6c6e239f1e2288078ebc62864839200e94d62",
+    "module_h1": "h1:Qd2W2sQawAfG8XSvzwhBeoGq71zXOC/Q1E9y/wUcsUA=",
+    "gosum_expected": "h1:Qd2W2sQawAfG8XSvzwhBeoGq71zXOC/Q1E9y/wUcsUA=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/webview/webview_go",
+    "version": "v0.0.0-20240831120633-6173450d4dd6",
+    "source_url": "https://goproxy.cn/github.com/webview/webview_go/@v/v0.0.0-20240831120633-6173450d4dd6.zip",
+    "notices": [
+      "LICENSE",
+      "libs/mswebview2/LICENSE",
+      "libs/webview/LICENSE"
+    ],
+    "archive_sha256": "7d4f308787c25b532a37bca18cf4e77a9865e6202d46393dee7066d9b89097d2",
+    "module_h1": "h1:VQpB2SpK88C6B5lPHTuSZKb2Qee1QWwiFlC5CKY4AW0=",
+    "gosum_expected": "h1:VQpB2SpK88C6B5lPHTuSZKb2Qee1QWwiFlC5CKY4AW0=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "github.com/xo/terminfo",
+    "version": "v0.0.0-20220910002029-abceb7e1c41e",
+    "source_url": "https://goproxy.cn/github.com/xo/terminfo/@v/v0.0.0-20220910002029-abceb7e1c41e.zip",
+    "notices": [
+      "LICENSE"
+    ],
+    "archive_sha256": "b8f4270191e08e135e932dfe168769046a4268ec7f3892593b1d773b2c5fa4cf",
+    "module_h1": "h1:JVG44RsyaB9T2KIHavMF/ppJZNG9ZpyihvCd0w101no=",
+    "gosum_expected": "h1:JVG44RsyaB9T2KIHavMF/ppJZNG9ZpyihvCd0w101no=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "go.uber.org/mock",
+    "version": "v0.5.0",
+    "source_url": "https://goproxy.cn/go.uber.org/mock/@v/v0.5.0.zip",
+    "notices": [
+      "AUTHORS",
+      "LICENSE"
+    ],
+    "archive_sha256": "2ac483710c9e6641baf6c9a4d692912d36967a5ebf1e38d47340507d4b882345",
+    "module_h1": "h1:KAMbZvZPyBPWgD14IrIQ38QCyjwpvVVV6K/bHl1IwQU=",
+    "gosum_expected": "h1:KAMbZvZPyBPWgD14IrIQ38QCyjwpvVVV6K/bHl1IwQU=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "golang.org/x/arch",
+    "version": "v0.20.0",
+    "source_url": "https://goproxy.cn/golang.org/x/arch/@v/v0.20.0.zip",
+    "notices": [
+      "LICENSE",
+      "PATENTS"
+    ],
+    "archive_sha256": "c6650844aa62e39644fa177326badcfb25c2e2cb250c72e2ae21e4cbee3165f8",
+    "module_h1": "h1:dx1zTU0MAE98U+TQ8BLl7XsJbgze2WnNKF/8tGp/Q6c=",
+    "gosum_expected": "h1:dx1zTU0MAE98U+TQ8BLl7XsJbgze2WnNKF/8tGp/Q6c=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "golang.org/x/exp",
+    "version": "v0.0.0-20251023183803-a4bb9ffd2546",
+    "source_url": "https://goproxy.cn/golang.org/x/exp/@v/v0.0.0-20251023183803-a4bb9ffd2546.zip",
+    "notices": [
+      "LICENSE",
+      "PATENTS"
+    ],
+    "archive_sha256": "183b4540aeac7bf32f85390038801ce4c08a268037243220e4415718e12ad719",
+    "module_h1": "h1:mgKeJMpvi0yx/sU5GsxQ7p6s2wtOnGAHZWCHUM4KGzY=",
+    "gosum_expected": "h1:mgKeJMpvi0yx/sU5GsxQ7p6s2wtOnGAHZWCHUM4KGzY=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "golang.org/x/exp/shiny",
+    "version": "v0.0.0-20250408133849-7e4ce0ab07d0",
+    "source_url": "https://goproxy.cn/golang.org/x/exp/shiny/@v/v0.0.0-20250408133849-7e4ce0ab07d0.zip",
+    "notices": [
+      "materialdesign/icons/LICENSE",
+      "LICENSE"
+    ],
+    "archive_sha256": "ef5558389d8e8c1dffea1a054c57ac3aef9fb7d9291255d1c6902c9df9a7140d",
+    "module_h1": "h1:tMSqXTK+AQdW3LpCbfatHSRPHeW6+2WuxaVQuHftn80=",
+    "gosum_expected": "h1:tMSqXTK+AQdW3LpCbfatHSRPHeW6+2WuxaVQuHftn80=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "golang.org/x/image",
+    "version": "v0.26.0",
+    "source_url": "https://goproxy.cn/golang.org/x/image/@v/v0.26.0.zip",
+    "notices": [
+      "LICENSE",
+      "PATENTS"
+    ],
+    "archive_sha256": "2d681963bb2d6d186f0aab77ec95eedde92efce5777119d46fad65af9fa64828",
+    "module_h1": "h1:4XjIFEZWQmCZi6Wv8BoxsDhRU3RVnLX04dToTDAEPlY=",
+    "gosum_expected": "h1:4XjIFEZWQmCZi6Wv8BoxsDhRU3RVnLX04dToTDAEPlY=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "golang.org/x/mod",
+    "version": "v0.37.0",
+    "source_url": "https://goproxy.cn/golang.org/x/mod/@v/v0.37.0.zip",
+    "notices": [
+      "LICENSE",
+      "PATENTS"
+    ],
+    "archive_sha256": "91e8e4e9b74a8706dae808b66538d4ab22befd00c11f34134eb97ff572d52e85",
+    "module_h1": "h1:vF1DjpVEshcIqoEaauuHebaLk1O1forxjxBaVn884JQ=",
+    "gosum_expected": "h1:vF1DjpVEshcIqoEaauuHebaLk1O1forxjxBaVn884JQ=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "golang.org/x/net",
+    "version": "v0.56.0",
+    "source_url": "https://goproxy.cn/golang.org/x/net/@v/v0.56.0.zip",
+    "notices": [
+      "LICENSE",
+      "PATENTS"
+    ],
+    "archive_sha256": "bbc975b3ec9cd86892cfc515badc125657e135c00162d0da5de33f6d07930464",
+    "module_h1": "h1:Rw8j/hFzGvJUZwNBXnAtf5sVDVt+65SK2C7IxCxZt5o=",
+    "gosum_expected": "h1:Rw8j/hFzGvJUZwNBXnAtf5sVDVt+65SK2C7IxCxZt5o=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "golang.org/x/sync",
+    "version": "v0.21.0",
+    "source_url": "https://goproxy.cn/golang.org/x/sync/@v/v0.21.0.zip",
+    "notices": [
+      "LICENSE",
+      "PATENTS"
+    ],
+    "archive_sha256": "ee65459023de7f24836f6e2123144b5329bd0a4d05a87c3c448509378e2e6be7",
+    "module_h1": "h1:HLII4xRRTtCRkxYp4HNFF0Js/Og6q2i++KXbg0gHCwM=",
+    "gosum_expected": "h1:HLII4xRRTtCRkxYp4HNFF0Js/Og6q2i++KXbg0gHCwM=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "golang.org/x/sys",
+    "version": "v0.46.0",
+    "source_url": "https://goproxy.cn/golang.org/x/sys/@v/v0.46.0.zip",
+    "notices": [
+      "LICENSE",
+      "PATENTS"
+    ],
+    "archive_sha256": "36dc83b6bc5884d260cdbd9d09e597b1eed64d15dfdc374ca6e31aef99d533d7",
+    "module_h1": "h1:noSf2Fq6F8DBgS+LysIkx7rIExoNHJsxOAtPp4rthXw=",
+    "gosum_expected": "h1:noSf2Fq6F8DBgS+LysIkx7rIExoNHJsxOAtPp4rthXw=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "golang.org/x/text",
+    "version": "v0.39.0",
+    "source_url": "https://goproxy.cn/golang.org/x/text/@v/v0.39.0.zip",
+    "notices": [
+      "LICENSE",
+      "PATENTS"
+    ],
+    "archive_sha256": "cbfa33111dfa6cbafef63103b82c544d35df425824ac94ea19629a12bdbf0523",
+    "module_h1": "h1:UbZz4pLOvn600D6Oh6GGEI6VAmndrEBLv8/6BEXzyus=",
+    "gosum_expected": "h1:UbZz4pLOvn600D6Oh6GGEI6VAmndrEBLv8/6BEXzyus=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "golang.org/x/tools",
+    "version": "v0.47.0",
+    "source_url": "https://goproxy.cn/golang.org/x/tools/@v/v0.47.0.zip",
+    "notices": [
+      "LICENSE",
+      "PATENTS",
+      "copyright/copyright.go",
+      "copyright/copyright_test.go"
+    ],
+    "archive_sha256": "143d132b519da1454db967febb65241796805d7c9d4752034341c1376fd3d7f1",
+    "module_h1": "h1:7Kn5x/d1svx/PzryTsqeoZN4TZwqeH5pGWjefhLi/1Q=",
+    "gosum_expected": "h1:7Kn5x/d1svx/PzryTsqeoZN4TZwqeH5pGWjefhLi/1Q=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "google.golang.org/protobuf",
+    "version": "v1.36.9",
+    "source_url": "https://goproxy.cn/google.golang.org/protobuf/@v/v1.36.9.zip",
+    "notices": [
+      "LICENSE",
+      "PATENTS"
+    ],
+    "archive_sha256": "a8cd9b7f4b9e2d58784b247f4419b589e5b5286e986adc0477dd77b6994c5bb2",
+    "module_h1": "h1:w2gp2mA27hUeUzj9Ex9FBjsBm40zfaDtEWow293U7Iw=",
+    "gosum_expected": "h1:w2gp2mA27hUeUzj9Ex9FBjsBm40zfaDtEWow293U7Iw=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "modernc.org/libc",
+    "version": "v1.67.6",
+    "source_url": "https://goproxy.cn/modernc.org/libc/@v/v1.67.6.zip",
+    "notices": [
+      "AUTHORS",
+      "LICENSE",
+      "LICENSE-3RD-PARTY.md",
+      "testdata/nsz.repo.hu/libc-test/AUTHORS",
+      "testdata/nsz.repo.hu/libc-test/COPYRIGHT",
+      "testdata/nsz.repo.hu/libc-test/src/math/crlibm/COPYING"
+    ],
+    "archive_sha256": "9a626f7d28c3e9cbc858b066d0263e2c5d310d3dcc79946d2207a0111946c58a",
+    "module_h1": "h1:eVOQvpModVLKOdT+LvBPjdQqfrZq+pC39BygcT+E7OI=",
+    "gosum_expected": "h1:eVOQvpModVLKOdT+LvBPjdQqfrZq+pC39BygcT+E7OI=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "modernc.org/mathutil",
+    "version": "v1.7.1",
+    "source_url": "https://goproxy.cn/modernc.org/mathutil/@v/v1.7.1.zip",
+    "notices": [
+      "AUTHORS",
+      "LICENSE",
+      "mersenne/AUTHORS",
+      "mersenne/LICENSE"
+    ],
+    "archive_sha256": "5be0da18eb557a1198bfe370e37022f2dbdb9cdc5d63130fc8e8330ab240bd2e",
+    "module_h1": "h1:GCZVGXdaN8gTqB1Mf/usp1Y/hSqgI2vAGGP4jZMCxOU=",
+    "gosum_expected": "h1:GCZVGXdaN8gTqB1Mf/usp1Y/hSqgI2vAGGP4jZMCxOU=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "modernc.org/memory",
+    "version": "v1.11.0",
+    "source_url": "https://goproxy.cn/modernc.org/memory/@v/v1.11.0.zip",
+    "notices": [
+      "AUTHORS",
+      "LICENSE",
+      "LICENSE-GO",
+      "LICENSE-LOGO",
+      "LICENSE-MMAP-GO"
+    ],
+    "archive_sha256": "4930b81d10818a6d11497204fe06b2edc359136a7881586363caa694c8607d0c",
+    "module_h1": "h1:o4QC8aMQzmcwCK3t3Ux/ZHmwFPzE6hf2Y5LbkRs+hbI=",
+    "gosum_expected": "h1:o4QC8aMQzmcwCK3t3Ux/ZHmwFPzE6hf2Y5LbkRs+hbI=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  },
+  {
+    "module": "modernc.org/sqlite",
+    "version": "v1.46.1",
+    "source_url": "https://goproxy.cn/modernc.org/sqlite/@v/v1.46.1.zip",
+    "notices": [
+      "AUTHORS",
+      "LICENSE"
+    ],
+    "archive_sha256": "3eeafb5ee4f5c58f5131cb3d4aa0f6faa8175e057dd5291dd39ba954fd365e45",
+    "module_h1": "h1:eFJ2ShBLIEnUWlLy12raN0Z1plqmFX9Qe3rjQTKt6sU=",
+    "gosum_expected": "h1:eFJ2ShBLIEnUWlLy12raN0Z1plqmFX9Qe3rjQTKt6sU=",
+    "gosum_verified": true,
+    "status": "original_notices_collected"
+  }
+]

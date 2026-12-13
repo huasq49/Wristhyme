@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Existing host reverse proxy terminates HTTPS. No internal service is public.
+services:
+  admin:
+    ports: ["127.0.0.1:28780:8780"]
+  gateway:
+    ports: ["127.0.0.1:28766:8766"]
+  caddy:
+    profiles: [bundled-proxy]

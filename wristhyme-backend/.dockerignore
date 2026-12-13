@@ -1,0 +1,11 @@
+.env
+.git
+private-backups
+*.zip
+*.tar.gz
+**/__pycache__
+**/*.pyc
+public/downloads
+plugins
+tests
+vendor

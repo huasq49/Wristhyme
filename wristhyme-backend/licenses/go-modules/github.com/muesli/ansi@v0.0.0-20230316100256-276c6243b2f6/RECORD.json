@@ -1,0 +1,13 @@
+{
+  "module": "github.com/muesli/ansi",
+  "version": "v0.0.0-20230316100256-276c6243b2f6",
+  "source_url": "https://goproxy.cn/github.com/muesli/ansi/@v/v0.0.0-20230316100256-276c6243b2f6.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "59c0d420908d51df3c701510337fbe42bfb4d48fcc5f490b5eb2f36fc25f91b9",
+  "module_h1": "h1:ZK8zHtRHOkbHy6Mmr5D264iyp3TiX5OmNcI5cIARiQI=",
+  "gosum_expected": "h1:ZK8zHtRHOkbHy6Mmr5D264iyp3TiX5OmNcI5cIARiQI=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

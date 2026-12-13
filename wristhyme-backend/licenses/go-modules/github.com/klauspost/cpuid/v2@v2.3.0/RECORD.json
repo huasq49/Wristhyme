@@ -1,0 +1,13 @@
+{
+  "module": "github.com/klauspost/cpuid/v2",
+  "version": "v2.3.0",
+  "source_url": "https://goproxy.cn/github.com/klauspost/cpuid/v2/@v/v2.3.0.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "e6766f75ecfadf12fd045e4bdd9383f2a5bd3f9bd4c88a6db72861c84cf41486",
+  "module_h1": "h1:S4CRMLnYUhGeDFDqkGriYKdfoFlDnMtqTiI/sFzhA9Y=",
+  "gosum_expected": "h1:S4CRMLnYUhGeDFDqkGriYKdfoFlDnMtqTiI/sFzhA9Y=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

@@ -1,0 +1,13 @@
+{
+  "module": "github.com/muesli/cancelreader",
+  "version": "v0.2.2",
+  "source_url": "https://goproxy.cn/github.com/muesli/cancelreader/@v/v0.2.2.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "f0654e7f8f8a49b02ff10a75ccaa0eb08a65aaacbc45f5ba93305276e2ac7f61",
+  "module_h1": "h1:3I4Kt4BQjOR54NavqnDogx/MIoWBFa0StPA8ELUXHmA=",
+  "gosum_expected": "h1:3I4Kt4BQjOR54NavqnDogx/MIoWBFa0StPA8ELUXHmA=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

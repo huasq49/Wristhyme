@@ -1,0 +1,14 @@
+{
+  "module": "github.com/clipperhouse/stringish",
+  "version": "v0.1.1",
+  "source_url": "https://goproxy.cn/github.com/clipperhouse/stringish/@v/v0.1.1.zip",
+  "notices": [
+    "LICENSE",
+    "utf8/LICENSE"
+  ],
+  "archive_sha256": "b64486091fd9c743a51a025c0c171b0d6f43e5a8fbba799e6d3029f79315621f",
+  "module_h1": "h1:+NSqMOr3GR6k1FdRhhnXrLfztGzuG+VuFDfatpWHKCs=",
+  "gosum_expected": "h1:+NSqMOr3GR6k1FdRhhnXrLfztGzuG+VuFDfatpWHKCs=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

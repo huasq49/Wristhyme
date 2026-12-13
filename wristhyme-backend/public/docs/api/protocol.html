@@ -1,0 +1,509 @@
+<!doctype html>
+<!-- Wristhyme contributors; SPDX-License-Identifier: AGPL-3.0-or-later. -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><title>协议与模型 · Wristhyme API</title><link rel="icon" href="/assets/icons/audio-lines.svg" type="image/svg+xml"><link rel="stylesheet" href="docs.css"><script src="docs.js" defer></script></head>
+<body><a class="skip-link" href="#content">跳到正文</a><div class="reading-progress" aria-hidden="true"><span id="reading-progress"></span></div>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark"><img src="/assets/icons/audio-lines.svg" alt=""></span><strong>Wristhyme</strong><span class="brand-tag">开发文档</span></a><button class="search-trigger" id="open-search" type="button"><img src="/assets/icons/search.svg" alt=""><span>搜索文档</span></button><nav class="top-links" aria-label="网站导航"><a href="/">服务总览</a><a href="/admin">管理后台</a><a class="source-link" href="/downloads/backend-source.zip">开源源码<img src="/assets/icons/arrow-up-right.svg" alt=""></a></nav><button id="theme-toggle" class="icon-button" type="button" aria-label="切换深色主题" title="切换主题"><img src="/assets/icons/moon.svg" alt=""></button><button class="icon-button mobile-menu" id="menu-toggle" type="button" aria-label="打开文档目录" title="文档目录" aria-expanded="false" aria-controls="sidebar"><img src="/assets/icons/menu.svg" alt=""></button></div></header>
+<button id="drawer-backdrop" type="button" aria-label="关闭文档目录" hidden></button>
+<div class="docs-shell"><aside class="sidebar" id="sidebar"><div class="sidebar-top"><span>文档目录</span><button id="menu-close" class="icon-button" type="button" aria-label="关闭文档目录"><img src="/assets/icons/x.svg" alt=""></button></div><nav class="document-nav" aria-label="文档分类"><a href="index.html"><img src="/assets/icons/book-open.svg" alt=""><span>API 总览</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a><a href="protocol.html" aria-current="page"><img src="/assets/icons/book-open.svg" alt=""><span>协议与模型</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a><a href="public.html"><img src="/assets/icons/waypoints.svg" alt=""><span>音乐接口</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a><a href="devices.html"><img src="/assets/icons/book-open.svg" alt=""><span>设备统计</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a><a href="admin.html"><img src="/assets/icons/book-open.svg" alt=""><span>后台接口</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a><a href="internal.html"><img src="/assets/icons/waypoints.svg" alt=""><span>内部服务</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a><a href="integration.html"><img src="/assets/icons/code-2.svg" alt=""><span>对接文档</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a></nav><div class="sidebar-bottom"><a href="/docs/api/integration.html"><img src="/assets/icons/code-2.svg" alt="">客户端接入</a><a href="/downloads/backend-source.zip"><img src="/assets/icons/download.svg" alt="">下载对应源码</a><span class="license-label">AGPL-3.0</span></div></aside>
+<main id="content" class="document"><div class="breadcrumb"><a href="index.html">文档</a><img src="/assets/icons/chevron-right.svg" alt=""><span>协议与模型</span><a class="raw-source" href="protocol.md" title="查看 Markdown 原文"><img src="/assets/icons/file-text.svg" alt="">原文</a></div><div class="demo-notice"><strong>示例网站</strong><span>公网音乐 API 已关闭。接口示例供阅读，自建部署后使用。</span></div><details class="mobile-toc"><summary>本页目录<img src="/assets/icons/chevron-down.svg" alt=""></summary><nav aria-label="本页目录"><a class="toc-link depth-2" href="#section-2">1. HTTP 约定</a><a class="toc-link depth-3" href="#section-3">可选客户端身份头</a><a class="toc-link depth-2" href="#section-4">2. 标识与有效期</a><a class="toc-link depth-3" href="#section-5">key 与 ref</a><a class="toc-link depth-3" href="#section-6">默认插件</a><a class="toc-link depth-2" href="#section-7">3. 公共数据模型</a><a class="toc-link depth-3" href="#section-8">3.1 Source</a><a class="toc-link depth-3" href="#section-9">3.2 Song</a><a class="toc-link depth-3" href="#section-10">3.3 Playlist</a><a class="toc-link depth-3" href="#section-11">3.4 网易云 search_signals</a><a class="toc-link depth-2" href="#section-12">4. 错误与状态码</a><a class="toc-link depth-2" href="#section-13">5. 资源与缓存限制</a><a class="toc-link depth-2" href="#section-14">6. 安全与兼容</a></nav></details><article id="article"><h1 id="section-1">协议与数据模型</h1>
+<p><a href="./index.html">文档首页</a></p>
+<p>独立部署说明：文中官方域名为原服务示例，实际使用配置的实例域名；后台ADMIN_ORIGIN要求HTTPS且包含实际非默认端口。可信代理通过TRUSTED_PROXY_IPS显式配置，内部服务/数据路径也已环境化，详见部署文档。初次实例不带旧数据库/密钥/默认插件或原音源启停策略。</p>
+<h2 id="section-2">1. HTTP 约定</h2>
+<ul>
+<li>公开和管理接口基地址均为 <code>https://wristhyme.tolike.cn</code>，路径区分大小写。</li>
+<li>音乐元数据读取为 GET，查询参数采用 URL 编码；不要把中文、<code>ref</code> 或歌单链接手工拼接进 URL。</li>
+<li>写入接口为 POST，JSON 根必须是对象，<code>Content-Type: application/json</code>，须提供一个明确的 <code>Content-Length</code>。设备与后台实现拒绝 <code>Transfer-Encoding</code> 分块上传。</li>
+<li>成功 JSON 没有统一 <code>data</code> 外层，也不是所有接口都返回 <code>ok</code>；按各接口实际结构解析。</li>
+<li>网关 JSON 通常为 <code>application/json; charset=utf-8</code>；音频是二进制，不可调用 JSON 解析器。</li>
+<li>网关/后台通常返回 <code>Cache-Control: no-store</code>、<code>X-Content-Type-Options: nosniff</code>、<code>Referrer-Policy: no-referrer</code>、<code>X-Frame-Options: DENY</code> 及 CSP。静态发布文件遵循反向代理的缓存策略。</li>
+<li>不存在通用的 Bearer/JWT/API Key 鉴权。不要给音乐请求携带管理员 Cookie、内部密钥或平台登录凭证。</li>
+<li>当前代码没有通用 CORS/OPTIONS 支持。原生客户端可访问，浏览器建议同源调用；不能假定跨域前端能直接使用。</li>
+<li>没有统一 HEAD 支持，也没有公共 PUT/PATCH/DELETE 合同。Python 默认处理可能返回 HTML 501，而非 JSON 错误。</li>
+<li>查询解析只使用同名参数的首个值，空值可能被忽略；因此不要依赖重复参数或空参数来表达列表。</li>
+<li>未知查询字段不一定被拒绝，但不能据此声称支持该功能。</li>
+</ul>
+<h3 id="section-3">可选客户端身份头</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="参数与字段表格"><table>
+<thead>
+<tr>
+<th>头</th>
+<th>格式</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>X-Wristhyme-Device</code></td>
+<td>32 位小写十六进制 ID + <code>.</code> + 64 位小写十六进制签名</td>
+<td>已自愿注册实例的统计及设备封禁识别</td>
+</tr>
+<tr>
+<td><code>X-Wristhyme-Version</code></td>
+<td>字符串，观察逻辑最多保留 32 字符</td>
+<td>应用版本</td>
+</tr>
+<tr>
+<td><code>X-Wristhyme-Variant</code></td>
+<td>字符串，最多保留 16 字符</td>
+<td>如 <code>phone</code>、<code>watch</code>、<code>desktop</code>、<code>ios</code></td>
+</tr>
+<tr>
+<td><code>Range</code></td>
+<td>单个 <code>bytes=start-end</code> 范围</td>
+<td>仅音频流请求</td>
+</tr>
+</tbody>
+</table></div>
+<p>设备头不是管理员身份，也不证明物理设备或自然人身份。客户端只应向本站 HTTPS <code>/api/</code> 发送设备凭证，并阻止跨站重定向。</p>
+<p><code>X-Real-IP</code> 由可信反向代理覆盖，仅特定代理地址受信任；不要依靠客户端伪造此头改变限流或封禁。服务端不信任任意 <code>X-Forwarded-For</code>。</p>
+<h2 id="section-4">2. 标识与有效期</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="参数与字段表格"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+<th>生命周期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>source.id</code></td>
+<td>客户端可选音源目录 ID，可为自定义别名</td>
+<td>后台可改名、启停、删除自定义项</td>
+</tr>
+<tr>
+<td><code>source.backend</code> / <code>song.source</code></td>
+<td>实际平台身份，例如 <code>netease</code></td>
+<td>歌曲协议必须保留真实平台，不能替换为别名</td>
+</tr>
+<tr>
+<td><code>song.key</code></td>
+<td>服务器已知歌曲的短期索引，当前生成算法为 SHA256 前 32 位小写 hex</td>
+<td>写入歌曲缓存后 21600 秒；最多 1200 条，可能提前淘汰；重启丢失</td>
+</tr>
+<tr>
+<td><code>song.ref</code></td>
+<td>可恢复歌曲的签名引用</td>
+<td>无内置时间戳过期；依赖签名密钥、合法结构和音源仍启用</td>
+</tr>
+<tr>
+<td><code>plugin.id</code></td>
+<td>脚本原始字节 SHA256 的前 16 位小写 hex</td>
+<td>内容变化会改变 ID；目录启停影响可用性</td>
+</tr>
+<tr>
+<td><code>0000000000000000</code></td>
+<td>跟随后台默认插件的稳定别名</td>
+<td>每次解析映射至当时有效默认，非真实脚本 ID</td>
+</tr>
+<tr>
+<td><code>ticket</code></td>
+<td>插件解析后的随机音频访问票据</td>
+<td>3600 秒；最多 512 条，可能提前淘汰；重启丢失</td>
+</tr>
+<tr>
+<td><code>device_id</code></td>
+<td>随机匿名安装实例 ID</td>
+<td>非硬件 ID；撤回统计后需客户端停止使用旧凭证</td>
+</tr>
+<tr>
+<td>管理 Cookie</td>
+<td>管理会话随机令牌</td>
+<td>8 小时固定有效期；退出、改密码等会使其失效</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-5"><code>key</code> 与 <code>ref</code></h3>
+<p>服务器依据歌曲完整内部对象计算 key，并保存歌曲。客户端不能提交任意平台 ID、标题或 URL 来代替 key。</p>
+<p><code>ref</code> 目前为 <code>base64url(JSON歌曲).HMAC-SHA256</code>，是防篡改引用，<strong>不是加密数据</strong>。客户端应将其视为不透明字符串，不自行解码、修改、生成或提取第三方信息。原有“签名过期”错误文案不表示 ref 有独立 TTL。</p>
+<p>收藏应保存 <code>ref</code>；下次播放可先 <code>/api/restore</code> 获取当前 key。恢复返回的新 key 有可能与原 key 相同，但重新注册缓存项；不要要求 key 一定变化。签名密钥被替换、引用损坏或音源禁用时恢复会失败。</p>
+<p>网易云 <code>search_signals</code> 被排除在歌曲缓存和签名之外，避免搜索排名变化改变歌曲身份。经恢复得到的歌曲通常没有该查询的排序信号。</p>
+<h3 id="section-6">默认插件</h3>
+<ul>
+<li>后台目录 <code>default_plugin</code> 是管理员配置值；<code>effective_default_plugin</code> 是当前实际生效值。</li>
+<li>公开 <code>/api/sources.default_plugin</code> 和 <code>/api/plugins.default_plugin</code> 返回<strong>有效值</strong>，不是必须等于原始配置值。</li>
+<li>没有配置默认时有效值为空，不自动挑插件；原平台 <code>/api/media</code> 仍可使用。</li>
+<li>已配置的插件禁用后，按后台插件创建时间/ID顺序选择其他启用项；全部禁用时为空。原配置插件重新启用后恢复原默认。</li>
+<li>公开插件接口中 <code>plugin</code> 省略、<code>default</code> 或稳定别名都会映射有效默认；没有默认返回 503，<strong>不会自动转为原平台解析</strong>。</li>
+<li>当前 Android 2.2.2 在解析支持的平台前读 <code>/api/sources</code>；有效默认为空才走原平台。获取配置或插件解析失败会报告错误，不静默换源。</li>
+</ul>
+<h2 id="section-7">3. 公共数据模型</h2>
+<h3 id="section-8">3.1 <code>Source</code></h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="参数与字段表格"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>string</td>
+<td>目录 ID；通常 <code>[a-z0-9_]{1,48}</code></td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>展示名称，可被后台修改</td>
+</tr>
+<tr>
+<td><code>backend</code></td>
+<td>string</td>
+<td>基础平台 ID；旧网关可能缺少</td>
+</tr>
+<tr>
+<td><code>plugin</code></td>
+<td>string</td>
+<td>关联插件推荐 ID；未关联或已禁用时为空；不等于自动解析插件</td>
+</tr>
+</tbody>
+</table></div>
+<p>已知基础平台：<code>qq</code>、<code>netease</code>、<code>kugou</code>、<code>kuwo</code>、<code>migu</code>、<code>soda</code>、<code>bilibili</code>、<code>qianqian</code>、<code>joox</code>、<code>jamendo</code>、<code>fivesing</code>、<code>apple</code>。后台支持配置不代表当前公开目录全部启用。</p>
+<p>LX 映射：<code>netease → wy</code>、<code>qq → tx</code>、<code>kugou → kg</code>、<code>kuwo → kw</code>、<code>migu → mg</code>；汽水和哔哩哔哩不在当前网关 LX 映射中。</p>
+<h3 id="section-9">3.2 <code>Song</code></h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="参数与字段表格"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>是否通常存在</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>key</code></td>
+<td>string</td>
+<td>是</td>
+<td>服务器歌曲索引</td>
+</tr>
+<tr>
+<td><code>ref</code></td>
+<td>string</td>
+<td>是</td>
+<td>签名恢复引用</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>是</td>
+<td>标题</td>
+</tr>
+<tr>
+<td><code>artist</code></td>
+<td>string</td>
+<td>是</td>
+<td>歌手/上传者，多人可能以 <code>、</code> 分隔</td>
+</tr>
+<tr>
+<td><code>album</code></td>
+<td>string</td>
+<td>是</td>
+<td>专辑；哔哩哔哩可能为 BV 号</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td>string</td>
+<td>是</td>
+<td>上游通常为秒数字符串，可为空；不是毫秒整数</td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td>string</td>
+<td>是</td>
+<td>基础平台，而非自定义目录别名</td>
+</tr>
+<tr>
+<td><code>original</code></td>
+<td>boolean</td>
+<td>是</td>
+<td>保留的历史标记；false 不证明是翻唱，true 也不构成独立音频鉴定</td>
+</tr>
+<tr>
+<td><code>cover</code></td>
+<td>string</td>
+<td>是</td>
+<td>封面地址或空字符串；不保证能访问，客户端有自己的允许策略</td>
+</tr>
+<tr>
+<td><code>access_hint</code></td>
+<td>string</td>
+<td>否</td>
+<td>平台权限提示，不是权限验证结果</td>
+</tr>
+<tr>
+<td><code>search_signals</code></td>
+<td>object</td>
+<td>否</td>
+<td>网易云搜索的查询相关信号</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>Song</code> 不返回原始平台 <code>id</code>、内部 <code>extra</code> 和上游音频 URL 字段。ref 不透明，不应作为这些字段的公共替代查询接口。</p>
+<h3 id="section-10">3.3 <code>Playlist</code></h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="参数与字段表格"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>string</td>
+<td>平台公共歌单 ID，不是歌曲 key</td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td>string</td>
+<td>基础平台</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>歌单标题</td>
+</tr>
+<tr>
+<td><code>creator</code></td>
+<td>string</td>
+<td>创建者名称，可为空</td>
+</tr>
+<tr>
+<td><code>track_count</code></td>
+<td>string</td>
+<td>HTML 元数据保留为字符串，可能为空，不应强制要求 number</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-11">3.4 网易云 <code>search_signals</code></h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="参数与字段表格"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型/固定值</th>
+<th>意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>policy</code></td>
+<td><code>netease-signals-221</code></td>
+<td>信号合同标识</td>
+</tr>
+<tr>
+<td><code>original_recording</code></td>
+<td>object</td>
+<td><code>status: unknown</code>、<code>rank: 0</code>、<code>references: []</code>、<code>candidate_fields: {}</code></td>
+</tr>
+<tr>
+<td><code>popularity</code></td>
+<td>object</td>
+<td><code>status: unknown</code>、<code>value: null</code>、<code>metric: null</code>、<code>reason</code>、<code>candidate_fields</code></td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>object</td>
+<td><code>status</code>、<code>kinds: string[]</code>、<code>evidence: object[]</code></td>
+</tr>
+<tr>
+<td><code>upstream_index</code></td>
+<td>integer</td>
+<td>原始上游位置，0 起始，包含页偏移</td>
+</tr>
+<tr>
+<td><code>upstream_order_role</code></td>
+<td><code>stable_tiebreak_only_not_popularity</code></td>
+<td>上游位置仅用于稳定兜底</td>
+</tr>
+<tr>
+<td><code>ranking</code></td>
+<td>object，非空查询时存在</td>
+<td><code>relevance</code>、<code>version_intent_misses</code>、<code>original_rank</code>、<code>popularity_rank</code>、<code>version_penalty</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>version.status</code> 为 <code>metadata_hint</code> 或 <code>unmarked_not_original</code>。已识别 kinds：<code>live</code>、<code>cover</code>、<code>remix</code>、<code>instrumental</code>、<code>piano</code>、<code>sped_up</code>、<code>slowed</code>、<code>acoustic</code>、<code>remaster</code>、<code>interlude</code>、<code>rnb</code>。</p>
+<p>证据对象：<code>{kind, field, text, confidence: &quot;metadata_hint&quot;}</code>，来自明确标题版本段或 <code>alia</code>/<code>alias</code>。原唱引用对象：<code>{artist_text, field, text, confidence: &quot;reference_only_not_recording_proof&quot;}</code>。</p>
+<p>候选字段只是未经解释的观察值；标题、权限码、上游次序都不应被展示为真实热度。未标注版本不等于原版。排序范围是当前页，不是全库热度排序。</p>
+<h2 id="section-12">4. 错误与状态码</h2>
+<p>常见错误：</p>
+<pre><code class="language-json">{&quot;error&quot;:&quot;结果已过期，请重新搜索&quot;}
+</code></pre>
+<p>可选附加字段有 <code>code</code>、<code>source</code>、<code>upstream_status</code>、<code>state</code>、<code>songs</code>。插件 probe 失败可能返回 <code>{ok:false, detail, error}</code>；客户端可按 <code>error</code>、<code>detail</code>、HTTP 状态依次降级。<strong>不存在统一业务数字错误码表</strong>；<code>code: access_blocked</code> 是明确存在的例外。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="参数与字段表格"><table>
+<thead>
+<tr>
+<th>HTTP</th>
+<th>典型含义</th>
+<th>客户端处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>正常结果；允许空列表、空歌词、<code>valid:false</code>、内部 <code>ok:false</code></td>
+<td>检查具体业务字段</td>
+</tr>
+<tr>
+<td>206</td>
+<td>上游实际支持的局部音频响应</td>
+<td>核对 Content-Range 后处理续传</td>
+</tr>
+<tr>
+<td>400</td>
+<td>参数/JSON/签名/consent/导入验证失败</td>
+<td>修正请求；不要原样无限重试</td>
+</tr>
+<tr>
+<td>401</td>
+<td>管理会话失效或设备凭证缺失/无效</td>
+<td>重新登录；设备流程先处理同意和凭证</td>
+</tr>
+<tr>
+<td>403</td>
+<td>设备/IP封禁、插件/音源禁用、同源/CSRF失败</td>
+<td>停止当前操作；不自动绕过策略</td>
+</tr>
+<tr>
+<td>404</td>
+<td>路径不存在；内部接口对未授权隐藏</td>
+<td>检查接口、方法及部署版本</td>
+</tr>
+<tr>
+<td>410</td>
+<td>key 或 ticket 失效；key 查找还可能因音源禁用失败</td>
+<td>restore 或重新搜索/解析，避免无界循环</td>
+</tr>
+<tr>
+<td>416</td>
+<td>Range 格式不支持</td>
+<td>改用单范围；根据播放器/下载器策略重试</td>
+</tr>
+<tr>
+<td>422</td>
+<td>插件执行/初始化失败</td>
+<td>查看 detail 或显式切换可用解析方式</td>
+</tr>
+<tr>
+<td>429</td>
+<td>并发/频率限制</td>
+<td>指数退避加随机抖动；不要并发重试</td>
+</tr>
+<tr>
+<td>502</td>
+<td>上游/第三方失败、返回非音频或资源变化</td>
+<td>保留真实错误，允许有限手动重试</td>
+</tr>
+<tr>
+<td>503</td>
+<td>策略、后台或运行时暂不可用；默认插件未设置</td>
+<td>区分配置问题与暂时失败</td>
+</tr>
+<tr>
+<td>504</td>
+<td>原平台音频连接失败/超时分支</td>
+<td>有限重试，不把 JSON 错误保存为音频</td>
+</tr>
+</tbody>
+</table></div>
+<p>没有保证的 <code>Retry-After</code>。原平台上游 401/403/404/429 等通常被包装为外层 502，原值在 <code>upstream_status</code>，不可只看 HTTP 判断平台原因。</p>
+<p>音频响应一旦发送头部，后续断流不能再转为 JSON 错误。HTTP 200 不等于文件完整；完整播放与下载完整性要由客户端核验。</p>
+<h2 id="section-13">5. 资源与缓存限制</h2>
+<p>以下为找到的源码默认值，按进程计算，并非公开吞吐 SLA。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="参数与字段表格"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>普通网关慢请求</td>
+<td>6 个并发槽；通常包括搜索、歌单、歌词、inspect、snapshot、原平台媒体</td>
+</tr>
+<tr>
+<td>插件 probe/resolve/lyric/media</td>
+<td>共用 2 个并发槽，媒体流期间占槽</td>
+</tr>
+<tr>
+<td>插件操作频率</td>
+<td>每真实 IP 60 秒 24 次；probe/resolve/lyric 在同意校验后计数，media 不计入此窗口</td>
+</tr>
+<tr>
+<td>轻量列表</td>
+<td>2 并发槽；缓存 300 秒、最多 40 项</td>
+</tr>
+<tr>
+<td>热榜</td>
+<td>QQ/网易云分别一个互斥加载锁；缓存 300 秒、最多 48 项</td>
+</tr>
+<tr>
+<td>普通搜索</td>
+<td>非空结果缓存 90 秒、最多 100 项；refresh=1 绕过，空结果不提供有效 TTL</td>
+</tr>
+<tr>
+<td>设备注册</td>
+<td>同一 IP 每小时最多 5 次</td>
+</tr>
+<tr>
+<td>活动观察</td>
+<td>每实例/未识别IP约30秒聚合一次；队列1024，满时可丢弃，不阻塞播放</td>
+</tr>
+<tr>
+<td>后台</td>
+<td>12 个并发槽；导入另限 1 个任务</td>
+</tr>
+<tr>
+<td>后台登录</td>
+<td>每IP 15分钟8次，整体15分钟80次，失败尝试也占用</td>
+</tr>
+<tr>
+<td>后台写入</td>
+<td>每会话60秒80次</td>
+</tr>
+<tr>
+<td>设备 POST body</td>
+<td>1..4096 字节；反向代理也有4KB层限制</td>
+</tr>
+<tr>
+<td>登录 body</td>
+<td>1..4096 字节</td>
+</tr>
+<tr>
+<td>后台普通 body</td>
+<td>1..1450000 字节；代理还有1500KB限制</td>
+</tr>
+<tr>
+<td>内部统计 body</td>
+<td>最多65536字节</td>
+</tr>
+<tr>
+<td>LX <code>/run</code> body</td>
+<td>1..32768字节</td>
+</tr>
+<tr>
+<td>歌词读取</td>
+<td>通常最多131072字节；snapshot另读1字节检测超限</td>
+</tr>
+</tbody>
+</table></div>
+<p>服务器搜索/元数据超时通常 12..22 秒；原平台音频连接 35 秒；LX 运行时请求 32 秒、工作进程 28 秒、第三方取流 15 秒。实际端到端可叠加，不应把其中某个值当固定 SLA。</p>
+<h2 id="section-14">6. 安全与兼容</h2>
+<ul>
+<li>网关仅接受服务器已知歌曲，插件媒体仅接受票据；没有公开任意 URL 代理接口。</li>
+<li>歌单链接只提取受支持主机的 ID，不任意抓取用户 URL；短链不展开。</li>
+<li>插件 HTTP 使用 SSRF 防护、公共地址校验及资源限制；启用脚本需要管理员确认信任。</li>
+<li>管理统计包含真实 IP 等敏感运营数据，不应公开导出示例或备份。</li>
+<li>GET 插件 probe/resolve 会执行第三方请求；不要因其是 GET 就进行预取、爬取或浏览器自动探测。</li>
+<li>多实例网关的进程内 key/ticket 需要共享存储或粘性路由，签名密钥也须一致。当前代码不提供这套协调机制。</li>
+<li>接口接受新增字段；客户端应忽略未知字段，但不能把缺失字段填成已确认的热度、原唱、可播放或无损结论。</li>
+</ul>
+</article><nav class="pagination" aria-label="文档翻页"><a class="previous" href="index.html"><span>上一篇</span><strong>API 总览</strong><img src="/assets/icons/arrow-left.svg" alt=""></a><a class="next" href="public.html"><span>下一篇</span><strong>音乐接口</strong><img src="/assets/icons/arrow-right.svg" alt=""></a></nav><footer class="document-footer"><span>Wristhyme API</span><div><a href="https://afdian.com/a/miaomiaoAssistant" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">支持作者 · 爱发电</a><a href="/LICENSE">许可证</a><a href="/THIRD_PARTY_NOTICES.md">第三方版权</a><a href="protocol.md">Markdown</a></div></footer></main>
+<aside class="page-toc"><span class="toc-title">本页目录</span><nav aria-label="章节目录"><a class="toc-link depth-2" href="#section-2">1. HTTP 约定</a><a class="toc-link depth-3" href="#section-3">可选客户端身份头</a><a class="toc-link depth-2" href="#section-4">2. 标识与有效期</a><a class="toc-link depth-3" href="#section-5">key 与 ref</a><a class="toc-link depth-3" href="#section-6">默认插件</a><a class="toc-link depth-2" href="#section-7">3. 公共数据模型</a><a class="toc-link depth-3" href="#section-8">3.1 Source</a><a class="toc-link depth-3" href="#section-9">3.2 Song</a><a class="toc-link depth-3" href="#section-10">3.3 Playlist</a><a class="toc-link depth-3" href="#section-11">3.4 网易云 search_signals</a><a class="toc-link depth-2" href="#section-12">4. 错误与状态码</a><a class="toc-link depth-2" href="#section-13">5. 资源与缓存限制</a><a class="toc-link depth-2" href="#section-14">6. 安全与兼容</a></nav><a class="top-link" href="#content"><img src="/assets/icons/arrow-up.svg" alt="">回到顶部</a></aside></div>
+<dialog id="search-dialog" aria-label="搜索文档"><div class="search-field"><img src="/assets/icons/search.svg" alt=""><input id="search-input" type="search" placeholder="搜索接口、参数或章节" aria-label="搜索接口、参数或章节" autocomplete="off"><button id="close-search" class="icon-button" type="button" aria-label="关闭搜索"><img src="/assets/icons/x.svg" alt=""></button></div><div id="search-results" aria-live="polite"></div></dialog><div class="toast" id="toast" role="status" hidden></div>
+</body></html>

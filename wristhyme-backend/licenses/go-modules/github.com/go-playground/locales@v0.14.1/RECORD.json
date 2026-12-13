@@ -1,0 +1,13 @@
+{
+  "module": "github.com/go-playground/locales",
+  "version": "v0.14.1",
+  "source_url": "https://goproxy.cn/github.com/go-playground/locales/@v/v0.14.1.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "f33b53f2eef290d8b43b1011285f1f9cfcb1295c690defcb452598773baace7b",
+  "module_h1": "h1:EWaQ/wswjilfKLTECiXz7Rh+3BjFhfDFKv/oXslEjJA=",
+  "gosum_expected": "h1:EWaQ/wswjilfKLTECiXz7Rh+3BjFhfDFKv/oXslEjJA=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

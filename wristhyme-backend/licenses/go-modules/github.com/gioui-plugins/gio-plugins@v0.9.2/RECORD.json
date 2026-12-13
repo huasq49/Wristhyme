@@ -1,0 +1,14 @@
+{
+  "module": "github.com/gioui-plugins/gio-plugins",
+  "version": "v0.9.2",
+  "source_url": "https://goproxy.cn/github.com/gioui-plugins/gio-plugins/@v/v0.9.2.zip",
+  "notices": [
+    "LICENSE.md",
+    "auth/gioauth/authlayout/internal/LICENSE.md"
+  ],
+  "archive_sha256": "2ed3f0dd87d6c9fe6f9ab19d3b47f4fe2ac3819c6596cbc6602237c91b5323a6",
+  "module_h1": "h1:YYfxpPNKHRXF4hREnHYw4qXsmC4UoQ67D+KnNqYygb0=",
+  "gosum_expected": "h1:YYfxpPNKHRXF4hREnHYw4qXsmC4UoQ67D+KnNqYygb0=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

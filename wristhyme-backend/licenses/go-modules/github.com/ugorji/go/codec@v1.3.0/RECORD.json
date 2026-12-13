@@ -1,0 +1,13 @@
+{
+  "module": "github.com/ugorji/go/codec",
+  "version": "v1.3.0",
+  "source_url": "https://goproxy.cn/github.com/ugorji/go/codec/@v/v1.3.0.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "74f6a21eb0ace6b3b53cdc57b8a6c6e239f1e2288078ebc62864839200e94d62",
+  "module_h1": "h1:Qd2W2sQawAfG8XSvzwhBeoGq71zXOC/Q1E9y/wUcsUA=",
+  "gosum_expected": "h1:Qd2W2sQawAfG8XSvzwhBeoGq71zXOC/Q1E9y/wUcsUA=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

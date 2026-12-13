@@ -1,0 +1,105 @@
+<!doctype html>
+<!-- Wristhyme contributors; existing authors retain their copyrights.
+SPDX-License-Identifier: AGPL-3.0-or-later
+Source: admin-app/web/index.html; Packaging modifications: 2026-10-01.
+Upstream: guohuiyuan/go-music-dl and music-lib (AGPL-3.0); see THIRD_PARTY_NOTICES.md. -->
+<html lang="zh-CN" data-demo="true">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark"><title>Wristhyme · 管理控制台</title>
+  <link rel="icon" href="/assets/icons/audio-lines.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/admin/style.css?v=ui230"><script src="/admin/i18n.js?v=ui230" defer></script><script src="/admin/demo.js?v=ui230" defer></script><script src="/admin/app.js?v=ui230" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳至主要内容</a>
+<div id="message" class="toast" role="status" aria-live="polite" hidden><span id="message-icon" aria-hidden="true"></span><span id="message-text"></span><button id="message-close" class="icon-button" type="button" aria-label="关闭提示" data-icon="close"></button></div>
+<section id="login" class="login-page">
+  <div class="login-story">
+    <a class="brand" href="/" aria-label="Wristhyme 官网"><span class="brand-mark" aria-hidden="true">w<span>·</span></span><span>Wristhyme<small>ADMIN CONSOLE</small></span></a>
+    <div class="login-copy"><span class="eyebrow">YOUR MUSIC. YOUR CONTROL.</span><h1>管理有序，<br>音乐自由。</h1><p>设备、音源与访问策略，<br>在一个清晰的工作空间里掌握。</p><div class="login-tags"><span>设备活动</span><span>音源管理</span><span>安全控制</span></div></div>
+    <p class="login-foot">私有管理入口 · 最小化数据采集</p>
+  </div>
+  <div class="login-form-wrap">
+    <div class="login-controls"><label class="sr-only" for="login-language">语言</label><select id="login-language" data-language aria-label="语言"><option value="zh">中文</option><option value="en">English</option></select><button class="icon-button" type="button" data-theme-toggle aria-label="切换深浅主题" data-icon="sun"></button></div>
+    <div class="login-card"><span class="brand-mark mobile-brand" aria-hidden="true">w<span>·</span></span><span class="eyebrow">WELCOME BACK</span><h2>登录管理控制台</h2><p class="muted">使用独立管理员账号，继续管理你的音乐服务。</p>
+      <form id="login-form">
+        <label>管理员账号<input name="username" autocomplete="username" value="admin" required maxlength="80" spellcheck="false"></label>
+        <label for="login-password">密码</label><div class="password-field"><input id="login-password" name="password" type="password" autocomplete="current-password" required minlength="12" maxlength="256"><button id="password-toggle" class="icon-button" type="button" aria-label="显示密码" aria-pressed="false" data-icon="eye"></button></div>
+        <button class="primary full" type="submit" data-action id="login-submit">登录控制台 <span data-icon="arrow" aria-hidden="true"></span></button>
+      </form>
+      <p id="session-status" class="session-note" role="status">正在检查登录状态…</p>
+      <div class="login-security"><span data-icon="shield" aria-hidden="true"></span><span>会话有效期 8 小时。后台密码与服务器 SSH 密码独立，请勿混用。</span></div>
+    </div><p class="login-copyright">Wristhyme / Administration</p>
+  </div>
+</section>
+<div id="panel" class="app-shell" hidden>
+  <button id="drawer-backdrop" class="drawer-backdrop" type="button" aria-label="关闭导航" hidden></button>
+  <aside id="sidebar" class="sidebar" aria-label="主导航">
+    <div class="sidebar-brand"><a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true">w<span>·</span></span><span>Wristhyme<small>管理控制台</small></span></a><button id="drawer-close" type="button" class="icon-button mobile-only" aria-label="关闭导航" data-icon="close"></button></div>
+    <span class="nav-caption">工作空间</span>
+    <nav id="navigation">
+      <a href="#overview" data-route="overview"><span data-icon="grid" aria-hidden="true"></span><span>总览</span></a>
+      <a href="#devices" data-route="devices"><span data-icon="devices" aria-hidden="true"></span><span>设备与访问</span></a>
+      <a href="#bans" data-route="bans"><span data-icon="shield" aria-hidden="true"></span><span>封禁管理</span></a>
+      <span class="nav-caption">资源管理</span>
+      <a href="#plugins" data-route="plugins"><span data-icon="puzzle" aria-hidden="true"></span><span>插件管理</span><span id="nav-plugin-count" class="nav-count">—</span></a>
+      <a href="#sources" data-route="sources"><span data-icon="music" aria-hidden="true"></span><span>音源目录</span></a>
+      <a href="#releases" data-route="releases"><span data-icon="download" aria-hidden="true"></span><span>发布管理</span></a>
+      <a href="#operations" data-route="operations"><span data-icon="activity" aria-hidden="true"></span><span>API 运维</span></a>
+      <span class="nav-caption">系统</span>
+      <a href="#security" data-route="security"><span data-icon="settings" aria-hidden="true"></span><span>安全设置</span></a>
+      <a href="#audit" data-route="audit"><span data-icon="list" aria-hidden="true"></span><span>操作日志</span></a>
+    </nav>
+    <div class="sidebar-bottom"><div class="privacy-note"><span data-icon="lock" aria-hidden="true"></span><div>隐私优先<small>不记录搜索词或播放内容<br>活动统计保留 30 天</small></div></div><a href="/" target="_blank" rel="noopener noreferrer" class="site-link">打开官网 <span data-icon="external" aria-hidden="true"></span></a></div>
+  </aside>
+  <div id="workspace" class="workspace">
+    <header class="topbar">
+      <div class="topbar-left"><button id="drawer-open" class="icon-button mobile-only" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="sidebar" data-icon="menu"></button><span class="breadcrumb">控制台 <span>/</span> <strong id="breadcrumb-title">总览</strong></span><select data-language aria-label="语言"><option value="zh">中文</option><option value="en">English</option></select></div>
+      <div class="topbar-actions"><span id="sync-status" class="sync-status">等待同步</span><button id="refresh" class="icon-button" type="button" aria-label="刷新后台数据" title="刷新后台数据" data-action data-icon="refresh"></button><button class="icon-button" type="button" data-theme-toggle aria-label="切换深浅主题" data-icon="sun"></button><div class="account"><span class="avatar" aria-hidden="true">A</span><span id="account-name">管理员</span></div><button id="logout" class="icon-button" type="button" aria-label="退出登录" title="退出登录" data-action data-icon="logout"></button></div>
+    </header>
+    <main id="main-content" tabindex="-1">
+      <div class="page-heading"><div><span class="eyebrow" id="page-kicker">WORKSPACE OVERVIEW</span><h1 id="page-title" tabindex="-1">总览</h1><p id="page-description">掌握设备活动与资源状态。</p></div><div class="heading-meta"><span class="subtle-badge">私有管理控制台</span><span id="last-updated">尚未同步数据</span></div></div>
+      <section id="overview" class="view" aria-labelledby="page-title">
+        <div id="stats" class="stats-grid" aria-label="活动统计"><div class="empty-state">正在读取真实活动数据…</div></div>
+        <div class="overview-grid">
+          <article class="card"><div class="card-heading"><div><h2>资源概况</h2><p>已导入不代表可播放</p></div><span class="icon-tile" data-icon="music" aria-hidden="true"></span></div><div id="resource-summary" class="resource-summary"><p class="muted">等待数据</p></div><div class="card-links"><a href="#plugins">管理插件 <span data-icon="arrow" aria-hidden="true"></span></a><a href="#sources">管理音源 <span data-icon="arrow" aria-hidden="true"></span></a></div></article>
+          <article class="card"><div class="card-heading"><div><h2>最近活动</h2><p>当前设备页最近 5 条记录</p></div><a href="#devices" class="text-link">查看设备</a></div><div id="recent-activity" class="activity-list"><p class="muted">等待数据</p></div></article>
+        </div>
+        <div class="notice"><span data-icon="info" aria-hidden="true"></span><div><strong>统计口径</strong><p id="stats-note">匿名安装设备与访问 IP 分开统计，不计作注册用户数。</p><p>在线 = 最近 5 分钟有 API 活动，不表示正在播放。2.1.9 用户可自愿开启匿名统计；无凭证的访问仅列为 IP。事件按 30 秒抽样。</p></div></div>
+      </section>
+      <section id="devices" class="view" hidden aria-labelledby="page-title">
+        <article class="card table-card"><div class="card-heading"><div><h2>设备与访问记录 <span id="device-count" class="count">—</span></h2><p>每页 100 条；搜索和筛选仅作用于当前页。</p></div><span class="subtle-badge">保留 30 天</span></div><div class="filterbar"><label class="search-field"><span data-icon="search" aria-hidden="true"></span><input id="device-search" type="search" placeholder="搜索当前页的 ID、IP 或版本" aria-label="搜索当前页设备"></label><label class="filter-label"><span class="sr-only">设备类型</span><select id="device-kind"><option value="all">全部类型</option><option value="device">匿名安装设备</option><option value="legacy_ip">未识别 IP</option></select></label><label class="filter-label"><span class="sr-only">在线状态</span><select id="device-status"><option value="all">全部状态</option><option value="online">在线</option><option value="offline">离线</option></select></label></div><div id="device-table" class="table"></div><div class="pagination"><span id="page">第 1 页</span><div><button id="previous" type="button" data-action>上一页</button><button id="next" type="button" data-action>下一页</button></div></div></article>
+      </section>
+      <section id="bans" class="view" hidden aria-labelledby="page-title">
+        <div class="notice warning"><span data-icon="shield" aria-hidden="true"></span><p>仅限制音乐 API，不影响后台、官网和下载。IP 封禁可能影响同一网络下多个用户；匿名设备凭证可被清除或省略。已建立的音频流不会被强制断开。</p></div>
+        <article class="card"><div class="card-heading"><div><h2>添加访问限制</h2><p>确认目标与期限后执行，可随时手动解封。</p></div></div><form id="ban-form" class="form-grid"><label>限制类型<select name="kind"><option value="ip">IP / CIDR 网段</option><option value="device">匿名设备 ID</option></select></label><label class="span-2">目标<input name="target" required maxlength="100" placeholder="例如 203.0.113.1 或 203.0.113.0/24" spellcheck="false"></label><label>有效时长（小时）<input name="hours" type="number" min="0" max="8760" value="24" required><small>0 表示永久，最大 8760 小时</small></label><label class="span-3">限制原因<input name="reason" maxlength="200" placeholder="可选，便于后续追溯"></label><div class="form-action"><button type="submit" class="danger-solid" data-action><span data-icon="shield" aria-hidden="true"></span>确认封禁</button></div></form></article>
+        <article class="card table-card"><div class="card-heading"><div><h2>封禁记录 <span id="ban-count" class="count">—</span></h2><p>最多显示最近 500 条。清除设备统计不会解除封禁。</p></div><label class="filter-label"><span class="sr-only">封禁状态</span><select id="ban-status"><option value="all">全部记录</option><option value="active">生效中</option><option value="expired">已到期</option></select></label></div><div id="ban-table" class="table"></div></article>
+      </section>
+      <section id="plugins" class="view" hidden aria-labelledby="page-title">
+        <article class="card table-card"><div class="card-heading"><div><h2>LX 音源插件 <span id="plugin-count" class="count">—</span></h2><p>修改显示名不改变脚本 ID 或原始文件。</p></div><a class="button primary" href="#plugins" id="jump-import"><span data-icon="plus" aria-hidden="true"></span>导入插件</a></div><div class="filterbar"><label class="search-field"><span data-icon="search" aria-hidden="true"></span><input id="plugin-search" type="search" placeholder="搜索名称、ID 或来源" aria-label="搜索插件"></label><label class="filter-label"><span class="sr-only">插件状态</span><select id="plugin-status"><option value="all">全部状态</option><option value="enabled">已启用</option><option value="disabled">已禁用</option></select></label></div><form id="default-plugin-form" class="form-grid"><label>默认解析插件<select id="default-plugin-select" name="id" aria-describedby="default-plugin-note"><option value="">未指定（保持原解析）</option></select></label><div class="form-footer"><p id="default-plugin-note">客户端选择「跟随后台默认」后生效；不覆盖手动选择。禁用默认插件后回退至其他已启用插件，没有可用插件时提示不可用。</p><div class="default-plugin-actions"><span id="default-plugin-dirty" class="muted" role="status"></span><button type="button" id="default-plugin-reset">恢复当前设置</button><button type="submit" class="primary" data-action>保存默认插件</button></div></div></form><div id="plugin-table" class="table"></div></article>
+        <div class="notice"><span data-icon="info" aria-hidden="true"></span><p>新导入脚本默认禁用，需明确确认信任后启用。任意 JS 可上传，运行仍需兼容 LX 协议。静态校验不是安全审计，也不代表兼容或可播放；后台不会为了验证而执行脚本。</p></div>
+        <div id="import-area" class="two-columns"><article class="card"><div class="card-heading"><div><span class="icon-tile" data-icon="github" aria-hidden="true"></span><h2>从 GitHub 拉取</h2><p>公开仓库 · 固定提交 · 单个 .js 文件</p></div></div><form id="github-form"><label>脚本地址<input name="url" type="url" required placeholder="https://github.com/owner/repo/blob/commit/path.js" maxlength="1500" spellcheck="false"><small>必须包含完整 40 位 commit SHA，不支持 main 等分支名。</small></label><label>SHA-256 校验值 <span class="optional">可选</span><input name="sha256" maxlength="64" pattern="[a-fA-F0-9]{64}" placeholder="64 位十六进制校验值" spellcheck="false"></label><button type="submit" class="primary" data-action><span data-icon="download" aria-hidden="true"></span>拉取并导入</button></form></article><article class="card"><div class="card-heading"><div><span class="icon-tile" data-icon="upload" aria-hidden="true"></span><h2>本地文件导入</h2><p>任意 UTF-8 .js · 最大 1 MiB</p></div></div><form id="upload-form"><label class="file-field">选择 .js 文件<input name="file" type="file" accept=".js" required><small id="file-description">文件仅上传至本站托管目录，导入后不会自动启用。</small></label><label>SHA-256 校验值 <span class="optional">可选</span><input name="sha256" maxlength="64" pattern="[a-fA-F0-9]{64}" placeholder="64 位十六进制校验值" spellcheck="false"></label><button type="submit" class="primary" data-action><span data-icon="upload" aria-hidden="true"></span>上传并导入</button></form></article></div>
+      </section>
+      <section id="sources" class="view" hidden aria-labelledby="page-title">
+        <article class="card table-card"><div class="card-heading"><div><h2>音源目录 <span id="source-count" class="count">—</span></h2><p>新版客户端刷新目录后同步名称与启停状态。</p></div><a class="button primary" href="#sources" id="jump-source"><span data-icon="plus" aria-hidden="true"></span>新增音源</a></div><div class="filterbar"><label class="search-field"><span data-icon="search" aria-hidden="true"></span><input id="source-search" type="search" placeholder="搜索名称、ID 或基础平台" aria-label="搜索音源"></label><label class="filter-label"><span class="sr-only">音源状态</span><select id="source-status"><option value="all">全部状态</option><option value="enabled">已启用</option><option value="disabled">已禁用</option></select></label></div><div id="source-table" class="table"></div></article>
+        <article id="source-editor" class="card"><div class="card-heading"><div><h2>新增音源配置</h2><p>创建现有平台的自定义别名，添加后默认禁用。</p></div></div><form id="source-form" class="form-grid three"><label>显示名称<input name="name" required maxlength="80" placeholder="给音源起一个易识别的名字"></label><label>基础平台<select name="backend" id="backends" required></select></label><label>关联插件<select name="plugin" id="source-plugin"><option value="">默认解析</option></select></label><div class="form-footer"><p>未知平台需另写适配器，不能只填 URL。关联插件仍须客户端用户确认后选择。</p><button type="submit" class="primary" data-action><span data-icon="plus" aria-hidden="true"></span>添加配置</button></div></form></article>
+      </section>
+      <section id="releases" class="view" hidden aria-labelledby="page-title">
+        <div class="notice"><span data-icon="info" aria-hidden="true"></span><p>上传不等于发布。发布前请核对包名、版本和签名，SHA-256 校验不替代签名审核。</p></div>
+        <div class="two-columns"><article class="card"><h2>上传发行文件</h2><form id="release-upload-form"><label>安装包或源码包<input name="file" type="file" accept=".apk,.ipa,.zip,.exe,.msi,.dmg,.deb,.rpm,.appimage" required></label><label>预期 SHA-256<input name="sha256" maxlength="64" pattern="[a-fA-F0-9]{64}" placeholder="可选"></label><progress id="release-progress" value="0" max="100" hidden></progress><p id="release-upload-status" role="status"></p><div class="release-actions"><button type="submit" class="primary" data-action><span data-icon="upload"></span>上传文件</button><button type="button" id="release-cancel" hidden>取消上传</button></div></form></article>
+        <article class="card"><h2>发布更新</h2><form id="release-publish-form"><label>发行渠道<select name="channel"><option value="phone">手机</option><option value="watch">手表</option><option value="desktop">桌面</option><option value="ios">iOS</option></select></label><label>发行文件<select name="filename" id="release-file" required></select></label><div class="form-grid"><label>版本名称<input name="versionName" placeholder="1.0.0" pattern="[0-9]+\.[0-9]+\.[0-9]+" required></label><label>版本编号<input name="versionCode" type="number" min="1" required></label><label>最低 Android SDK<input name="minSdk" type="number" value="23" min="23" max="100"></label></div><label>更新说明<textarea name="notes" maxlength="4000" rows="3"></textarea></label><button type="submit" class="primary" data-action><span data-icon="check"></span>发布更新</button></form></article></div>
+        <article class="card table-card"><div class="card-heading"><h2>已上传文件</h2></div><div id="release-table" class="table"></div></article><article class="card"><h2>更新渠道</h2><div id="release-feeds"></div></article>
+      </section>
+      <section id="operations" class="view" hidden aria-labelledby="page-title"><article class="card"><h2>维护模式</h2><form id="maintenance-form"><label class="checkbox-row"><input type="checkbox" name="enabled" id="maintenance-enabled">启用维护模式</label><label>维护提示<input name="message" id="maintenance-message" maxlength="200" required></label><label>重试间隔（秒）<input name="retry_after" id="maintenance-retry" type="number" min="30" max="86400" value="300" required></label><label>接口范围<select name="scope" id="maintenance-scope"><option value="all">全部音乐 API</option><option value="selected">指定接口</option></select></label><fieldset id="maintenance-paths" hidden><legend>选择维护接口</legend></fieldset><p class="muted">健康检查、隐私说明和统计撤回保持可用。已开始的音频流不会被强制中断。</p><button type="submit" class="primary" data-action>保存维护设置</button></form><p id="maintenance-state" role="status"></p></article></section>
+      <section id="security" class="view" hidden aria-labelledby="page-title">
+        <div class="security-grid"><article class="card"><div class="card-heading"><div><h2>修改管理员密码</h2><p>修改成功后，所有已登录会话立即失效。</p></div><span class="icon-tile" data-icon="lock" aria-hidden="true"></span></div><form id="password-form"><label>当前密码<input name="old" type="password" autocomplete="current-password" required maxlength="256"></label><label>新密码<input name="new" type="password" autocomplete="new-password" minlength="16" maxlength="128" required><small>16–128 个字符，请勿复用 SSH 或其他服务密码。</small></label><label>确认新密码<input name="confirm" type="password" autocomplete="new-password" minlength="16" maxlength="128" required></label><button type="submit" class="primary" data-action>修改密码并退出全部会话</button></form></article><article class="card security-info"><span class="icon-tile" data-icon="shield" aria-hidden="true"></span><h2>安全边界</h2><ul class="check-list"><li>独立管理员账号与 8 小时会话</li><li>写操作校验同源与 CSRF 凭证</li><li>新插件默认禁用，启用需信任确认</li><li>脚本在现有隔离运行器中执行</li><li>活动统计保留 30 天，不采集音乐库</li></ul><a href="#audit" class="text-link">查看管理操作记录 →</a></article></div>
+      </section>
+      <section id="audit" class="view" hidden aria-labelledby="page-title"><article class="card table-card"><div class="card-heading"><div><h2>管理操作日志 <span id="audit-count" class="count">—</span></h2><p>最近 100 条记录；搜索仅作用于已载入内容。</p></div></div><div class="filterbar"><label class="search-field"><span data-icon="search" aria-hidden="true"></span><input id="audit-search" type="search" placeholder="搜索操作、目标或说明" aria-label="搜索操作日志"></label></div><div id="audit-table" class="table"></div></article></section>
+      <footer class="page-footer"><span>Wristhyme 管理控制台</span><span>仅呈现真实记录 · 不采集搜索词或播放内容</span></footer>
+    </main>
+  </div>
+</div>
+<dialog id="modal" aria-labelledby="modal-title" aria-describedby="modal-description"><form id="modal-form"><div class="modal-header"><span id="modal-icon" class="icon-tile" data-icon="info" aria-hidden="true"></span><button id="modal-close" type="button" class="icon-button" aria-label="关闭弹窗" data-icon="close"></button></div><h2 id="modal-title"></h2><p id="modal-description"></p><label id="modal-field" hidden>显示名称<input id="modal-input" maxlength="80" autocomplete="off"></label><div class="modal-actions"><button id="modal-cancel" type="button">取消</button><button id="modal-confirm" type="submit" class="primary">确认</button></div></form></dialog>
+<noscript><div class="noscript">管理后台需要 JavaScript 才能加载数据与执行操作，请启用后刷新页面。</div></noscript>
+<p><a href="https://afdian.com/a/miaomiaoAssistant" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">支持作者 · 爱发电</a> · <a href="/downloads/backend-source.zip">对应源码（AGPL）</a> · <a href="/THIRD_PARTY_NOTICES.md">第三方版权声明</a></p>
+</body></html>

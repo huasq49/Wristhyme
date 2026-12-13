@@ -1,0 +1,259 @@
+{
+  "extracted_at": "2026-10-01",
+  "source": "running backend source snapshot; read-only SFTP",
+  "containers": [
+    {
+      "name": "/watch-music-api",
+      "image": "python:3.12-alpine",
+      "image_id": "sha256:4c47124a8391cb7a9f571164147d154777cf012a4ece5f86097130d7a4478111",
+      "state": "running"
+    },
+    {
+      "name": "/watch-music-admin",
+      "image": "python:3.12-alpine",
+      "image_id": "sha256:4c47124a8391cb7a9f571164147d154777cf012a4ece5f86097130d7a4478111",
+      "state": "running"
+    },
+    {
+      "name": "/watch-music-lx",
+      "image": "wristhyme-lx:1",
+      "image_id": "sha256:5b45d29a2b4ca3bdbd256d0e4425503b0bfd7c6ebd9c887a814cd0da594e92e9",
+      "state": "running"
+    },
+    {
+      "name": "/watch-music-upstream",
+      "image": "guohuiyuan/go-music-dl:latest",
+      "image_id": "sha256:41aa7fe72040a8061eec58ba97c98c5896ee6f838c8b5651f9d07dfc8d5394ac",
+      "state": "running"
+    }
+  ],
+  "files": {
+    "gateway/netease_catalog.py": {
+      "origin": "app/netease_catalog.py",
+      "sha256_before_packaging": "b8b0177ac237a3d54d8c7b173525674b8e080d3cada4d6983f54771b8e2a3750",
+      "bytes": 4177
+    },
+    "gateway/media_validation.py": {
+      "origin": "app/media_validation.py",
+      "sha256_before_packaging": "2883314a183daed132760f5d31659cb51f7b3de9e8edebe66131dc772b8dbc9c",
+      "bytes": 3628
+    },
+    "gateway/admin_gateway.py": {
+      "origin": "app/admin_gateway.py",
+      "sha256_before_packaging": "728e53fce3d2db121cd5e7e8f73d33b36ec43a32c36a29113641853725f5e066",
+      "bytes": 7065
+    },
+    "gateway/catalog_dedup.py": {
+      "origin": "app/catalog_dedup.py",
+      "sha256_before_packaging": "01e6fa37cd41acd0d5c99960bb053ef2c648f56a27d01dc6f94e3bbeb6b0ade8",
+      "bytes": 3744
+    },
+    "gateway/watch_browse.py": {
+      "origin": "app/watch_browse.py",
+      "sha256_before_packaging": "2b6605e3496832a468087b67c660229d02c155bcd3fd2aa2043138c7c440d47f",
+      "bytes": 6063
+    },
+    "gateway/lyric_normalize.py": {
+      "origin": "app/lyric_normalize.py",
+      "sha256_before_packaging": "279a82cf29cd19ef7fc2b52710826c14c0eb0e167a27e38cbe5b78163e85b271",
+      "bytes": 1228
+    },
+    "gateway/plugin_routes.py": {
+      "origin": "app/plugin_routes.py",
+      "sha256_before_packaging": "e89da04b1cca26bed884a5aa5a70d670468ee256d50f335fb1fafad95ba8434c",
+      "bytes": 7495
+    },
+    "gateway/safenet.py": {
+      "origin": "app/safenet.py",
+      "sha256_before_packaging": "82667a1e5c2b39a26bf5b14d22b55028619f653b0e03730eeaa4b9bd3601fb68",
+      "bytes": 2434
+    },
+    "gateway/netease_signals.py": {
+      "origin": "app/netease_signals.py",
+      "sha256_before_packaging": "d59dc2ac7a4b05d4af25e0d214b63e0b841e8766ca06455a17d32f3bf7f709dd",
+      "bytes": 6596
+    },
+    "gateway/hot_charts.py": {
+      "origin": "app/hot_charts.py",
+      "sha256_before_packaging": "8b4f823d16d1f6fdaeb7919c1ee773982749839db992858d0535c6d7fd483ed2",
+      "bytes": 6450
+    },
+    "gateway/server.py": {
+      "origin": "app/server.py",
+      "sha256_before_packaging": "23995ce9a74136299c3b355e325956d4a3b1096baa1c7d3df4fec8226e0d062e",
+      "bytes": 27961
+    },
+    "admin/admin_store.py": {
+      "origin": "admin-app/admin_store.py",
+      "sha256_before_packaging": "badcae7a8c54a5a57d778f2512c92816c94893f818e5abe573ec8425b8b37a47",
+      "bytes": 17793
+    },
+    "admin/safenet.py": {
+      "origin": "admin-app/safenet.py",
+      "sha256_before_packaging": "82667a1e5c2b39a26bf5b14d22b55028619f653b0e03730eeaa4b9bd3601fb68",
+      "bytes": 2434
+    },
+    "admin/admin_import.py": {
+      "origin": "admin-app/admin_import.py",
+      "sha256_before_packaging": "95c4bd62464b6ef4882c608fdd5a75aa7c90acf69e1ccc26a09a3b2aa8b730e1",
+      "bytes": 4708
+    },
+    "admin/admin_server.py": {
+      "origin": "admin-app/admin_server.py",
+      "sha256_before_packaging": "d675a8cc17834c24fc58dae57d4840db18d9cbbd6010bb7baebbc9da077171fc",
+      "bytes": 9330
+    },
+    "admin/web/index.html": {
+      "origin": "admin-app/web/index.html",
+      "sha256_before_packaging": "85794239129e5cfd0eccfb0284e201c91537d3a3f2be4d14f7313e2651e69ae3",
+      "bytes": 19446
+    },
+    "admin/web/app.js": {
+      "origin": "admin-app/web/app.js",
+      "sha256_before_packaging": "010bc3e41a48576598409d78bb454c2c7c78f6e7131d0172f203cffd9377216b",
+      "bytes": 30549
+    },
+    "admin/web/style.css": {
+      "origin": "admin-app/web/style.css",
+      "sha256_before_packaging": "f800654bdcee644dff505d476954c9b623962cc9565d454a12bce5d4737ded9c",
+      "bytes": 30735
+    },
+    "lx-runtime/runtime.py": {
+      "origin": "lx-runtime/runtime.py",
+      "sha256_before_packaging": "cba5ec9fa08382197a4b918fdd1a66a59941b53c7d387dd80a1595bf46b9257b",
+      "bytes": 3059
+    },
+    "lx-runtime/plugin_registry.py": {
+      "origin": "lx-runtime/plugin_registry.py",
+      "sha256_before_packaging": "824c35200c41e80d49e9bacd77d15cfca9ad9b9d3a9e1be775751cf1207714e9",
+      "bytes": 1837
+    },
+    "lx-runtime/test_lyric_normalize.py": {
+      "origin": "lx-runtime/test_lyric_normalize.py",
+      "sha256_before_packaging": "68167f9e89eb4c22cb83d53257b6de33e54fba196c65ef19d748767919dd5baa",
+      "bytes": 1455
+    },
+    "lx-runtime/Dockerfile": {
+      "origin": "lx-runtime/Dockerfile",
+      "sha256_before_packaging": "2b7ecebea32bd1b88e525d709953206ab7bea78c3862745959a33dd2d8f7f9eb",
+      "bytes": 212
+    },
+    "lx-runtime/test_security.py": {
+      "origin": "lx-runtime/test_security.py",
+      "sha256_before_packaging": "e7d3cc8cb7b0a9f792918aef1c8bd618ab5fef2c6aac56bbcea04db21c642c98",
+      "bytes": 1186
+    },
+    "lx-runtime/lyric_normalize.py": {
+      "origin": "lx-runtime/lyric_normalize.py",
+      "sha256_before_packaging": "279a82cf29cd19ef7fc2b52710826c14c0eb0e167a27e38cbe5b78163e85b271",
+      "bytes": 1228
+    },
+    "lx-runtime/safenet.py": {
+      "origin": "lx-runtime/safenet.py",
+      "sha256_before_packaging": "82667a1e5c2b39a26bf5b14d22b55028619f653b0e03730eeaa4b9bd3601fb68",
+      "bytes": 2434
+    },
+    "lx-runtime/worker.py": {
+      "origin": "lx-runtime/worker.py",
+      "sha256_before_packaging": "7bbecdd163c8025f876a956f428a5c9366c9eac38845b1599937d046b5aa83ad",
+      "bytes": 6839
+    }
+  },
+  "excluded": [
+    "password/config secrets",
+    "SQLite databases",
+    "reference-signing secrets",
+    "private policy/registry state",
+    "logs",
+    "APKs",
+    "third-party LX scripts (not redistributed; license metadata is not a complete permission audit)"
+  ],
+  "excluded_plugin_metadata": [
+    {
+      "filename": "K×H测试 v1.7.17.js",
+      "declarations": [
+        "* @name K×H测试",
+        "* @author HYW & Koneko",
+        "* @homepage Miao-moe",
+        "* @license MIT"
+      ],
+      "redistributed": false
+    },
+    {
+      "filename": "聚合音源 特供版.js",
+      "declarations": [
+        "* @name 全豆要[聚合音源]",
+        "* @author 全豆要 and Gemini优化 Toskysun去混淆 TZB679兼容性处理"
+      ],
+      "redistributed": false
+    },
+    {
+      "filename": "墨澜聚合音源 v2.2.0.js",
+      "declarations": [
+        "* @name 墨澜聚合音源",
+        "* @author 白姬9527(2449067834)"
+      ],
+      "redistributed": false
+    },
+    {
+      "filename": "HYWmusic_beta_公益测试 v0.74.0.js",
+      "declarations": [
+        "* @name HYWmusic_beta_公益测试",
+        "* @author Ryn",
+        "* @homepage https://github.com/Macrohard0001/HYWmusic_source",
+        "* @license MIT"
+      ],
+      "redistributed": false
+    },
+    {
+      "filename": "长青SVIP音源(二改修复版) v1.2.0.js",
+      "declarations": [
+        "* @name 长青SVIP音源(二改修复版)",
+        "* @author 作者不愿透露姓名",
+        "* @homepage TZB679"
+      ],
+      "redistributed": false
+    },
+    {
+      "filename": "星海音乐源 v2.3.11.js",
+      "declarations": [
+        "* @name 星海音乐源",
+        "* @author 万去了了",
+        "* @homepage https://zrcdy.dpdns.org/"
+      ],
+      "redistributed": false
+    },
+    {
+      "filename": "K×H测试_v1.7.16.js",
+      "declarations": [
+        "* @name K×H测试",
+        "* @author HYW & Koneko",
+        "* @homepage Miao-moe",
+        "* @license MIT"
+      ],
+      "redistributed": false
+    },
+    {
+      "filename": "野花音源.js",
+      "declarations": [
+        "* @name 野花🌷"
+      ],
+      "redistributed": false
+    },
+    {
+      "filename": "野草音源.js",
+      "declarations": [
+        "* @name 野草🌾"
+      ],
+      "redistributed": false
+    },
+    {
+      "filename": "lx-music-source-v6 (修复).js",
+      "declarations": [
+        "* @name 独家音源",
+        "* @author w"
+      ],
+      "redistributed": false
+    }
+  ]
+}

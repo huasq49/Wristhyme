@@ -1,0 +1,13 @@
+{
+  "module": "github.com/lucasb-eyer/go-colorful",
+  "version": "v1.2.0",
+  "source_url": "https://goproxy.cn/github.com/lucasb-eyer/go-colorful/@v/v1.2.0.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "78d5d0e0737f0f54bbed77b6dfa847d8c871bed2668a9dc44328c7c3411ada10",
+  "module_h1": "h1:1nnpGOrhyZZuNyfu1QjKiUICQ74+3FNCN69Aj6K7nkY=",
+  "gosum_expected": "h1:1nnpGOrhyZZuNyfu1QjKiUICQ74+3FNCN69Aj6K7nkY=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

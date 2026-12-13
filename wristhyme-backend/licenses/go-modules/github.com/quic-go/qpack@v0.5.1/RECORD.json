@@ -1,0 +1,13 @@
+{
+  "module": "github.com/quic-go/qpack",
+  "version": "v0.5.1",
+  "source_url": "https://goproxy.cn/github.com/quic-go/qpack/@v/v0.5.1.zip",
+  "notices": [
+    "LICENSE.md"
+  ],
+  "archive_sha256": "d895558cd31fe1432b7d738c9977e5c0853f86087ca923d0a30e55b24480a8a5",
+  "module_h1": "h1:giqksBPnT/HDtZ6VhtFKgoLOWmlyo9Ei6u9PqzIMbhI=",
+  "gosum_expected": "h1:giqksBPnT/HDtZ6VhtFKgoLOWmlyo9Ei6u9PqzIMbhI=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

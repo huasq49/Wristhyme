@@ -1,0 +1,13 @@
+{
+  "module": "github.com/modern-go/concurrent",
+  "version": "v0.0.0-20180228061459-e0a39a4cb421",
+  "source_url": "https://goproxy.cn/github.com/modern-go/concurrent/@v/v0.0.0-20180228061459-e0a39a4cb421.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "7879936219694facd98a70748597a091690b34e1384a9c6987bd0b2c53c2a052",
+  "module_h1": "h1:ZqeYNhU3OHLH3mGKHDcjJRFFRrJa6eAM5H+CtDdOsPc=",
+  "gosum_expected": "h1:ZqeYNhU3OHLH3mGKHDcjJRFFRrJa6eAM5H+CtDdOsPc=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

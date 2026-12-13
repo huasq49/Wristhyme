@@ -1,0 +1,98 @@
+<!doctype html>
+<!-- Wristhyme contributors; SPDX-License-Identifier: AGPL-3.0-or-later. -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><title>设备统计 · Wristhyme API</title><link rel="icon" href="/assets/icons/audio-lines.svg" type="image/svg+xml"><link rel="stylesheet" href="docs.css"><script src="docs.js" defer></script></head>
+<body><a class="skip-link" href="#content">跳到正文</a><div class="reading-progress" aria-hidden="true"><span id="reading-progress"></span></div>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark"><img src="/assets/icons/audio-lines.svg" alt=""></span><strong>Wristhyme</strong><span class="brand-tag">开发文档</span></a><button class="search-trigger" id="open-search" type="button"><img src="/assets/icons/search.svg" alt=""><span>搜索文档</span></button><nav class="top-links" aria-label="网站导航"><a href="/">服务总览</a><a href="/admin">管理后台</a><a class="source-link" href="/downloads/backend-source.zip">开源源码<img src="/assets/icons/arrow-up-right.svg" alt=""></a></nav><button id="theme-toggle" class="icon-button" type="button" aria-label="切换深色主题" title="切换主题"><img src="/assets/icons/moon.svg" alt=""></button><button class="icon-button mobile-menu" id="menu-toggle" type="button" aria-label="打开文档目录" title="文档目录" aria-expanded="false" aria-controls="sidebar"><img src="/assets/icons/menu.svg" alt=""></button></div></header>
+<button id="drawer-backdrop" type="button" aria-label="关闭文档目录" hidden></button>
+<div class="docs-shell"><aside class="sidebar" id="sidebar"><div class="sidebar-top"><span>文档目录</span><button id="menu-close" class="icon-button" type="button" aria-label="关闭文档目录"><img src="/assets/icons/x.svg" alt=""></button></div><nav class="document-nav" aria-label="文档分类"><a href="index.html"><img src="/assets/icons/book-open.svg" alt=""><span>API 总览</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a><a href="protocol.html"><img src="/assets/icons/book-open.svg" alt=""><span>协议与模型</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a><a href="public.html"><img src="/assets/icons/waypoints.svg" alt=""><span>音乐接口</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a><a href="devices.html" aria-current="page"><img src="/assets/icons/book-open.svg" alt=""><span>设备统计</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a><a href="admin.html"><img src="/assets/icons/book-open.svg" alt=""><span>后台接口</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a><a href="internal.html"><img src="/assets/icons/waypoints.svg" alt=""><span>内部服务</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a><a href="integration.html"><img src="/assets/icons/code-2.svg" alt=""><span>对接文档</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a></nav><div class="sidebar-bottom"><a href="/docs/api/integration.html"><img src="/assets/icons/code-2.svg" alt="">客户端接入</a><a href="/downloads/backend-source.zip"><img src="/assets/icons/download.svg" alt="">下载对应源码</a><span class="license-label">AGPL-3.0</span></div></aside>
+<main id="content" class="document"><div class="breadcrumb"><a href="index.html">文档</a><img src="/assets/icons/chevron-right.svg" alt=""><span>设备统计</span><a class="raw-source" href="devices.md" title="查看 Markdown 原文"><img src="/assets/icons/file-text.svg" alt="">原文</a></div><div class="demo-notice"><strong>示例网站</strong><span>公网音乐 API 已关闭。接口示例供阅读，自建部署后使用。</span></div><details class="mobile-toc"><summary>本页目录<img src="/assets/icons/chevron-down.svg" alt=""></summary><nav aria-label="本页目录"><a class="toc-link depth-2" href="#section-2">1. 隐私说明</a><a class="toc-link depth-3" href="#section-3">GET /api/device/privacy</a><a class="toc-link depth-2" href="#section-4">2. 注册</a><a class="toc-link depth-3" href="#section-5">POST /api/device/register</a><a class="toc-link depth-2" href="#section-6">3. 心跳</a><a class="toc-link depth-3" href="#section-7">POST /api/device/heartbeat</a><a class="toc-link depth-2" href="#section-8">4. 撤回统计</a><a class="toc-link depth-3" href="#section-9">POST /api/device/forget</a><a class="toc-link depth-2" href="#section-10">5. POST 约束</a><a class="toc-link depth-2" href="#section-11">6. 典型生命周期</a></nav></details><article id="article"><h1 id="section-1">设备统计 API</h1>
+<p><a href="./index.html">文档首页</a> · <a href="./protocol.html">通用协议</a></p>
+<p>这些接口用于<strong>自愿匿名安装统计</strong>，不是账号注册、设备管理权限或硬件身份。未注册也可访问未被限制的音乐接口，但网关可将请求归为未识别安装实例/IP活动。</p>
+<h2 id="section-2">1. 隐私说明</h2>
+<h3 id="section-3"><code>GET /api/device/privacy</code></h3>
+<p>无参数。200：</p>
+<pre><code class="language-json">{
+  &quot;consent_required&quot;:true,
+  &quot;fields&quot;:[&quot;random_installation_id&quot;,&quot;last_ip&quot;,&quot;app_version&quot;,&quot;variant&quot;,&quot;last_activity&quot;],
+  &quot;retention_days&quot;:30,
+  &quot;online_seconds&quot;:300,
+  &quot;legacy_ip_statistics&quot;:true,
+  &quot;note&quot;:&quot;不采集硬件标识、音乐内容或关键词。匿名ID不是物理设备身份；清除数据可改变。&quot;
+}
+</code></pre>
+<p>封禁状态下仍允许访问；策略读取错误仍可能503。<code>legacy_ip_statistics</code>沿用历史字段命名，不表示所有无凭证访问都是旧版本。IP记录不能当作用户人数。</p>
+<h2 id="section-4">2. 注册</h2>
+<h3 id="section-5"><code>POST /api/device/register</code></h3>
+<p>请求JSON：</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="参数与字段表格"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必需</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>consent</code></td>
+<td>boolean</td>
+<td>是</td>
+<td>必须为真正的true，不接受字符串true/1</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>string</td>
+<td>否</td>
+<td>应用版本，网关转换字符串后截取32字符</td>
+</tr>
+<tr>
+<td><code>variant</code></td>
+<td>string</td>
+<td>否</td>
+<td>phone/watch/desktop等，截取16字符</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-json">{&quot;consent&quot;:true,&quot;version&quot;:&quot;2.2.2&quot;,&quot;variant&quot;:&quot;phone&quot;}
+</code></pre>
+<p>200：</p>
+<pre><code class="language-json">{&quot;token&quot;:&quot;&lt;32_HEX_ID&gt;.&lt;64_HEX_SIGNATURE&gt;&quot;,&quot;device_id&quot;:&quot;&lt;32_HEX_ID&gt;&quot;,&quot;online_window_seconds&quot;:300,&quot;retention_days&quot;:30}
+</code></pre>
+<p>token为设备请求头凭证，应本地保护保存，不放查询参数、日志、网页截图或导出歌单。服务器不会读取IMEI、序列号或硬件指纹。</p>
+<p>注册以网关识别IP为准，不接受用户传ip覆盖。每IP每小时5次，重复注册<strong>生成新的匿名实例</strong>，不是幂等“获取已有设备”；应保存既有token，不在每次启动时注册。</p>
+<p>错误：400没有真实consent或请求结构无效；403IP/设备被限制；429注册过频；503策略/统计服务不可用。</p>
+<h2 id="section-6">3. 心跳</h2>
+<h3 id="section-7"><code>POST /api/device/heartbeat</code></h3>
+<p>请求头 <code>X-Wristhyme-Device: &lt;TOKEN&gt;</code> 必需，建议同时带版本及variant头；JSON body为 <code>{}</code>。</p>
+<p>200：<code>{&quot;ok&quot;:true,&quot;online_seconds&quot;:300}</code>。</p>
+<p>在线定义为最近300秒API活动；普通音乐API也可计活动。客户端进入前台后约每120秒心跳，退出前台停止，不需要常驻后台轮询。服务器约30秒聚合活动、异步有界队列上报，200不保证每次都增加一次数据库requests。</p>
+<p>错误：400请求无效；401设备凭证无效；403访问受限；503服务不可用。</p>
+<h2 id="section-8">4. 撤回统计</h2>
+<h3 id="section-9"><code>POST /api/device/forget</code></h3>
+<p>请求头 <code>X-Wristhyme-Device: &lt;TOKEN&gt;</code> 必需，body为 <code>{}</code>。200：<code>{&quot;ok&quot;:true}</code>。</p>
+<ul>
+<li>删除该实例的活动记录。</li>
+<li>保留30天单向哈希撤回标记，用于丢弃异步队列中的迟到活动；不是保留原始设备活动。</li>
+<li>清除统计不会解除IP或设备封禁。有效凭证在封禁状态下仍允许该请求。</li>
+<li>当前token签名没有被撤销列表永久作废，客户端必须停止携带旧token并停止心跳；不能把forget理解为服务器使token立即密码学失效。</li>
+<li>关闭统计时先停止新心跳/活动携带；删除失败保留待删除凭证以重试，不应重新开启统计或丢掉唯一删除凭证。</li>
+<li>随后无凭证请求仍可能记为独立IP活动；匿名实例统计撤回不等于关闭所有服务端IP安全/活动处理。</li>
+</ul>
+<p>错误：400JSON等无效；401头部凭证无效；内部层另有400设备凭证无效分支；503策略/统计服务失败。封禁并不自动禁止合法forget。</p>
+<h2 id="section-10">5. POST 约束</h2>
+<p>三接口均要求application/json、JSON对象、单一Content-Length，body 1..4096字节，不接受Transfer-Encoding。注册/心跳/撤回没有管理Cookie或CSRF要求；不要因此混用管理员凭证。</p>
+<p>网络统计信息可能延迟/丢失：队列最多1024条，工作线程批量最多64条，每次内部调用2秒；失败不会无界重试，以免阻塞媒体。后台“在线”和requests是活动观察值，不是精确播放计数。</p>
+<h2 id="section-11">6. 典型生命周期</h2>
+<ol>
+<li>保持统计默认关闭，展示与产品一致的隐私说明。</li>
+<li>用户同意后register一次，将token存本地私有存储。</li>
+<li>仅向官方HTTPS <code>/api/</code>带身份头；禁止转发到第三方音频域名或重定向目标。</li>
+<li>前台按需heartbeat；普通网关活动也可刷新last。</li>
+<li>撤回时停止携带token和心跳，forget并清本地凭证；失败时仅保留删除重试所需token。</li>
+</ol>
+<p>管理员 <code>/admin/api/forget</code> 是人工清除活动记录，不写用户撤回标记；两者不能混为同一隐私行为。</p>
+</article><nav class="pagination" aria-label="文档翻页"><a class="previous" href="public.html"><span>上一篇</span><strong>音乐接口</strong><img src="/assets/icons/arrow-left.svg" alt=""></a><a class="next" href="admin.html"><span>下一篇</span><strong>后台接口</strong><img src="/assets/icons/arrow-right.svg" alt=""></a></nav><footer class="document-footer"><span>Wristhyme API</span><div><a href="https://afdian.com/a/miaomiaoAssistant" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">支持作者 · 爱发电</a><a href="/LICENSE">许可证</a><a href="/THIRD_PARTY_NOTICES.md">第三方版权</a><a href="devices.md">Markdown</a></div></footer></main>
+<aside class="page-toc"><span class="toc-title">本页目录</span><nav aria-label="章节目录"><a class="toc-link depth-2" href="#section-2">1. 隐私说明</a><a class="toc-link depth-3" href="#section-3">GET /api/device/privacy</a><a class="toc-link depth-2" href="#section-4">2. 注册</a><a class="toc-link depth-3" href="#section-5">POST /api/device/register</a><a class="toc-link depth-2" href="#section-6">3. 心跳</a><a class="toc-link depth-3" href="#section-7">POST /api/device/heartbeat</a><a class="toc-link depth-2" href="#section-8">4. 撤回统计</a><a class="toc-link depth-3" href="#section-9">POST /api/device/forget</a><a class="toc-link depth-2" href="#section-10">5. POST 约束</a><a class="toc-link depth-2" href="#section-11">6. 典型生命周期</a></nav><a class="top-link" href="#content"><img src="/assets/icons/arrow-up.svg" alt="">回到顶部</a></aside></div>
+<dialog id="search-dialog" aria-label="搜索文档"><div class="search-field"><img src="/assets/icons/search.svg" alt=""><input id="search-input" type="search" placeholder="搜索接口、参数或章节" aria-label="搜索接口、参数或章节" autocomplete="off"><button id="close-search" class="icon-button" type="button" aria-label="关闭搜索"><img src="/assets/icons/x.svg" alt=""></button></div><div id="search-results" aria-live="polite"></div></dialog><div class="toast" id="toast" role="status" hidden></div>
+</body></html>

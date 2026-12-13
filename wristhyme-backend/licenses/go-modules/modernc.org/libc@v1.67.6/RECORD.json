@@ -1,0 +1,18 @@
+{
+  "module": "modernc.org/libc",
+  "version": "v1.67.6",
+  "source_url": "https://goproxy.cn/modernc.org/libc/@v/v1.67.6.zip",
+  "notices": [
+    "AUTHORS",
+    "LICENSE",
+    "LICENSE-3RD-PARTY.md",
+    "testdata/nsz.repo.hu/libc-test/AUTHORS",
+    "testdata/nsz.repo.hu/libc-test/COPYRIGHT",
+    "testdata/nsz.repo.hu/libc-test/src/math/crlibm/COPYING"
+  ],
+  "archive_sha256": "9a626f7d28c3e9cbc858b066d0263e2c5d310d3dcc79946d2207a0111946c58a",
+  "module_h1": "h1:eVOQvpModVLKOdT+LvBPjdQqfrZq+pC39BygcT+E7OI=",
+  "gosum_expected": "h1:eVOQvpModVLKOdT+LvBPjdQqfrZq+pC39BygcT+E7OI=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

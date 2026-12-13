@@ -1,0 +1,13 @@
+{
+  "module": "github.com/pelletier/go-toml/v2",
+  "version": "v2.2.4",
+  "source_url": "https://goproxy.cn/github.com/pelletier/go-toml/v2/@v/v2.2.4.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "82162be7b85077f3be49bfe0f1e01f308b9c9554c72a980a22a34432f94885f0",
+  "module_h1": "h1:mye9XuhQ6gvn5h28+VilKrrPoQVanw5PMw/TB0t5Ec4=",
+  "gosum_expected": "h1:mye9XuhQ6gvn5h28+VilKrrPoQVanw5PMw/TB0t5Ec4=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

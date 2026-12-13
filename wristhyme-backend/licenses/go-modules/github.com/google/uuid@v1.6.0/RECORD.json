@@ -1,0 +1,13 @@
+{
+  "module": "github.com/google/uuid",
+  "version": "v1.6.0",
+  "source_url": "https://goproxy.cn/github.com/google/uuid/@v/v1.6.0.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "d0f02f377217f42702e259684e06441edbf5140dddcc34ba9bea56038b38a6ed",
+  "module_h1": "h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=",
+  "gosum_expected": "h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

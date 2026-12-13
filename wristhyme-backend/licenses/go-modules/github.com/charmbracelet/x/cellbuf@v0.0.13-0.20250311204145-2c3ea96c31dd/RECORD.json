@@ -1,0 +1,13 @@
+{
+  "module": "github.com/charmbracelet/x/cellbuf",
+  "version": "v0.0.13-0.20250311204145-2c3ea96c31dd",
+  "source_url": "https://goproxy.cn/github.com/charmbracelet/x/cellbuf/@v/v0.0.13-0.20250311204145-2c3ea96c31dd.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "afb3737da68b726e922e1982d8e2a354fc74ebc9a458879bbc1bbbcd39fda654",
+  "module_h1": "h1:vy0GVL4jeHEwG5YOXDmi86oYw2yuYUGqz6a8sLwg0X8=",
+  "gosum_expected": "h1:vy0GVL4jeHEwG5YOXDmi86oYw2yuYUGqz6a8sLwg0X8=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

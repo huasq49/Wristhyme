@@ -1,0 +1,13 @@
+{
+  "module": "github.com/mattn/go-runewidth",
+  "version": "v0.0.19",
+  "source_url": "https://goproxy.cn/github.com/mattn/go-runewidth/@v/v0.0.19.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "4a99857860b6c26557e6d275d737df8bc29a542cc28fb041d47a417515906876",
+  "module_h1": "h1:v++JhqYnZuu5jSKrk9RbgF5v4CGUjqRfBm05byFGLdw=",
+  "gosum_expected": "h1:v++JhqYnZuu5jSKrk9RbgF5v4CGUjqRfBm05byFGLdw=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

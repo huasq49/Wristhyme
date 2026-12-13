@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Dedicated site block; append to the host Caddyfile after backup/validation.
+wristhyme.api.ad.tolike.com.cn {
+ header {
+  -Server
+  X-Content-Type-Options nosniff
+  Referrer-Policy no-referrer
+ }
+ @private path /internal /internal/* /run /plugins
+ handle @private {
+  respond 404
+ }
+ @admin path /admin /admin/*
+ @admin_api path /admin/api /admin/api/*
+ handle @admin_api {
+  header Content-Type "application/json; charset=utf-8"
+  header Cache-Control no-store
+  respond `{"error":"Demo administration is browser-only","code":"demo_admin_disabled"}` 403
+ }
+ handle @admin {
+  root * /opt/wristhyme-api-ad/app/public
+  header Cache-Control no-store
+  header X-Frame-Options DENY
+  header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+  @admin_root path /admin /admin/
+  rewrite @admin_root /admin/index.html
+  file_server
+ }
+ @api path /api/*
+ handle @api {
+  header Content-Type "application/json; charset=utf-8"
+  header Cache-Control no-store
+  respond `{"error":"示例网站不提供公网API调用","code":"demo_api_disabled"}` 403
+ }
+ handle {
+  root * /opt/wristhyme-api-ad/app/public
+  header Cache-Control no-store
+  file_server
+ }
+}

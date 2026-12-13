@@ -1,0 +1,13 @@
+{
+  "module": "github.com/muesli/termenv",
+  "version": "v0.16.0",
+  "source_url": "https://goproxy.cn/github.com/muesli/termenv/@v/v0.16.0.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "ba02d3ebd9c1d87e2c2133b1f2bb61a7001b3765196e8016029ce9fe54c5c0fc",
+  "module_h1": "h1:S5AlUN9dENB57rsbnkPyfdGuWIlkmzJjbFf0Tf5FWUc=",
+  "gosum_expected": "h1:S5AlUN9dENB57rsbnkPyfdGuWIlkmzJjbFf0Tf5FWUc=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

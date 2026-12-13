@@ -1,0 +1,9 @@
+.env
+private-backups/
+**/__pycache__/
+**/*.pyc
+plugins/*.js
+!plugins/netease-public.js
+!plugins/jamendo-public.js
+public/downloads/*
+!public/downloads/.gitkeep

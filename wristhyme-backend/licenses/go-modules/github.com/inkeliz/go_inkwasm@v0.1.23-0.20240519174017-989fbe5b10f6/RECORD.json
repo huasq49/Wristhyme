@@ -1,0 +1,13 @@
+{
+  "module": "github.com/inkeliz/go_inkwasm",
+  "version": "v0.1.23-0.20240519174017-989fbe5b10f6",
+  "source_url": "https://goproxy.cn/github.com/inkeliz/go_inkwasm/@v/v0.1.23-0.20240519174017-989fbe5b10f6.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "b53d17497812ebc1a07618626b940706f02e17cb971964862f56b5cf422c94ea",
+  "module_h1": "h1:zOY3Po61l43KEg+6p+xxEaSAJlBR4a81HRmxqfVOuyw=",
+  "gosum_expected": "h1:zOY3Po61l43KEg+6p+xxEaSAJlBR4a81HRmxqfVOuyw=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

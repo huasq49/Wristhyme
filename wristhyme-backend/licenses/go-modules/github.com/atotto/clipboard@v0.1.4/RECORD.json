@@ -1,0 +1,13 @@
+{
+  "module": "github.com/atotto/clipboard",
+  "version": "v0.1.4",
+  "source_url": "https://goproxy.cn/github.com/atotto/clipboard/@v/v0.1.4.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "d67b2c36c662751309fd2ec351df3651584bea840bd27be9a90702c3a238b43f",
+  "module_h1": "h1:EH0zSVneZPSuFR11BlR9YppQTVDbh5+16AmcJi4g1z4=",
+  "gosum_expected": "h1:EH0zSVneZPSuFR11BlR9YppQTVDbh5+16AmcJi4g1z4=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

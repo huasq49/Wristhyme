@@ -1,0 +1,13 @@
+{
+  "module": "github.com/charmbracelet/lipgloss",
+  "version": "v1.1.0",
+  "source_url": "https://goproxy.cn/github.com/charmbracelet/lipgloss/@v/v1.1.0.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "22512fd8c211302255bb6f57d8018eed9b8d8f6dd51310512901240bde9b061a",
+  "module_h1": "h1:vYXsiLHVkK7fp74RkV7b2kq9+zDLoEU4MZoFqR/noCY=",
+  "gosum_expected": "h1:vYXsiLHVkK7fp74RkV7b2kq9+zDLoEU4MZoFqR/noCY=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

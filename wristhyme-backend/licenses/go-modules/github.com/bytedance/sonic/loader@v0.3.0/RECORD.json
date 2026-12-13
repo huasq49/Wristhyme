@@ -1,0 +1,13 @@
+{
+  "module": "github.com/bytedance/sonic/loader",
+  "version": "v0.3.0",
+  "source_url": "https://goproxy.cn/github.com/bytedance/sonic/loader/@v/v0.3.0.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "fd4f31b860a007dd572b8fc1ecbf8e6a12254ae33a174d29d5feaa8d10e74fc2",
+  "module_h1": "h1:dskwH8edlzNMctoruo8FPTJDF3vLtDT0sXZwvZJyqeA=",
+  "gosum_expected": "h1:dskwH8edlzNMctoruo8FPTJDF3vLtDT0sXZwvZJyqeA=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

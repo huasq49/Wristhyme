@@ -1,0 +1,13 @@
+{
+  "module": "gorm.io/gorm",
+  "version": "v1.31.1",
+  "source_url": "https://goproxy.cn/gorm.io/gorm/@v/v1.31.1.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "0ef3ec61c483c6c7bebaa591dc47ef09946ef606c6ab6cb63b5ea03dd63722d9",
+  "module_h1": "h1:7CA8FTFz/gRfgqgpeKIBcervUn3xSyPUmr6B2WXJ7kg=",
+  "gosum_expected": "h1:7CA8FTFz/gRfgqgpeKIBcervUn3xSyPUmr6B2WXJ7kg=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

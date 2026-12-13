@@ -1,0 +1,13 @@
+{
+  "module": "github.com/spf13/cobra",
+  "version": "v1.10.2",
+  "source_url": "https://goproxy.cn/github.com/spf13/cobra/@v/v1.10.2.zip",
+  "notices": [
+    "LICENSE.txt"
+  ],
+  "archive_sha256": "a00aae6fcd631e0fde52c98604452ff70e1b73c3b8a560d68db15aff5e26872d",
+  "module_h1": "h1:DMTTonx5m65Ic0GOoRY2c16WCbHxOOw6xxezuLaBpcU=",
+  "gosum_expected": "h1:DMTTonx5m65Ic0GOoRY2c16WCbHxOOw6xxezuLaBpcU=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

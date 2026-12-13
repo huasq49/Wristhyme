@@ -1,0 +1,14 @@
+{
+  "module": "modernc.org/sqlite",
+  "version": "v1.46.1",
+  "source_url": "https://goproxy.cn/modernc.org/sqlite/@v/v1.46.1.zip",
+  "notices": [
+    "AUTHORS",
+    "LICENSE"
+  ],
+  "archive_sha256": "3eeafb5ee4f5c58f5131cb3d4aa0f6faa8175e057dd5291dd39ba954fd365e45",
+  "module_h1": "h1:eFJ2ShBLIEnUWlLy12raN0Z1plqmFX9Qe3rjQTKt6sU=",
+  "gosum_expected": "h1:eFJ2ShBLIEnUWlLy12raN0Z1plqmFX9Qe3rjQTKt6sU=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

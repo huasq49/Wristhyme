@@ -1,0 +1,14 @@
+{
+  "module": "google.golang.org/protobuf",
+  "version": "v1.36.9",
+  "source_url": "https://goproxy.cn/google.golang.org/protobuf/@v/v1.36.9.zip",
+  "notices": [
+    "LICENSE",
+    "PATENTS"
+  ],
+  "archive_sha256": "a8cd9b7f4b9e2d58784b247f4419b589e5b5286e986adc0477dd77b6994c5bb2",
+  "module_h1": "h1:w2gp2mA27hUeUzj9Ex9FBjsBm40zfaDtEWow293U7Iw=",
+  "gosum_expected": "h1:w2gp2mA27hUeUzj9Ex9FBjsBm40zfaDtEWow293U7Iw=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

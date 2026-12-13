@@ -1,0 +1,13 @@
+{
+  "module": "github.com/charmbracelet/bubbles",
+  "version": "v0.21.0",
+  "source_url": "https://goproxy.cn/github.com/charmbracelet/bubbles/@v/v0.21.0.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "fdfdda9c2605a6898027c9bcd2ffc38abc7cec4beb4087d509694d813c4b1dc9",
+  "module_h1": "h1:9TdC97SdRVg/1aaXNVWfFH3nnLAwOXr8Fn6u6mfQdFs=",
+  "gosum_expected": "h1:9TdC97SdRVg/1aaXNVWfFH3nnLAwOXr8Fn6u6mfQdFs=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

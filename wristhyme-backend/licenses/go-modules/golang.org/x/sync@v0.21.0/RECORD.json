@@ -1,0 +1,14 @@
+{
+  "module": "golang.org/x/sync",
+  "version": "v0.21.0",
+  "source_url": "https://goproxy.cn/golang.org/x/sync/@v/v0.21.0.zip",
+  "notices": [
+    "LICENSE",
+    "PATENTS"
+  ],
+  "archive_sha256": "ee65459023de7f24836f6e2123144b5329bd0a4d05a87c3c448509378e2e6be7",
+  "module_h1": "h1:HLII4xRRTtCRkxYp4HNFF0Js/Og6q2i++KXbg0gHCwM=",
+  "gosum_expected": "h1:HLII4xRRTtCRkxYp4HNFF0Js/Og6q2i++KXbg0gHCwM=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

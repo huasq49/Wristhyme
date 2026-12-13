@@ -1,0 +1,13 @@
+{
+  "module": "github.com/guohuiyuan/music-lib",
+  "version": "v1.1.1-0.20260916154859-28e1080ba416",
+  "source_url": "https://goproxy.cn/github.com/guohuiyuan/music-lib/@v/v1.1.1-0.20260916154859-28e1080ba416.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "1a8b8d94c233598ff3f7b16eb586721d0688af01667df66576765f40a77b7b3d",
+  "module_h1": "h1:k+po7yvWzcwt+4UmH/0xnZWNO5onmcWkP6fN/Dmkwtg=",
+  "gosum_expected": "h1:k+po7yvWzcwt+4UmH/0xnZWNO5onmcWkP6fN/Dmkwtg=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

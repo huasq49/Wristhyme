@@ -1,0 +1,13 @@
+{
+  "module": "github.com/twitchyliquid64/golang-asm",
+  "version": "v0.15.1",
+  "source_url": "https://goproxy.cn/github.com/twitchyliquid64/golang-asm/@v/v0.15.1.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "448f87fb680adda839b60bbaa0b371c28f99f3928dea7a069f42800e5100018d",
+  "module_h1": "h1:SU5vSMR7hnwNxj24w34ZyCi/FmDZTkS4MhqMhdFk5YI=",
+  "gosum_expected": "h1:SU5vSMR7hnwNxj24w34ZyCi/FmDZTkS4MhqMhdFk5YI=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

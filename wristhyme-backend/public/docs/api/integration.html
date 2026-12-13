@@ -1,0 +1,285 @@
+<!doctype html>
+<!-- Wristhyme contributors; SPDX-License-Identifier: AGPL-3.0-or-later. -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><title>对接文档 · Wristhyme API</title><link rel="icon" href="/assets/icons/audio-lines.svg" type="image/svg+xml"><link rel="stylesheet" href="docs.css"><script src="docs.js" defer></script></head>
+<body><a class="skip-link" href="#content">跳到正文</a><div class="reading-progress" aria-hidden="true"><span id="reading-progress"></span></div>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark"><img src="/assets/icons/audio-lines.svg" alt=""></span><strong>Wristhyme</strong><span class="brand-tag">开发文档</span></a><button class="search-trigger" id="open-search" type="button"><img src="/assets/icons/search.svg" alt=""><span>搜索文档</span></button><nav class="top-links" aria-label="网站导航"><a href="/">服务总览</a><a href="/admin">管理后台</a><a class="source-link" href="/downloads/backend-source.zip">开源源码<img src="/assets/icons/arrow-up-right.svg" alt=""></a></nav><button id="theme-toggle" class="icon-button" type="button" aria-label="切换深色主题" title="切换主题"><img src="/assets/icons/moon.svg" alt=""></button><button class="icon-button mobile-menu" id="menu-toggle" type="button" aria-label="打开文档目录" title="文档目录" aria-expanded="false" aria-controls="sidebar"><img src="/assets/icons/menu.svg" alt=""></button></div></header>
+<button id="drawer-backdrop" type="button" aria-label="关闭文档目录" hidden></button>
+<div class="docs-shell"><aside class="sidebar" id="sidebar"><div class="sidebar-top"><span>文档目录</span><button id="menu-close" class="icon-button" type="button" aria-label="关闭文档目录"><img src="/assets/icons/x.svg" alt=""></button></div><nav class="document-nav" aria-label="文档分类"><a href="index.html"><img src="/assets/icons/book-open.svg" alt=""><span>API 总览</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a><a href="protocol.html"><img src="/assets/icons/book-open.svg" alt=""><span>协议与模型</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a><a href="public.html"><img src="/assets/icons/waypoints.svg" alt=""><span>音乐接口</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a><a href="devices.html"><img src="/assets/icons/book-open.svg" alt=""><span>设备统计</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a><a href="admin.html"><img src="/assets/icons/book-open.svg" alt=""><span>后台接口</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a><a href="internal.html"><img src="/assets/icons/waypoints.svg" alt=""><span>内部服务</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a><a href="integration.html" aria-current="page"><img src="/assets/icons/code-2.svg" alt=""><span>对接文档</span><img class="nav-arrow" src="/assets/icons/chevron-right.svg" alt=""></a></nav><div class="sidebar-bottom"><a href="/docs/api/integration.html"><img src="/assets/icons/code-2.svg" alt="">客户端接入</a><a href="/downloads/backend-source.zip"><img src="/assets/icons/download.svg" alt="">下载对应源码</a><span class="license-label">AGPL-3.0</span></div></aside>
+<main id="content" class="document"><div class="breadcrumb"><a href="index.html">文档</a><img src="/assets/icons/chevron-right.svg" alt=""><span>对接文档</span><a class="raw-source" href="integration.md" title="查看 Markdown 原文"><img src="/assets/icons/file-text.svg" alt="">原文</a></div><div class="demo-notice"><strong>示例网站</strong><span>公网音乐 API 已关闭。接口示例供阅读，自建部署后使用。</span></div><details class="mobile-toc"><summary>本页目录<img src="/assets/icons/chevron-down.svg" alt=""></summary><nav aria-label="本页目录"><a class="toc-link depth-2" href="#section-2">1. 推荐调用流程</a><a class="toc-link depth-3" href="#section-3">搜索到播放</a><a class="toc-link depth-3" href="#section-4">下载与续传</a><a class="toc-link depth-3" href="#section-5">分页刷新</a><a class="toc-link depth-2" href="#section-6">2. curl 示例</a><a class="toc-link depth-3" href="#section-7">读取目录/搜索/公共歌单</a><a class="toc-link depth-3" href="#section-8">引用恢复与插件解析</a><a class="toc-link depth-3" href="#section-9">后台同源请求形状</a><a class="toc-link depth-2" href="#section-10">3. JavaScript接入示例</a><a class="toc-link depth-2" href="#section-11">4. 版本差异</a><a class="toc-link depth-2" href="#section-12">5. 源码索引</a><a class="toc-link depth-2" href="#section-13">6. 文档验证</a></nav></details><article id="article"><h1 id="section-1">接入、版本与维护</h1>
+<p><a href="./index.html">文档首页</a></p>
+<h2 id="section-2">1. 推荐调用流程</h2>
+<h3 id="section-3">搜索到播放</h3>
+<ol>
+<li>GET sources读取实时目录，处理空目录和禁用，保留id/backend区别。</li>
+<li>用目录id发搜索。普通查询用search；10条增量列表用watch/search，不能混用两套page偏移。</li>
+<li>保存Song.ref及展示字段，保留响应歌曲真实source。网易云排序信号仅与当前查询及policy一致时使用。</li>
+<li>播放既有收藏时先restore；新搜索可直接使用key。410后允许有限恢复，400坏签名需要重新搜索。</li>
+<li>当前受管解析策略：五个LX平台先sources读有效默认；非空则plugin_resolve使用稳定别名、consent=1、quality=128k；为空才走media。非LX平台用media。</li>
+<li>插件返回的相对地址必须是本站plugin_media及ticket，禁止外部URL、凭证、fragment或重定向。直接媒体同样只能官方路径。</li>
+<li>媒体请求带同一个已自愿注册的设备身份头，核验HTTP与Content-Type，交给播放器实际判断解码/播放。</li>
+<li>原平台lyric与插件lyric独立；需要保存原平台歌词快照时使用snapshot。不要自动创造逐字时间或声称解析源歌词完全一致。</li>
+</ol>
+<p>默认配置读取失败或插件失败不等于“没有配置”。不要吞错误然后静默换平台/插件；让用户知道当前失败，按产品策略提供明确重试或选择。</p>
+<h3 id="section-4">下载与续传</h3>
+<p>先确定解析方式，取得原平台media或plugin_media，再由客户端创建下载任务。本项目没有公开“创建服务器下载任务”接口。</p>
+<p>原平台可download=1获取附件名；插件媒体自行命名。保存前确认是音频而非JSON/HTML，续传检查206/Content-Range/资源标记，200时从头处理。完整性无法只依inspect的size字符串判断；断流、缺长度、票据过期或资源变化应报告，不把文件自动标为完整。</p>
+<h3 id="section-5">分页刷新</h3>
+<p>列表仅进入页面/明确操作时加载，遵守has_more。首页refresh=1在轻量/榜单模块有清理快照作用；后续页refresh不等于重建全源快照。切源/切查询需取消旧任务或通过generation防止迟到响应覆盖当前列表。</p>
+<p>重复页或去重后空页不应无限加载；通用网易云最多20页、轻量网易云第20页停止；推荐最多100个快照条目，B站轻量最多20个视频元数据条目。</p>
+<h2 id="section-6">2. curl 示例</h2>
+<p>以下代码块采用POSIX shell续行。Windows PowerShell请使用<code>curl.exe</code>，将命令写为单行或换为PowerShell反引号续行；不要把PowerShell内置curl别名当成curl程序。示例会访问线上接口，<strong>本次整理并未执行这些请求</strong>。</p>
+<h3 id="section-7">读取目录/搜索/公共歌单</h3>
+<pre><code class="language-sh">curl --fail-with-body 'https://wristhyme.tolike.cn/api/sources'
+
+curl --fail-with-body --get 'https://wristhyme.tolike.cn/api/search' \
+  --data-urlencode 'source=netease' \
+  --data-urlencode 'q=示例歌曲' \
+  --data-urlencode 'page=1'
+
+curl --fail-with-body --get 'https://wristhyme.tolike.cn/api/watch/search' \
+  --data-urlencode 'source=qq' \
+  --data-urlencode 'q=示例歌曲' \
+  --data-urlencode 'page=1' \
+  --data-urlencode 'refresh=1'
+
+curl --fail-with-body --get 'https://wristhyme.tolike.cn/api/playlist' \
+  --data-urlencode 'link=https://music.163.com/#/playlist?id=123456789' \
+  --data-urlencode 'page=1'
+
+curl --fail-with-body --get 'https://wristhyme.tolike.cn/api/charts/hot' \
+  --data-urlencode 'source=netease' \
+  --data-urlencode 'page=1'
+</code></pre>
+<h3 id="section-8">引用恢复与插件解析</h3>
+<p><code>REF</code>/<code>KEY</code>由真实搜索响应读取，不能拿文档示例key尝试播放。</p>
+<pre><code class="language-sh">curl --fail-with-body --get 'https://wristhyme.tolike.cn/api/restore' \
+  --data-urlencode &quot;ref=$REF&quot;
+
+curl --fail-with-body --get 'https://wristhyme.tolike.cn/api/plugin_resolve' \
+  --data-urlencode &quot;key=$KEY&quot; \
+  --data-urlencode 'plugin=0000000000000000' \
+  --data-urlencode 'consent=1' \
+  --data-urlencode 'quality=128k'
+</code></pre>
+<p>仅在产品具有相应第三方服务同意/受管解析政策时发送consent=1；匿名统计consent是另一个独立功能。没有默认插件时上述解析返回503。不要用curl <code>-L</code>无条件跟随重定向传播身份头。</p>
+<h3 id="section-9">后台同源请求形状</h3>
+<p>登录body由本地安全输入提供，避免把密码写进命令历史。这里只展示结构，不自动创建账号或运行管理操作：</p>
+<pre><code class="language-http">POST /admin/api/login HTTP/1.1
+Host: wristhyme.tolike.cn
+Origin: https://wristhyme.tolike.cn
+Content-Type: application/json
+Content-Length: &lt;UTF8_BODY_LENGTH&gt;
+
+{&quot;username&quot;:&quot;admin&quot;,&quot;password&quot;:&quot;&lt;ADMIN_PASSWORD&gt;&quot;}
+</code></pre>
+<p>随后一个设置默认插件请求：</p>
+<pre><code class="language-http">POST /admin/api/default-plugin HTTP/1.1
+Host: wristhyme.tolike.cn
+Origin: https://wristhyme.tolike.cn
+Cookie: __Secure-wristhyme_admin=&lt;SESSION_TOKEN&gt;
+X-CSRF-Token: &lt;CSRF_FROM_LOGIN_OR_SESSION&gt;
+Content-Type: application/json
+Content-Length: &lt;UTF8_BODY_LENGTH&gt;
+
+{&quot;id&quot;:&quot;&lt;ENABLED_PLUGIN_ID&gt;&quot;}
+</code></pre>
+<p>这是HTTP结构模板，不是字节级可直接发送报文；Content-Length由HTTP库根据UTF-8实际body设置。不要把后台Cookie用于/api/media或第三方请求。</p>
+<h2 id="section-10">3. JavaScript接入示例</h2>
+<p>示例可用于同源前端或支持fetch的Node环境；跨域浏览器还受CORS限制。只演示JSON/解析链路，不含完整播放器或下载续传。</p>
+<pre><code class="language-javascript">const ORIGIN = 'https://wristhyme.tolike.cn';
+const LX_SOURCES = new Set(['netease', 'qq', 'kugou', 'kuwo', 'migu']);
+
+async function getJSON(path, parameters = {}, signal) {
+  const url = new URL(path, ORIGIN);
+  if (url.origin !== ORIGIN || url.username || url.password ||
+      url.hash || !url.pathname.startsWith('/api/')) {
+    throw new Error('Invalid gateway URL');
+  }
+  for (const [key, value] of Object.entries(parameters)) {
+    url.searchParams.set(key, String(value));
+  }
+  const response = await fetch(url, { redirect: 'error', signal });
+  const result = await response.json();
+  if (!response.ok) {
+    const error = new Error(result.error || result.detail || `HTTP ${response.status}`);
+    error.status = response.status;
+    throw error;
+  }
+  return result;
+}
+
+async function mediaURL(savedSong, signal) {
+  const song = savedSong.ref
+    ? await getJSON('/api/restore', { ref: savedSong.ref }, signal)
+    : savedSong;
+  if (!song.key) throw new Error('Missing song key');
+  if (LX_SOURCES.has(song.source)) {
+    const catalog = await getJSON('/api/sources', {}, signal);
+    if (catalog.default_plugin) {
+      const resolved = await getJSON('/api/plugin_resolve', {
+        key: song.key, plugin: '0000000000000000', consent: '1', quality: '128k'
+      }, signal);
+      if (typeof resolved.url !== 'string' ||
+          !resolved.url.startsWith('/api/plugin_media?ticket=')) {
+        throw new Error('Invalid plugin media path');
+      }
+      const media = new URL(resolved.url, ORIGIN);
+      if (media.origin !== ORIGIN || media.username || media.password ||
+          media.hash || media.pathname !== '/api/plugin_media' ||
+          !media.searchParams.get('ticket')) {
+        throw new Error('Invalid plugin media URL');
+      }
+      return media.href;
+    }
+  }
+  const media = new URL('/api/media', ORIGIN);
+  media.searchParams.set('key', song.key);
+  return media.href;
+}
+</code></pre>
+<p>生产客户端还应限制JSON响应大小、设置超时、持久化ref、清理已过期票据、保护设备头并校验实际音频。本站禁用检查由网关执行；客户端不要用旧目录绕过服务端错误。</p>
+<h2 id="section-11">4. 版本差异</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="参数与字段表格"><table>
+<thead>
+<tr>
+<th>证据/阶段</th>
+<th>协议变化或限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>server-next历史网关</td>
+<td>固定来源目录、搜索最多60、原平台媒体、LX基础合同；不能代表最新后台策略</td>
+</tr>
+<tr>
+<td>search221-signals</td>
+<td>网易云独立search_signals、当前页排序，信号不进key/ref</td>
+</tr>
+<tr>
+<td>admin219及followup</td>
+<td>动态来源、启停/封禁、匿名统计、Cookie/CSRF后台；用户撤回标记及基础平台过滤</td>
+</tr>
+<tr>
+<td>restore-default225</td>
+<td>默认真实ID与有效ID、稳定别名、禁用回退；隐藏新增/导入UI但保留API</td>
+</tr>
+<tr>
+<td>netease-page20</td>
+<td>通用网易云搜索上游单次60改20，不只是客户端截断</td>
+</tr>
+<tr>
+<td>watch220-light/backend</td>
+<td>新增watch/search、recommend、playlist；10项分页，网易云helper支持10/20</td>
+</tr>
+<tr>
+<td>desktop-baseline221/new-backend</td>
+<td>独立charts/hot路径、QQ/网易云每页10；不能误当推荐歌单</td>
+</tr>
+<tr>
+<td>android当前2.2.2</td>
+<td>手机/手表受管默认解析、自动发送解析consent=1、去掉手动插件设置；本地私人库仍本地保存</td>
+</tr>
+<tr>
+<td>wristhyme-ios及桌面测试版</td>
+<td>仍有各自手动插件/同意流程；不能假定采用Android2.2.2全部策略</td>
+</tr>
+</tbody>
+</table></div>
+<p>老客户端硬编码来源可能不反映禁用目录；服务端仍可拒绝。排序支持也因客户端版本而异，服务端返回次序不保证旧客户端不二次重排。</p>
+<p>独立包已只读取得包含动态策略、轻量分发和热榜的现有服务器源码，提取哈希见PROVENANCE.json；包装修改与历史合同分别记录，不再要求外部补丁目录。</p>
+<h2 id="section-12">5. 源码索引</h2>
+<p>所有链接相对文档目录，ZIP解压后可直接查看。原服务器来源及提取前哈希见PROVENANCE.json。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="参数与字段表格"><table>
+<thead>
+<tr>
+<th>内容</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>通用网关、key/ref、歌词、媒体及分发</td>
+<td><a href="/downloads/backend-source.zip">server.py</a></td>
+</tr>
+<tr>
+<td>轻量列表</td>
+<td><a href="/downloads/backend-source.zip">watch_browse.py</a></td>
+</tr>
+<tr>
+<td>网易云10/20参数合同</td>
+<td><a href="/downloads/backend-source.zip">netease_catalog.py</a></td>
+</tr>
+<tr>
+<td>搜索信号</td>
+<td><a href="/downloads/backend-source.zip">netease_signals.py</a></td>
+</tr>
+<tr>
+<td>去重元数据</td>
+<td><a href="/downloads/backend-source.zip">catalog_dedup.py</a></td>
+</tr>
+<tr>
+<td>插件及默认别名</td>
+<td><a href="/downloads/backend-source.zip">plugin_routes.py</a></td>
+</tr>
+<tr>
+<td>媒体验证</td>
+<td><a href="/downloads/backend-source.zip">media_validation.py</a></td>
+</tr>
+<tr>
+<td>歌词规范化</td>
+<td><a href="/downloads/backend-source.zip">lyric_normalize.py</a></td>
+</tr>
+<tr>
+<td>热榜</td>
+<td><a href="/downloads/backend-source.zip">hot_charts.py</a></td>
+</tr>
+<tr>
+<td>设备策略与动态来源</td>
+<td><a href="/downloads/backend-source.zip">admin_gateway.py</a></td>
+</tr>
+<tr>
+<td>后台HTTP</td>
+<td><a href="/downloads/backend-source.zip">admin_server.py</a></td>
+</tr>
+<tr>
+<td>后台存储与默认配置</td>
+<td><a href="/downloads/backend-source.zip">admin_store.py</a></td>
+</tr>
+<tr>
+<td>脚本导入</td>
+<td><a href="/downloads/backend-source.zip">admin_import.py</a></td>
+</tr>
+<tr>
+<td>插件注册表</td>
+<td><a href="/downloads/backend-source.zip">plugin_registry.py</a></td>
+</tr>
+<tr>
+<td>运行时</td>
+<td><a href="/downloads/backend-source.zip">runtime.py</a></td>
+</tr>
+<tr>
+<td>工作进程</td>
+<td><a href="/downloads/backend-source.zip">worker.py</a></td>
+</tr>
+<tr>
+<td>反向代理</td>
+<td><a href="/downloads/backend-source.zip">Caddyfile</a></td>
+</tr>
+<tr>
+<td>上游注册路由</td>
+<td><a href="/downloads/backend-source.zip">internal/web目录</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>原工作区历史STATUS/客户端证据仅用于版本比较，不随本包分发；本包运行版本测试另见VERIFICATION.md，不替代生产音乐在线检查。</p>
+<h2 id="section-13">6. 文档验证</h2>
+<p>工作区提供仅离线的文档检查：</p>
+<pre><code class="language-powershell">node .\docs\api\verify-docs.cjs
+</code></pre>
+<p>检查本地Markdown链接、JSON示例语法、代码块闭合、公开/管理/内部路由的文档覆盖，并解析JavaScript示例语法。它不访问网络、不运行部署脚本、不登录后台、不验证所有业务行为。</p>
+<p>后续后端变更时应同步参数表、错误分支、模型与来源索引；若需要线上验收，应另行明确测试环境和允许范围。只读搜索也会触发上游联网；plugin_probe会执行脚本；register/forget和后台POST会改变状态，不能当作无副作用探测。</p>
+<p>**建议维护验证项：**动态目录为空/自定义别名/禁用、key淘汰与ref恢复、默认回退与无默认、两套分页边界、empty与error区别、consent/quality校验、旧票据禁用、Range200/206/416/非音频、统计撤回与封禁例外、登录CSRF/会话过期/改密码、GitHub固定commit及导入哈希。</p>
+</article><nav class="pagination" aria-label="文档翻页"><a class="previous" href="internal.html"><span>上一篇</span><strong>内部服务</strong><img src="/assets/icons/arrow-left.svg" alt=""></a></nav><footer class="document-footer"><span>Wristhyme API</span><div><a href="https://afdian.com/a/miaomiaoAssistant" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">支持作者 · 爱发电</a><a href="/LICENSE">许可证</a><a href="/THIRD_PARTY_NOTICES.md">第三方版权</a><a href="integration.md">Markdown</a></div></footer></main>
+<aside class="page-toc"><span class="toc-title">本页目录</span><nav aria-label="章节目录"><a class="toc-link depth-2" href="#section-2">1. 推荐调用流程</a><a class="toc-link depth-3" href="#section-3">搜索到播放</a><a class="toc-link depth-3" href="#section-4">下载与续传</a><a class="toc-link depth-3" href="#section-5">分页刷新</a><a class="toc-link depth-2" href="#section-6">2. curl 示例</a><a class="toc-link depth-3" href="#section-7">读取目录/搜索/公共歌单</a><a class="toc-link depth-3" href="#section-8">引用恢复与插件解析</a><a class="toc-link depth-3" href="#section-9">后台同源请求形状</a><a class="toc-link depth-2" href="#section-10">3. JavaScript接入示例</a><a class="toc-link depth-2" href="#section-11">4. 版本差异</a><a class="toc-link depth-2" href="#section-12">5. 源码索引</a><a class="toc-link depth-2" href="#section-13">6. 文档验证</a></nav><a class="top-link" href="#content"><img src="/assets/icons/arrow-up.svg" alt="">回到顶部</a></aside></div>
+<dialog id="search-dialog" aria-label="搜索文档"><div class="search-field"><img src="/assets/icons/search.svg" alt=""><input id="search-input" type="search" placeholder="搜索接口、参数或章节" aria-label="搜索接口、参数或章节" autocomplete="off"><button id="close-search" class="icon-button" type="button" aria-label="关闭搜索"><img src="/assets/icons/x.svg" alt=""></button></div><div id="search-results" aria-live="polite"></div></dialog><div class="toast" id="toast" role="status" hidden></div>
+</body></html>

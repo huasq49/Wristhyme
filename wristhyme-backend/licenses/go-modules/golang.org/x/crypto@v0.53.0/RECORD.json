@@ -1,0 +1,14 @@
+{
+  "module": "golang.org/x/crypto",
+  "version": "v0.53.0",
+  "source_url": "https://goproxy.cn/golang.org/x/crypto/@v/v0.53.0.zip",
+  "notices": [
+    "LICENSE",
+    "PATENTS"
+  ],
+  "archive_sha256": "90ef99675e16b3e5105a80d93007faaf5de989c21fa5a47339b5062e72320c9e",
+  "module_h1": "h1:QZ4Muo8THX6CizN2vPPd5fBGHyogrdK9fG4wLPFUsto=",
+  "gosum_expected": "h1:QZ4Muo8THX6CizN2vPPd5fBGHyogrdK9fG4wLPFUsto=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

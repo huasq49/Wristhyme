@@ -1,0 +1,13 @@
+{
+  "module": "github.com/goccy/go-yaml",
+  "version": "v1.18.0",
+  "source_url": "https://goproxy.cn/github.com/goccy/go-yaml/@v/v1.18.0.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "51bf59a85a7e3e2b8e83e5f376a3229b01b673a39601c99e3a2c05931cc3e339",
+  "module_h1": "h1:8W7wMFS12Pcas7KU+VVkaiCng+kG8QiFeFwzFb+rwuw=",
+  "gosum_expected": "h1:8W7wMFS12Pcas7KU+VVkaiCng+kG8QiFeFwzFb+rwuw=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}

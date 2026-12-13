@@ -1,0 +1,14 @@
+{
+  "module": "github.com/mattn/go-localereader",
+  "version": "v0.0.1",
+  "source_url": "https://goproxy.cn/github.com/mattn/go-localereader/@v/v0.0.1.zip",
+  "notices": [
+    "LICENSE"
+  ],
+  "archive_sha256": "aa67306797b071ce93188fe2834f63ffd7963faf623d49229d891ef52e595b35",
+  "module_h1": "h1:ygSAOl7ZXTx4RdPYinUpg6W99U8jWvWi9Ye2JC/oIi4=",
+  "gosum_expected": "h1:ygSAOl7ZXTx4RdPYinUpg6W99U8jWvWi9Ye2JC/oIi4=",
+  "gosum_verified": true,
+  "status": "upstream_repo_notice_collected",
+  "notice_source_url": "https://raw.githubusercontent.com/mattn/go-localereader/master/LICENSE"
+}

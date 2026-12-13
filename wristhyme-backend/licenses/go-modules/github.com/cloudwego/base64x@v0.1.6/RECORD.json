@@ -1,0 +1,14 @@
+{
+  "module": "github.com/cloudwego/base64x",
+  "version": "v0.1.6",
+  "source_url": "https://goproxy.cn/github.com/cloudwego/base64x/@v/v0.1.6.zip",
+  "notices": [
+    "LICENSE",
+    "LICENSE-APACHE"
+  ],
+  "archive_sha256": "33ac18dc1e8db381d96eaf64899045dd27db6dbf2f6f2b361a096e2848c8f66f",
+  "module_h1": "h1:t11wG9AECkCDk5fMSoxmufanudBtJ+/HemLstXDLI2M=",
+  "gosum_expected": "h1:t11wG9AECkCDk5fMSoxmufanudBtJ+/HemLstXDLI2M=",
+  "gosum_verified": true,
+  "status": "original_notices_collected"
+}
